@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+
+<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1" name="viewport"/><title>Non-planar interdigitated electrode array | Roman Koval</title><meta content="Design, finite-element modelling and microfabrication of a gold electrode transducer for electrochemical biosensing." name="description"/><meta content="#f8faf9" name="theme-color"/><link href="../assets/style.css" rel="stylesheet"/><style>
+.detail{max-width:950px}
+.detail h1{font-size:clamp(36px,5vw,58px)}
+.detail .lead{max-width:850px}
+.detail figure{margin:22px 0 10px;padding:14px;background:white;border:1px solid var(--line);border-radius:10px}
+.detail figure img{display:block;width:100%;height:auto}
+.detail figcaption{font-size:12px;color:var(--muted);margin-top:12px}
+.detail article p+p{margin-top:12px}
+.specs{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin:25px 0}
+.specs div{padding:16px;background:white;border:1px solid var(--line);border-radius:8px}
+.specs strong{display:block;font-size:25px;color:var(--accent)}
+.specs small{color:var(--muted)}
+.table-scroll{overflow-x:auto;margin:18px 0}
+table{border-collapse:collapse;width:100%;font-size:14px;background:white}
+th,td{text-align:left;padding:10px;border-bottom:1px solid var(--line);white-space:nowrap}
+th{background:#e8efed}
+ol{padding-left:22px;color:var(--muted)}
+li{margin:8px 0}
+.toolline{margin:16px 0;font-size:14px}
+.warning{border-left:3px solid var(--accent);padding:10px 15px;background:#e8efed;margin-top:16px}
+
+.detail figure{width:50%;margin:22px auto 16px;padding:8px;border-radius:6px;max-width:100%;break-inside:avoid}
+
+.detail figure img{width:100%;height:auto;object-fit:contain}
+
+.detail figcaption{text-align:center;font-size:13px;line-height:1.45;margin:9px 3px 4px;color:var(--ink)}
+
+.detail figure a{display:block}
+.detail figure a:hover img{opacity:.88}
+
+.detail .fig-ref,.contents a{color:var(--accent);text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
+
+.detail .contents{border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:17px 0;margin:20px 0 8px}
+
+.contents h2{font-size:15px;letter-spacing:0;margin:0 0 10px}
+.contents ol{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px 24px;list-style:none;padding:0;margin:0;font-size:13px}
+.contents li{margin:0}
+.contents .num{display:inline-block;width:28px;color:var(--muted);font-variant-numeric:tabular-nums}
+
+.layout-control{display:flex;align-items:center;gap:6px;justify-content:flex-end;margin:10px 0 16px;font-size:12px;color:var(--muted)}
+
+.layout-control button{display:inline-flex;align-items:center;gap:6px;background:white;border:1px solid var(--line);border-radius:5px;padding:7px 10px;color:var(--muted);font:inherit;cursor:pointer}
+.layout-control button[aria-pressed=true]{background:#e8efed;color:var(--accent);border-color:var(--accent)}
+.layout-control svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.5}
+
+#main.wide-layout{max-width:1450px}
+.detail.two-column{max-width:1320px}
+.two-column .paper-body{column-count:2;column-gap:44px;column-rule:1px solid var(--line)}
+.two-column .paper-body article{padding:18px 0}
+.two-column .paper-body h2{font-size:23px;break-after:avoid}
+.two-column .paper-body p{orphans:3;widows:3}
+.two-column .paper-body figure{width:90%;margin:15px auto}
+.two-column .table-scroll,.two-column .warning{break-inside:avoid}
+.two-column .paper-body article:first-child{padding-top:0}
+.paper-body h2{break-after:avoid}
+.two-column .paper-body{font-size:15px}
+.two-column table{font-size:12px}
+.two-column th,.two-column td{padding:6px}
+.two-column .intro-figure{max-width:475px}
+
+@media(max-width:850px){.two-column .paper-body{column-count:1;column-rule:none}
+.two-column .paper-body figure,.detail figure{width:80%}
+.layout-control{display:none}
+}
+@media(max-width:530px){.contents ol{grid-template-columns:1fr}
+.detail figure,.two-column .paper-body figure{width:100%}
+.detail figcaption{font-size:13px}
+}
+
+
+/* Fixed-width introduction; only the technical body changes reading layout. */
+#main, #main.wide-layout{max-width:1450px}
+
+.detail,.detail.two-column{max-width:1320px;margin-inline:auto}
+
+.detail > :not(.paper-body){max-width:950px;margin-left:auto;margin-right:auto}
+
+.detail > .back{display:block}
+.detail > h1,.detail > .eyebrow,.detail > .lead,.detail > .toolline{width:100%}
+
+.detail > .intro-figure,.two-column .intro-figure{width:min(85%,760px);max-width:760px;margin:22px auto 16px}
+
+.detail > article{padding-top:16px;padding-bottom:8px}
+
+.detail .contents h2{font-size:20px}
+.detail .contents ol{font-size:17px;gap:8px 24px}
+
+.layout-control{justify-content:flex-start;font-size:14px}
+
+.paper-body{max-width:950px;margin-inline:auto}
+
+.two-column .paper-body{max-width:1320px}
+
+.detail .paper-body figure{width:82%;max-width:760px}
+
+.detail .paper-body .compact-figure{width:65%;max-width:560px}
+
+.detail.two-column .paper-body figure{width:90%;max-width:none}
+
+.detail.two-column .paper-body .compact-figure{width:65%}
+
+@media(max-width:850px){.detail.two-column .paper-body figure,.detail .paper-body figure{width:90%;max-width:760px}
+.detail.two-column .paper-body .compact-figure{width:65%;max-width:560px}
+}
+
+@media(max-width:530px){.detail .contents ol{font-size:16px}
+.detail > .intro-figure,.detail .paper-body figure,.detail.two-column .paper-body figure{width:100%}
+.detail .paper-body .compact-figure,.detail.two-column .paper-body .compact-figure{width:90%}
+}
+
+/* New project safeguard: keep table wrappers intact in either mode. */
+.detail .table-scroll{break-inside:avoid;max-width:100%}
+.detail .paper-body article{min-width:0}
+/* Report-enabled projects: compact, fixed-width top download row. */
+.detail > .specs{margin-bottom:8px}
+.detail > .report-download-top{display:flex;justify-content:flex-end;margin:0 auto 6px;width:100%;max-width:950px}
+.detail > .report-download-top + article{padding-top:8px}
+.report-download-button{background:#a33e42;color:white;border-color:#a33e42}
+.report-download-button:hover{background:#8c3034;color:white;border-color:#8c3034}
+
+.detail .paper-body .figure-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px;width:100%;margin:16px 0;break-inside:avoid}.detail .paper-body .figure-pair figure,.detail.two-column .paper-body .figure-pair figure{width:100%;max-width:none;margin:0;padding:5px;min-width:0}.detail .paper-body .figure-pair img{width:100%;height:auto}.detail .paper-body .figure-pair figcaption{font-size:13px}.detail > .intro-figure{width:min(85%,760px)}.detail .table-scroll{break-inside:avoid}.detail table td,.detail table th{white-space:normal}.detail .note{font-size:13px;margin-top:8px}
+.detail table caption{text-align:left;font-size:13px;font-weight:650;color:var(--ink);padding:5px 0}.detail .paper-body figure{padding:8px}.detail > .intro-figure{width:min(85%,760px)}
+
+
+.rf-equation{font-family:Cambria,Georgia,serif;text-align:center;background:#fff;border:1px solid var(--line);border-radius:5px;padding:8px;margin:12px 0;font-size:16px;line-height:1.9;overflow-wrap:anywhere;break-inside:avoid}.lna-flow{font-size:14px;color:var(--accent);font-weight:650;padding:12px 0;line-height:1.8}.detail .paper-body #fig-4{width:100%;max-width:none}.detail .paper-body .figure-pair figure{display:flex;flex-direction:column;justify-content:center}.detail .paper-body .figure-pair img{max-height:300px;object-fit:contain}
+
+.detail > .intro-figure{width:90%;max-width:950px}.detail .paper-body figure{width:100%;max-width:none}.detail .paper-body figure[id]{box-sizing:border-box}.bio-refs{font-size:12px;overflow-wrap:anywhere}.bio-refs p{margin:8px 0}.related-card{display:flex;gap:18px;align-items:center;border:1px solid var(--line);border-radius:8px;background:white;padding:14px;text-decoration:none;color:inherit}.related-card img{width:32%;max-height:140px;object-fit:contain}.related-card h3{margin:0 0 5px}.related-card p{margin:4px 0}.bio-logo{display:block;width:170px;height:auto;object-fit:contain;margin:12px 0}.detail .paper-body h2{scroll-margin-top:85px}.bio-refs p{scroll-margin-top:85px}</style><style>/* Final mixer figure sizes, relative to the preceding version. */
+.detail .paper-body #fig-2,.detail.two-column .paper-body #fig-2,.detail .paper-body #fig-3,.detail.two-column .paper-body #fig-3,.detail .paper-body #fig-4,.detail.two-column .paper-body #fig-4{width:85%;max-width:none}
+.detail .paper-body #fig-9,.detail.two-column .paper-body #fig-9{width:52%;max-width:360px}
+.detail .paper-body #fig-11,.detail.two-column .paper-body #fig-11{width:72.25%;max-width:none}
+.detail .paper-body #fig-14,.detail.two-column .paper-body #fig-14{width:60%;max-width:none}
+@media(max-width:530px){.detail .paper-body #fig-9,.detail.two-column .paper-body #fig-9{width:70%}.detail .paper-body #fig-14,.detail.two-column .paper-body #fig-14{width:85%}}
+</style></head><body><a class="skip" href="#main">Skip to content</a><header><div class="wrap nav"><a class="brand" href="../index.html">Roman Koval<b>.</b></a><nav aria-label="Main navigation"><a href="../index.html#projects">Projects</a><a href="../index.html#resume">Resume</a><a href="../index.html#contact">Contact</a></nav></div></header><main class="wrap wide-layout" id="main"><div class="detail two-column"><a class="back" href="../index.html#projects">← All projects</a><div class="eyebrow">2023 · University of Twente · MEMS / Semiconductors</div><h1>Non-planar interdigitated electrode array</h1><p class="lead">Design, finite-element modelling and microfabrication of a gold electrode transducer for electrochemical biosensing.</p><a class="fig-ref" href="biosensor.html">Part of the TBI point-of-care biosensor project →</a><p class="toolline"><strong>Tools and skills:</strong> FEM · COMSOL · EIS · Microfabrication</p><div class="specs"><div><strong>3 µm</strong><small>Groove width</small></div><div><strong>5 µm</strong><small>Inter-digit spacing</small></div><div><strong>1.7 µm</strong><small>Groove depth</small></div><div><strong>100 nm</strong><small>Gold thickness</small></div></div><article><h2>Design objective</h2><p>Optimise the electrode geometry for surface-sensitive impedance measurements while accounting for microfabrication constraints.</p></article><figure class="intro-figure" id="fig-9"><a href="../assets/biosensor/fig-9.webp" rel="noopener" target="_blank"><img alt="Non-planar IDE channel dimensions and layers" loading="lazy" src="../assets/biosensor/fig-9.webp"/></a><figcaption><strong>Fig. 9.</strong> Non-planar IDE channel dimensions and layers</figcaption></figure><div class="contents"><h2>Contents</h2><ol><li><span class="num">01</span><a href="#section-1">Electrode architecture and fabrication constraints</a></li><li><span class="num">02</span><a href="#section-2">COMSOL FEM setup and interface model</a></li><li><span class="num">03</span><a href="#section-3">Sensitivity extraction and geometry optimisation</a></li><li><span class="num">04</span><a href="#section-4">Fabrication and SEM verification</a></li><li><span class="num">05</span><a href="#section-5">References</a></li></ol></div><div aria-label="Reading layout" class="layout-control" role="group"><span>Reading layout</span><button aria-controls="paper-body" aria-pressed="false" data-layout="single" title="Single column" type="button"><svg aria-hidden="true" viewbox="0 0 24 24"><rect height="18" rx="1" width="14" x="5" y="3"></rect><path d="M8 7h8M8 11h8M8 15h8"></path></svg>Single</button><button aria-controls="paper-body" aria-pressed="true" data-layout="double" title="Two columns" type="button"><svg aria-hidden="true" viewbox="0 0 24 24"><rect height="18" rx="1" width="18" x="3" y="3"></rect><path d="M12 3v18M5 7h5M5 11h5M5 15h5M14 7h5M14 11h5M14 15h5"></path></svg>Double</button></div><div class="paper-body" id="paper-body"><article id="section-1"><h2>01 · Electrode architecture and fabrication constraints</h2><p>The aim was to improve sensitivity per chip footprint while retaining scalable thin-film manufacturing. The periodic interdigitated arrangement (<a class="fig-ref" href="#fig-7">Fig. 7</a>) concentrates the electric field near adjacent electrode edges. A non-planar channel increases functionalised area and was investigated for possible sensitivity enhancement <a class="fig-ref" href="#ref-51">[51]</a> <a class="fig-ref" href="#ref-52">[52]</a> <a class="fig-ref" href="#ref-53">[53]</a> <a class="fig-ref" href="#ref-55">[55]</a>.</p><figure id="fig-7"><a href="../assets/biosensor/fig-7.webp" rel="noopener" target="_blank"><img alt="Interdigitated electrode array (IDE) geometry and parameters." loading="lazy" src="../assets/biosensor/fig-7.webp"/></a><figcaption><strong>Fig. 7.</strong> Interdigitated electrode array (IDE) geometry and parameters.</figcaption></figure><p>The cross-section in <a class="fig-ref" href="#fig-9">Fig. 9</a> uses p-type silicon (13.33 S/m, εr = 11.7), a 3 nm SiO₂ insulating layer, 100 nm gold and PBS (1.57 S/m, εr = 78). A 1 µm planar gold margin accommodates mask alignment. Groove width Wg, inter-digit spacing Wₛ and depth h were the optimisation variables.</p></article><article id="section-2"><h2>02 · COMSOL FEM setup and interface model</h2><p>COMSOL Multiphysics 6.1, AC/DC Electric Currents, was used to model a 2D periodic cell rather than the entire array. The central electrode was driven at 20 mV; the two half electrodes at the lateral boundaries were grounded. Periodic lateral boundaries and electrical insulation at the top and bottom represent the repeating geometry (<a class="fig-ref" href="#fig-11">Fig. 11</a>).</p><figure id="fig-11"><a href="../assets/biosensor/fig-11.webp" rel="noopener" target="_blank"><img alt="Periodic non-planar IDE cell with the simulation boundaries defined." loading="lazy" src="../assets/biosensor/fig-11.webp"/></a><figcaption><strong>Fig. 11.</strong> Periodic non-planar IDE cell with the simulation boundaries defined.</figcaption></figure><p>A 100 nm surface-conductivity layer represents the altered ionic environment. Its conductivity is scaled by n<sub>sc</sub> relative to PBS. A contact impedance implements the EDL as a constant-phase element (CPE) <a class="fig-ref" href="#ref-51">[51]</a> <a class="fig-ref" href="#ref-59">[59]</a> <a class="fig-ref" href="#ref-60">[60]</a>. The adopted exponent α = 0.9 and capacitive-density factor Ecap = 0.027 F/m² (as reported) represent non-ideal interfacial behaviour.</p><div class="rf-equation">Y<sub>CPE</sub> = E<sub>cap</sub>(jω)<sup>α</sup><br/>σ<sub>CPE</sub> = d<sub>s</sub>E<sub>cap</sub>ω<sup>α</sup> cos(πα/2)<br/>ε<sub>r,CPE</sub> = d<sub>s</sub>E<sub>cap</sub>ω<sup>α−1</sup> sin(πα/2)/ε<sub>0</sub></div><p>A simplified square test geometry was compared with the analytical Poisson–Nernst–Planck result <a class="fig-ref" href="#ref-61">[61]</a>. The qualitative agreement in <a class="fig-ref" href="#fig-12">Fig. 12</a> supported using the simplified interface model for optimisation; it is not a quantitative error bound.</p><figure id="fig-12"><a href="../assets/biosensor/fig-12.webp" rel="noopener" target="_blank"><img alt="The potential distribution (a)derived from the analytical solution of PNP (adapted from [61]), (b)simple square geometry set up for a FEM model equivalent and (c)the potential distribution resulting from the geometry in b." loading="lazy" src="../assets/biosensor/fig-12.webp"/></a><figcaption><strong>Fig. 12.</strong> The potential distribution (a)derived from the analytical solution of PNP (adapted from <a href="#ref-61">[61]</a>), (b)simple square geometry set up for a FEM model equivalent and (c)the potential distribution resulting from the geometry in b.</figcaption></figure></article><article id="section-3"><h2>03 · Sensitivity extraction and geometry optimisation</h2><p>The potential and electric-field distributions at 1 kHz and 20 mV are shown in <a class="fig-ref" href="#fig-13">Fig. 13</a>. The sensitivity metric compares resistance extracted with surface conductivity multipliers of 1 and 25, rather than directly simulating molecular binding.</p><figure id="fig-13"><a href="../assets/biosensor/fig-13.webp" rel="noopener" target="_blank"><img alt="COMSOL simulation results showing (a)potential difference spatial map and (b)electric field spatial map of the IDE cell." loading="lazy" src="../assets/biosensor/fig-13.webp"/></a><figcaption><strong>Fig. 13.</strong> COMSOL simulation results showing (a)potential difference spatial map and (b)electric field spatial map of the IDE cell.</figcaption></figure><div class="rf-equation">S = (R<sub>ct</sub>|<sub>nsc=1</sub> − R<sub>ct</sub>|<sub>nsc=25</sub>)/R<sub>ct</sub>|<sub>nsc=1</sub></div><p>Two depth sweeps compared absolute groove depth with a fraction of the maximum depth. Neither revealed a clear independent optimum over the simulated geometries. The subsequent width/spacing sweep used β = 0.5 and 22 spacing values × 20 width values. <a class="fig-ref" href="#fig-15">Fig. 15</a> shows that footprint-normalised sensitivity increases with decreasing width and spacing, whereas the unnormalised response favours larger widths at fixed spacing. This distinction matters for miniaturisation.</p><figure id="fig-15"><a href="../assets/biosensor/fig-15.webp" rel="noopener" target="_blank"><img alt="Optimization sweep across Wₛ and Wg results with plotted (a)sensitivity and (b)sensitivity per total footprint area of IDE chip." loading="lazy" src="../assets/biosensor/fig-15.webp"/></a><figcaption><strong>Fig. 15.</strong> Optimization sweep across Wₛ and Wg results with plotted (a)sensitivity and (b)sensitivity per total footprint area of IDE chip.</figcaption></figure></article><article id="section-4"><h2>04 · Fabrication and SEM verification</h2><p>The chosen design used 3 µm groove width, 5 µm spacing (including the planar margin), 1.7 µm depth and N = 480 as reported. The process combined oxide masking, lithography, anisotropic KOH etching, reoxidation, titanium/gold deposition and patterned ion-beam etching. The fabrication protocol was developed with Stefan Schlautmann, who fabricated the devices at MESA+ NanoLab.</p><div class="table-scroll"><table><thead><tr><th>Design parameter</th><th>Nominal</th></tr></thead><tbody><tr><td>Groove width</td><td>3 µm</td></tr><tr><td>Spacing</td><td>5 µm</td></tr><tr><td>Depth</td><td>1.7 µm</td></tr><tr><td>Gold</td><td>100 nm</td></tr><tr><td>Reported N</td><td>480</td></tr></tbody></table></div><p>SEM inspection (<a class="fig-ref" href="#fig-17">Fig. 17</a>) measured lateral features of approximately 3.2 and 4.9 µm, close to nominal dimensions. Mask alignment and occasional metal bridges highlighted the trade-off between tight spacing and manufacturing yield. The custom devices were tested in the parent biosensor project, but the calibration curve used commercial planar chips.</p><figure id="fig-17"><a href="../assets/biosensor/fig-17.webp" rel="noopener" target="_blank"><img alt="SEM picture of the fabricated non-planar IDE chips." loading="lazy" src="../assets/biosensor/fig-17.webp"/></a><figcaption><strong>Fig. 17.</strong> SEM picture of the fabricated non-planar IDE chips.</figcaption></figure><p><a class="fig-ref" href="biosensor.html">← Return to the complete TBI biosensor project</a></p></article><article id="section-5"><h2>05 · References</h2><div class="bio-refs"><p id="ref-51">[51] A. Guimer`a, G. Gabriel, E. Prats-Alfonso, N. Abramova, A. Bratov, and R. Villa, “Effect of surface conductivity on the sensitivity of interdigitated impedimetric sensors and their design considerations,” Sensors and Actuators B: Chemical, vol. 207, p. 1010–1018, Feb. 2015. [Online]. Available: http://dx.doi.org/10.1016/j.snb.2014.10.134</p><p id="ref-52">[52] S. Brosel-Oliu, N. Abramova, N. Uria, and A. Bratov, “Impedimetric transducers based on interdigitated electrode arrays for bacterial detection – a review,” Analytica Chimica Acta, vol. 1088, p. 1–19, Dec. 2019. [Online]. Available: http://dx.doi.org/10.1016/j.aca.2019.09.026</p><p id="ref-53">[53] V. Kesler, B. Murmann, and H. T. Soh, “Going beyond the debye length: Overcoming charge screening limitations in next-generation bioelectronic sensors,” ACS Nano, vol. 14, no. 12, p. 16194–16201, Nov. 2020. [Online]. Available: http://dx.doi.org/10.1021/acsnano.0c08622</p><p id="ref-55">[55] A. Bratov, J. Ram´on-Azc´on, N. Abramova, A. Merlos, J. Adrian, F. S´anchez-Baeza, M.-P. Marco, and C. Dom´ınguez, “Three-dimensional interdigitated electrode array as a transducer for label-free biosensors,” Biosensors and Bioelectronics, vol. 24, no. 4, p. 729–735, Dec. 2008. [Online]. Available: http://dx.doi.org/10.1016/j.bios.2008.06.057</p><p id="ref-59">[59] D. E. Suarez, Ed., Smart Sensors &amp; Sensing Technology. Hauppauge, NY: Nova Science, Oct. 2011.</p><p id="ref-60">[60] S. Holm, T. Holm, and G. Martinsen, “Simple circuit equivalents for the constant phase element,” PLOS ONE, vol. 16, no. 3, p. e0248786, Mar. 2021. [Online]. Available: http://dx.doi.org/10.1371/journal.pone.0248786</p><p id="ref-61">[61] C. Zhang, S. Lu, R. Mao, W. Chen, L. Tan, Q. Zhou, and J. Yang, “An analysis of electric double layers near comb electrodes using the linearized poisson-nernst-planck theory,” Journal of Applied Physics, vol. 121, no. 4, Jan. 2017. [Online]. Available: http://dx.doi.org/10.1063/1.4974468</p></div></article></div></div></main><footer><div class="wrap">© 2026 Roman Koval · Engineering portfolio</div></footer><script>(()=>{const detail=document.querySelector('.detail'),buttons=[...document.querySelectorAll('[data-layout]')];function setLayout(mode){detail.classList.toggle('two-column',mode==='double');buttons.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.layout===mode)))}buttons.forEach(b=>b.addEventListener('click',()=>setLayout(b.dataset.layout)));setLayout('double')})();</script></body></html>
