@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+
+<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1" name="viewport"/><title>2D LAO/STO HFET model | Roman Koval</title><meta content="A two-dimensional LAO/STO heterojunction field-effect transistor model extending the 1D density-gradient formulation to lateral transport, contact engineering, device characteristics and high-permitti" name="description"/><meta content="#f8faf9" name="theme-color"/><link href="../assets/style.css" rel="stylesheet"/><style>
+.detail{max-width:950px}
+.detail h1{font-size:clamp(36px,5vw,58px)}
+.detail .lead{max-width:850px}
+.detail figure{margin:22px 0 10px;padding:14px;background:white;border:1px solid var(--line);border-radius:10px}
+.detail figure img{display:block;width:100%;height:auto}
+.detail figcaption{font-size:12px;color:var(--muted);margin-top:12px}
+.detail article p+p{margin-top:12px}
+.specs{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin:25px 0}
+.specs div{padding:16px;background:white;border:1px solid var(--line);border-radius:8px}
+.specs strong{display:block;font-size:25px;color:var(--accent)}
+.specs small{color:var(--muted)}
+.table-scroll{overflow-x:auto;margin:18px 0}
+table{border-collapse:collapse;width:100%;font-size:14px;background:white}
+th,td{text-align:left;padding:10px;border-bottom:1px solid var(--line);white-space:nowrap}
+th{background:#e8efed}
+ol{padding-left:22px;color:var(--muted)}
+li{margin:8px 0}
+.toolline{margin:16px 0;font-size:14px}
+.warning{border-left:3px solid var(--accent);padding:10px 15px;background:#e8efed;margin-top:16px}
+
+.detail figure{width:50%;margin:22px auto 16px;padding:8px;border-radius:6px;max-width:100%;break-inside:avoid}
+
+.detail figure img{width:100%;height:auto;object-fit:contain}
+
+.detail figcaption{text-align:center;font-size:13px;line-height:1.45;margin:9px 3px 4px;color:var(--ink)}
+
+.detail figure a{display:block}
+.detail figure a:hover img{opacity:.88}
+
+.detail .fig-ref,.contents a{color:var(--accent);text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
+
+.detail .contents{border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:17px 0;margin:20px 0 8px}
+
+.contents h2{font-size:15px;letter-spacing:0;margin:0 0 10px}
+.contents ol{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px 24px;list-style:none;padding:0;margin:0;font-size:13px}
+.contents li{margin:0}
+.contents .num{display:inline-block;width:28px;color:var(--muted);font-variant-numeric:tabular-nums}
+
+.layout-control{display:flex;align-items:center;gap:6px;justify-content:flex-end;margin:10px 0 16px;font-size:12px;color:var(--muted)}
+
+.layout-control button{display:inline-flex;align-items:center;gap:6px;background:white;border:1px solid var(--line);border-radius:5px;padding:7px 10px;color:var(--muted);font:inherit;cursor:pointer}
+.layout-control button[aria-pressed=true]{background:#e8efed;color:var(--accent);border-color:var(--accent)}
+.layout-control svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.5}
+
+#main.wide-layout{max-width:1450px}
+.detail.two-column{max-width:1320px}
+.two-column .paper-body{column-count:2;column-gap:44px;column-rule:1px solid var(--line)}
+.two-column .paper-body article{padding:18px 0}
+.two-column .paper-body h2{font-size:23px;break-after:avoid}
+.two-column .paper-body p{orphans:3;widows:3}
+.two-column .paper-body figure{width:90%;margin:15px auto}
+.two-column .table-scroll,.two-column .warning{break-inside:avoid}
+.two-column .paper-body article:first-child{padding-top:0}
+.paper-body h2{break-after:avoid}
+.two-column .paper-body{font-size:15px}
+.two-column table{font-size:12px}
+.two-column th,.two-column td{padding:6px}
+.two-column .intro-figure{max-width:475px}
+
+@media(max-width:850px){.two-column .paper-body{column-count:1;column-rule:none}
+.two-column .paper-body figure,.detail figure{width:80%}
+.layout-control{display:none}
+}
+@media(max-width:530px){.contents ol{grid-template-columns:1fr}
+.detail figure,.two-column .paper-body figure{width:100%}
+.detail figcaption{font-size:13px}
+}
+
+
+/* Fixed-width introduction; only the technical body changes reading layout. */
+#main, #main.wide-layout{max-width:1450px}
+
+.detail,.detail.two-column{max-width:1320px;margin-inline:auto}
+
+.detail > :not(.paper-body){max-width:950px;margin-left:auto;margin-right:auto}
+
+.detail > .back{display:block}
+.detail > h1,.detail > .eyebrow,.detail > .lead,.detail > .toolline{width:100%}
+
+.detail > .intro-figure,.two-column .intro-figure{width:min(85%,760px);max-width:760px;margin:22px auto 16px}
+
+.detail > article{padding-top:16px;padding-bottom:8px}
+
+.detail .contents h2{font-size:20px}
+.detail .contents ol{font-size:17px;gap:8px 24px}
+
+.layout-control{justify-content:flex-start;font-size:14px}
+
+.paper-body{max-width:950px;margin-inline:auto}
+
+.two-column .paper-body{max-width:1320px}
+
+.detail .paper-body figure{width:82%;max-width:760px}
+
+.detail .paper-body .compact-figure{width:65%;max-width:560px}
+
+.detail.two-column .paper-body figure{width:90%;max-width:none}
+
+.detail.two-column .paper-body .compact-figure{width:65%}
+
+@media(max-width:850px){.detail.two-column .paper-body figure,.detail .paper-body figure{width:90%;max-width:760px}
+.detail.two-column .paper-body .compact-figure{width:65%;max-width:560px}
+}
+
+@media(max-width:530px){.detail .contents ol{font-size:16px}
+.detail > .intro-figure,.detail .paper-body figure,.detail.two-column .paper-body figure{width:100%}
+.detail .paper-body .compact-figure,.detail.two-column .paper-body .compact-figure{width:90%}
+}
+
+/* New project safeguard: keep table wrappers intact in either mode. */
+.detail .table-scroll{break-inside:avoid;max-width:100%}
+.detail .paper-body article{min-width:0}
+/* Report-enabled projects: compact, fixed-width top download row. */
+.detail > .specs{margin-bottom:8px}
+.detail > .report-download-top{display:flex;justify-content:flex-end;margin:0 auto 6px;width:100%;max-width:950px}
+.detail > .report-download-top + article{padding-top:8px}
+.report-download-button{background:#a33e42;color:white;border-color:#a33e42}
+.report-download-button:hover{background:#8c3034;color:white;border-color:#8c3034}
+
+.detail .paper-body .figure-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px;width:100%;margin:16px 0;break-inside:avoid}.detail .paper-body .figure-pair figure,.detail.two-column .paper-body .figure-pair figure{width:100%;max-width:none;margin:0;padding:5px;min-width:0}.detail .paper-body .figure-pair img{width:100%;height:auto}.detail .paper-body .figure-pair figcaption{font-size:13px}.detail > .intro-figure{width:min(85%,760px)}.detail .table-scroll{break-inside:avoid}.detail table td,.detail table th{white-space:normal}.detail .note{font-size:13px;margin-top:8px}
+.detail table caption{text-align:left;font-size:13px;font-weight:650;color:var(--ink);padding:5px 0}.detail .paper-body figure{padding:8px}.detail > .intro-figure{width:min(85%,760px)}
+
+
+.rf-equation{font-family:Cambria,Georgia,serif;text-align:center;background:#fff;border:1px solid var(--line);border-radius:5px;padding:8px;margin:12px 0;font-size:16px;line-height:1.9;overflow-wrap:anywhere;break-inside:avoid}.lna-flow{font-size:14px;color:var(--accent);font-weight:650;padding:12px 0;line-height:1.8}.detail .paper-body #fig-4{width:100%;max-width:none}.detail .paper-body .figure-pair figure{display:flex;flex-direction:column;justify-content:center}.detail .paper-body .figure-pair img{max-height:300px;object-fit:contain}
+
+.detail > .intro-figure{width:90%;max-width:950px}.detail .paper-body figure{width:100%;max-width:none}.detail .paper-body figure[id]{box-sizing:border-box}.bio-refs{font-size:12px;overflow-wrap:anywhere}.bio-refs p{margin:8px 0}.related-card{display:flex;gap:18px;align-items:center;border:1px solid var(--line);border-radius:8px;background:white;padding:14px;text-decoration:none;color:inherit}.related-card img{width:32%;max-height:140px;object-fit:contain}.related-card h3{margin:0 0 5px}.related-card p{margin:4px 0}.bio-logo{display:block;width:170px;height:auto;object-fit:contain;margin:12px 0}.detail .paper-body h2{scroll-margin-top:85px}.bio-refs p{scroll-margin-top:85px}</style><style>/* Final mixer figure sizes, relative to the preceding version. */
+.detail .paper-body #fig-2,.detail.two-column .paper-body #fig-2,.detail .paper-body #fig-3,.detail.two-column .paper-body #fig-3,.detail .paper-body #fig-4,.detail.two-column .paper-body #fig-4{width:85%;max-width:none}
+.detail .paper-body #fig-9,.detail.two-column .paper-body #fig-9{width:52%;max-width:360px}
+.detail .paper-body #fig-11,.detail.two-column .paper-body #fig-11{width:72.25%;max-width:none}
+.detail .paper-body #fig-14,.detail.two-column .paper-body #fig-14{width:60%;max-width:none}
+@media(max-width:530px){.detail .paper-body #fig-9,.detail.two-column .paper-body #fig-9{width:70%}.detail .paper-body #fig-14,.detail.two-column .paper-body #fig-14{width:85%}}
+</style><style>.detail figure img,.related-card img{background:#fff}.detail figure figcaption a{display:inline}.detail .paper-body figure{box-sizing:border-box}.detail > .bio-logo{display:block;width:170px;height:auto;margin:8px auto 12px;object-fit:contain}.detail .paper-body #fig-2,.detail.two-column .paper-body #fig-2{width:100%;max-width:none}.detail .paper-body #fig-7,.detail.two-column .paper-body #fig-7{width:80%;max-width:none}.detail .paper-body #fig-11,.detail.two-column .paper-body #fig-11{width:100%;max-width:none}.detail .paper-body #fig-18,.detail.two-column .paper-body #fig-18,.detail .paper-body #fig-19,.detail.two-column .paper-body #fig-19{width:70%;max-width:none}</style><style>.detail .contribution-lead{margin-top:12px}.detail figure img,.detail .related-card img,.detail .bio-logo{background:#fff}.bio-reading{display:flex;flex-wrap:wrap;align-items:center}.bio-reading .report-download-button{margin-left:auto}@media(max-width:850px){.bio-reading{display:flex}.bio-reading > span,.bio-reading > button{display:none}}</style><style>.detail > .lead{font-size:16px;line-height:1.65}.detail > .bio-logo{background:transparent!important}</style><style>.detail .paper-body figure[id]{width:100%;max-width:none}.detail > .lead{font-size:16px;line-height:1.65}.thesis-logos{display:flex;justify-content:center;align-items:center;gap:24px;padding:12px 0;flex-wrap:wrap}.thesis-logos img{width:140px;height:48px;object-fit:contain;background:transparent}.subproject-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.subproject-grid .related-card{min-width:0}.subproject-grid .related-card:hover{transform:translateY(-3px);box-shadow:0 6px 16px #132a3320}.subprojects h2{font-size:23px}.presentation-download{background:#285c9e;color:white;border-color:#285c9e}.presentation-download:hover{background:#204a80;color:white}.bio-reading .presentation-download{margin-left:0}.detail .bio-reading{gap:8px}.detail .paper-body figure figcaption a{display:inline}.detail figure{scroll-margin-top:85px}@media(max-width:720px){.subproject-grid{grid-template-columns:1fr}.thesis-logos img{width:100px;height:38px}.bio-reading .report-download-button{margin-left:0}}</style></head><body><a class="skip" href="#main">Skip to content</a><header><div class="wrap nav"><a class="brand" href="../index.html">Roman Koval<b>.</b></a><nav aria-label="Main navigation"><a href="../index.html#projects">Projects</a><a href="../index.html#resume">Resume</a><a href="../index.html#contact">Contact</a></nav></div></header><main class="wrap wide-layout" id="main"><div class="detail two-column"><a class="back" href="../index.html#projects">← All projects</a><div class="eyebrow">2024 · University of Twente · Thesis sub-project</div><h1>2D LAO/STO HFET model</h1><p class="lead">A two-dimensional LAO/STO heterojunction field-effect transistor model extending the 1D density-gradient formulation to lateral transport, contact engineering, device characteristics and high-permittivity effects.</p><p><a class="fig-ref" href="device-modelling.html">Part of the quantum-corrected semiconductor device modelling thesis →</a></p><p class="toolline"><strong>Tools and skills:</strong> COMSOL · FEM · Semiconductor transport · Density-gradient theory</p><div class="specs"><div><strong>0.5 µm</strong><small>Modelled channel length</small></div><div><strong>5 nm</strong><small>LAO thickness</small></div><div><strong>96 pm</strong><small>Finest maximum mesh size</small></div><div><strong>300</strong><small>Nominal STO relative permittivity</small></div></div><figure class="intro-figure" id="fig-18"><a href="../assets/bsc-thesis/fig-18.webp" rel="noopener" target="_blank"><img alt="Geometry and physical extends of the 2D HFET model and parameters used." loading="lazy" src="../assets/bsc-thesis/fig-18.webp"/></a><figcaption>Fig. 18. Geometry and physical extends of the 2D HFET model and parameters used.</figcaption></figure><div class="contents"><h2>Contents</h2><ol><li><span class="num">01</span><a href="#section-1">Device geometry and terminal conditions</a></li><li><span class="num">02</span><a href="#section-2">Contact vacancy engineering</a></li><li><span class="num">03</span><a href="#section-3">Adaptive mesh and study sequence</a></li><li><span class="num">04</span><a href="#section-4">Spatial carrier distribution</a></li><li><span class="num">05</span><a href="#section-5">Current characteristics and high-k electrostatics</a></li><li><span class="num">06</span><a href="#section-6">Scope and next steps</a></li><li><span class="num">07</span><a href="#section-7">References</a></li></ol></div><div aria-label="Reading layout" class="layout-control bio-reading" role="group"><span>Reading layout</span><button aria-controls="paper-body" aria-pressed="false" data-layout="single" title="Single column" type="button"><svg aria-hidden="true" viewbox="0 0 24 24"><rect height="18" rx="1" width="14" x="5" y="3"></rect><path d="M8 7h8M8 11h8M8 15h8"></path></svg>Single</button><button aria-controls="paper-body" aria-pressed="true" data-layout="double" title="Two columns" type="button"><svg aria-hidden="true" viewbox="0 0 24 24"><rect height="18" rx="1" width="18" x="3" y="3"></rect><path d="M12 3v18M5 7h5M5 11h5M5 15h5M14 7h5M14 11h5M14 15h5"></path></svg>Double</button></div><div class="paper-body" id="paper-body"><article id="section-1"><h2>01 · Device geometry and terminal conditions</h2><p>The geometry in <a class="fig-ref" href="#fig-18">Fig. 18</a> extends the <a class="fig-ref" href="heterojunction-1d.html">1D heterojunction model</a> by introducing lateral source and drain contacts and a variable channel length. Metal boundaries rather than explicit metallic domains reduce the computational complexity and permit the entire device to remain within the Semiconductor Module.</p><div class="table-scroll"><table><thead><tr><th>Geometry parameter</th><th>Value</th></tr></thead><tbody><tr><td>Channel length</td><td>0.5 µm</td></tr><tr><td>Source / drain width</td><td>30 nm each</td></tr><tr><td>Gate-contact spacer</td><td>0.1 µm each</td></tr><tr><td>Gate width</td><td>0.3 µm</td></tr><tr><td>LAO thickness</td><td>5 nm</td></tr><tr><td>STO thickness (2D)</td><td>200 nm</td></tr><tr><td>Contact recess</td><td>20 nm</td></tr><tr><td>Gate dielectric</td><td>4 nm</td></tr></tbody></table></div><p>The top gate was represented by a thin dielectric boundary, the material interface by continuous quasi-Fermi levels, and the remaining non-contact boundaries by insulating conditions.</p></article><article id="section-2"><h2>02 · Contact vacancy engineering</h2><p>Without local donor doping, ideal ohmic contacts produce hole-rich regions near the source and drain, visible in <a class="fig-ref" href="#fig-22">Fig. 22</a>. These act as oppositely oriented junction barriers in the electron conduction path. The model therefore required a physically motivated contact region instead of relying solely on ideal terminal conditions.</p><figure class="" id="fig-22"><a href="../assets/bsc-thesis/fig-22.webp" rel="noopener" target="_blank"><img alt="(a) Electron density and (b) hole density for the 2D HEMT model assuming no oxygen vacancies at the interface with drain/source terminals." loading="lazy" src="../assets/bsc-thesis/fig-22.webp"/></a><figcaption>Fig. 22. (a) Electron density and (b) hole density for the 2D HEMT model assuming no oxygen vacancies at the interface with drain/source terminals.</figcaption></figure><p>Argon ion milling during contact fabrication can produce conductive STO through oxygen vacancies <a class="fig-ref" href="#ref-48">[48]</a>. I represented these vacancies with a Gaussian donor profile with 10 nm decay length. <a class="fig-ref" href="#fig-20">Fig. 20</a> shows the three doping regions, including the LAO surface and STO bulk inherited from the 1D model.</p><figure class="" id="fig-20"><a href="../assets/bsc-thesis/fig-20.webp" rel="noopener" target="_blank"><img alt="Donor (blue) and acceptor (red) doping to model the oxygen vacancies at the LAO surface, strontium vacancies in the bulk of STO and the oxygen vacancies at the interface with drain/source contacts. The part of the HFET highlighted with a box in (a) is shown with a close-up in (b)." loading="lazy" src="../assets/bsc-thesis/fig-20.webp"/></a><figcaption>Fig. 20. Donor (blue) and acceptor (red) doping to model the oxygen vacancies at the LAO surface, strontium vacancies in the bulk of STO and the oxygen vacancies at the interface with drain/source contacts. The part of the HFET highlighted with a box in (a) is shown with a close-up in (b).</figcaption></figure></article><article id="section-3"><h2>03 · Adaptive mesh and study sequence</h2><p>Three mesh refinement levels were introduced to resolve the steep carrier gradients near the interface and terminals. The maximum sizes were 16 nm, 0.48 nm and 96 pm, with the finest mesh at the heterojunction and gate (<a class="fig-ref" href="#fig-21">Fig. 21</a>).</p><figure class="" id="fig-21"><a href="../assets/bsc-thesis/fig-21.webp" rel="noopener" target="_blank"><img alt="The meshing of the 2D HFET model with three levels of refinement." loading="lazy" src="../assets/bsc-thesis/fig-21.webp"/></a><figcaption>Fig. 21. The meshing of the 2D HFET model with three levels of refinement.</figcaption></figure><p>The first two study steps establish semiconductor equilibrium while ramping doping and band alignment. The final stationary step permits nonzero terminal bias, with continuation in drain voltage. A 0.5 V parameter step was used for the reported current sweeps. This required approximately 11 hours for the cited contact-density comparison.</p></article><article id="section-4"><h2>04 · Spatial carrier distribution</h2><p><a class="fig-ref" href="#fig-23">Fig. 23</a> demonstrates the effect of adding donor-like oxygen vacancies near the contacts. The confined electron channel becomes continuous across the device at zero drain bias. Increasing drain bias to 2 V and 4 V produces depletion near the biased contact and narrows the conducting region.</p><figure class="" id="fig-23"><a href="../assets/bsc-thesis/fig-23.webp" rel="noopener" target="_blank"><img alt="The effect of introducing oxygen vacancies at the source/drain interface with STO and the carrier depletion at higher Vds." loading="lazy" src="../assets/bsc-thesis/fig-23.webp"/></a><figcaption>Fig. 23. The effect of introducing oxygen vacancies at the source/drain interface with STO and the carrier depletion at higher Vds.</figcaption></figure><p>The simulated spatial distributions demonstrate the importance of contact modelling separately from the intrinsic heterointerface.</p></article><article id="section-5"><h2>05 · Current characteristics and high-k electrostatics</h2><p>The contact vacancy concentrations 0.1 N<sub>VO</sub> and 0.001 N<sub>VO</sub> were compared against previously reported experimental characteristics <a class="fig-ref" href="#ref-8">[8]</a> in <a class="fig-ref" href="#fig-24">Fig. 24</a>. The higher contact doping produced approximately twice the drain current. Gate response was much less sensitive to this contact parameter.</p><figure class="" id="fig-24"><a href="../assets/bsc-thesis/fig-24.webp" rel="noopener" target="_blank"><img alt="The Id–Vds and Id–Vg characteristics for (a-b) experimental HFET (adapted from [8]), the 2D models with (c-d) Ncontacts = 0.1 NVO and (e-f) Ncontacts = 0.001 NVO." loading="lazy" src="../assets/bsc-thesis/fig-24.webp"/></a><figcaption>Fig. 24. The Id–Vds and Id–Vg characteristics for (a-b) experimental HFET (adapted from [8]), the 2D models with (c-d) Ncontacts = 0.1 NVO and (e-f) Ncontacts = 0.001 NVO.</figcaption></figure><p>The reference device had a 5 µm channel rather than the simulated 0.5 µm channel. Current magnitude and saturation therefore cannot be interpreted as a quantitative match. <a class="fig-ref" href="#fig-25">Fig. 25</a> shows the potential along a cutline 5 nm below the heterojunction. The barrier is more responsive at negative gate bias, and its smearing is consistent with the high-permittivity and short-channel effects discussed in <a class="fig-ref" href="#ref-23">[23]</a>.</p><figure class="" id="fig-25"><a href="../assets/bsc-thesis/fig-25.webp" rel="noopener" target="_blank"><img alt="Potential map of the conduction channel at z = −5 nm between source and drain terminals." loading="lazy" src="../assets/bsc-thesis/fig-25.webp"/></a><figcaption>Fig. 25. Potential map of the conduction channel at z = −5 nm between source and drain terminals.</figcaption></figure><p>A separate comparison at STO relative permittivities of 100 and 300 showed higher simulated current for the lower permittivity. This sweep isolated permittivity from other temperature-dependent properties; the available results did not establish a complete trend.</p></article><article id="section-6"><h2>06 · Scope and next steps</h2><p>The 2D model enabled spatial carrier and terminal-current analysis using the same quantum-corrected physical formulation as the 1D model. Further work would calibrate the contact doping to measured resistance, refine the solver continuation sequence and incorporate field- and temperature-dependent material properties. The reported results establish a modelling method and selected physical trends, not full experimental validation.</p></article><article id="section-7"><h2>07 · References</h2><div class="bio-refs"><p id="ref-8">[8] A. E. Smink et al., Effects of high-permittivity substrate on FET operation and characterization, manuscript in preparation (as cited in the 2024 thesis).</p><p id="ref-23">[23] A. E. M. Smink, Manifold field effects at a complex oxide interface, PhD thesis, University of Twente, 2019.</p><p id="ref-48">[48] D. W. Reagor and V. Y. Butko, Highly conductive nanolayers on strontium titanate produced by preferential ion-beam etching, Nature Materials 4, 593–596 (2005).</p></div></article></div></div></main><footer><div class="wrap">© 2026 Roman Koval · Engineering portfolio</div></footer><script>(()=>{const detail=document.querySelector('.detail'),buttons=[...document.querySelectorAll('[data-layout]')];function setLayout(mode){detail.classList.toggle('two-column',mode==='double');buttons.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.layout===mode)))}buttons.forEach(b=>b.addEventListener('click',()=>setLayout(b.dataset.layout)));setLayout('double')})();</script></body></html>
