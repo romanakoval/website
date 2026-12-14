@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+
+<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1" name="viewport"/><title>1.9 GHz silicon RF transformer design | Roman Koval</title><meta content="Interleaved copper transformer layout, electromagnetic simulation and lumped-element modelling for a differential RF output stage." name="description"/><meta content="#f8faf9" name="theme-color"/><link href="../assets/style.css" rel="stylesheet"/><style>
+.detail{max-width:950px}
+.detail h1{font-size:clamp(36px,5vw,58px)}
+.detail .lead{max-width:850px}
+.detail figure{margin:22px 0 10px;padding:14px;background:white;border:1px solid var(--line);border-radius:10px}
+.detail figure img{display:block;width:100%;height:auto}
+.detail figcaption{font-size:12px;color:var(--muted);margin-top:12px}
+.detail article p+p{margin-top:12px}
+.specs{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin:25px 0}
+.specs div{padding:16px;background:white;border:1px solid var(--line);border-radius:8px}
+.specs strong{display:block;font-size:25px;color:var(--accent)}
+.specs small{color:var(--muted)}
+.table-scroll{overflow-x:auto;margin:18px 0}
+table{border-collapse:collapse;width:100%;font-size:14px;background:white}
+th,td{text-align:left;padding:10px;border-bottom:1px solid var(--line);white-space:nowrap}
+th{background:#e8efed}
+ol{padding-left:22px;color:var(--muted)}
+li{margin:8px 0}
+.toolline{margin:16px 0;font-size:14px}
+.warning{border-left:3px solid var(--accent);padding:10px 15px;background:#e8efed;margin-top:16px}
+
+.detail figure{width:50%;margin:22px auto 16px;padding:8px;border-radius:6px;max-width:100%;break-inside:avoid}
+
+.detail figure img{width:100%;height:auto;object-fit:contain}
+
+.detail figcaption{text-align:center;font-size:13px;line-height:1.45;margin:9px 3px 4px;color:var(--ink)}
+
+.detail figure a{display:block}
+.detail figure a:hover img{opacity:.88}
+
+.detail .fig-ref,.contents a{color:var(--accent);text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
+
+.detail .contents{border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:17px 0;margin:20px 0 8px}
+
+.contents h2{font-size:15px;letter-spacing:0;margin:0 0 10px}
+.contents ol{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px 24px;list-style:none;padding:0;margin:0;font-size:13px}
+.contents li{margin:0}
+.contents .num{display:inline-block;width:28px;color:var(--muted);font-variant-numeric:tabular-nums}
+
+.layout-control{display:flex;align-items:center;gap:6px;justify-content:flex-end;margin:10px 0 16px;font-size:12px;color:var(--muted)}
+
+.layout-control button{display:inline-flex;align-items:center;gap:6px;background:white;border:1px solid var(--line);border-radius:5px;padding:7px 10px;color:var(--muted);font:inherit;cursor:pointer}
+.layout-control button[aria-pressed=true]{background:#e8efed;color:var(--accent);border-color:var(--accent)}
+.layout-control svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.5}
+
+#main.wide-layout{max-width:1450px}
+.detail.two-column{max-width:1320px}
+.two-column .paper-body{column-count:2;column-gap:44px;column-rule:1px solid var(--line)}
+.two-column .paper-body article{padding:18px 0}
+.two-column .paper-body h2{font-size:23px;break-after:avoid}
+.two-column .paper-body p{orphans:3;widows:3}
+.two-column .paper-body figure{width:90%;margin:15px auto}
+.two-column .table-scroll,.two-column .warning{break-inside:avoid}
+.two-column .paper-body article:first-child{padding-top:0}
+.paper-body h2{break-after:avoid}
+.two-column .paper-body{font-size:15px}
+.two-column table{font-size:12px}
+.two-column th,.two-column td{padding:6px}
+.two-column .intro-figure{max-width:475px}
+
+@media(max-width:850px){.two-column .paper-body{column-count:1;column-rule:none}
+.two-column .paper-body figure,.detail figure{width:80%}
+.layout-control{display:none}
+}
+@media(max-width:530px){.contents ol{grid-template-columns:1fr}
+.detail figure,.two-column .paper-body figure{width:100%}
+.detail figcaption{font-size:13px}
+}
+
+
+/* Fixed-width introduction; only the technical body changes reading layout. */
+#main, #main.wide-layout{max-width:1450px}
+
+.detail,.detail.two-column{max-width:1320px;margin-inline:auto}
+
+.detail > :not(.paper-body){max-width:950px;margin-left:auto;margin-right:auto}
+
+.detail > .back{display:block}
+.detail > h1,.detail > .eyebrow,.detail > .lead,.detail > .toolline{width:100%}
+
+.detail > .intro-figure,.two-column .intro-figure{width:min(85%,760px);max-width:760px;margin:22px auto 16px}
+
+.detail > article{padding-top:16px;padding-bottom:8px}
+
+.detail .contents h2{font-size:20px}
+.detail .contents ol{font-size:17px;gap:8px 24px}
+
+.layout-control{justify-content:flex-start;font-size:14px}
+
+.paper-body{max-width:950px;margin-inline:auto}
+
+.two-column .paper-body{max-width:1320px}
+
+.detail .paper-body figure{width:82%;max-width:760px}
+
+.detail .paper-body .compact-figure{width:65%;max-width:560px}
+
+.detail.two-column .paper-body figure{width:90%;max-width:none}
+
+.detail.two-column .paper-body .compact-figure{width:65%}
+
+@media(max-width:850px){.detail.two-column .paper-body figure,.detail .paper-body figure{width:90%;max-width:760px}
+.detail.two-column .paper-body .compact-figure{width:65%;max-width:560px}
+}
+
+@media(max-width:530px){.detail .contents ol{font-size:16px}
+.detail > .intro-figure,.detail .paper-body figure,.detail.two-column .paper-body figure{width:100%}
+.detail .paper-body .compact-figure,.detail.two-column .paper-body .compact-figure{width:90%}
+}
+
+/* New project safeguard: keep table wrappers intact in either mode. */
+.detail .table-scroll{break-inside:avoid;max-width:100%}
+.detail .paper-body article{min-width:0}
+/* Report-enabled projects: compact, fixed-width top download row. */
+.detail > .specs{margin-bottom:8px}
+.detail > .report-download-top{display:flex;justify-content:flex-end;margin:0 auto 6px;width:100%;max-width:950px}
+.detail > .report-download-top + article{padding-top:8px}
+.report-download-button{background:#a33e42;color:white;border-color:#a33e42}
+.report-download-button:hover{background:#8c3034;color:white;border-color:#8c3034}
+
+.detail .paper-body .figure-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px;width:100%;margin:16px 0;break-inside:avoid}.detail .paper-body .figure-pair figure,.detail.two-column .paper-body .figure-pair figure{width:100%;max-width:none;margin:0;padding:5px;min-width:0}.detail .paper-body .figure-pair img{width:100%;height:auto}.detail .paper-body .figure-pair figcaption{font-size:13px}.detail > .intro-figure{width:min(85%,760px)}.detail .table-scroll{break-inside:avoid}.detail table td,.detail table th{white-space:normal}.detail .note{font-size:13px;margin-top:8px}
+.detail table caption{text-align:left;font-size:13px;font-weight:650;color:var(--ink);padding:5px 0}.detail .paper-body figure{padding:8px}.detail > .intro-figure{width:min(85%,760px)}
+
+
+.rf-equation{font-family:Cambria,Georgia,serif;text-align:center;background:#fff;border:1px solid var(--line);border-radius:5px;padding:8px;margin:12px 0;font-size:16px;line-height:1.9;overflow-wrap:anywhere;break-inside:avoid}.lna-flow{font-size:14px;color:var(--accent);font-weight:650;padding:12px 0;line-height:1.8}.detail .paper-body #fig-4{width:100%;max-width:none}.detail .paper-body .figure-pair figure{display:flex;flex-direction:column;justify-content:center}.detail .paper-body .figure-pair img{max-height:300px;object-fit:contain}
+.detail > .intro-figure{width:min(65%,620px);max-width:620px}.detail .paper-body #fig-4,.detail .paper-body #fig-6{width:76%;max-width:650px}.detail.two-column .paper-body #fig-4,.detail.two-column .paper-body #fig-6{width:85%;max-width:none}</style></head><body><a class="skip" href="#main">Skip to content</a><header><div class="wrap nav"><a class="brand" href="../index.html">Roman Koval<b>.</b></a><nav aria-label="Main navigation"><a href="../index.html#projects">Projects</a><a href="../index.html#resume">Resume</a><a href="../index.html#contact">Contact</a></nav></div></header><main class="wrap wide-layout" id="main"><div class="detail two-column"><a class="back" href="../index.html#projects">← All projects</a><div class="eyebrow">TU Delft · 2025</div><h1>1.9 GHz silicon RF transformer design</h1><p class="lead">Interleaved copper transformer layout, electromagnetic simulation and lumped-element modelling for a differential RF output stage.</p><p class="toolline"><strong>Tools &amp; skills:</strong> Keysight ADS · Momentum EM · RF layout · S-parameters · Equivalent-circuit modelling</p><div class="specs"><div><strong>1.9 GHz</strong><small>Design frequency</small></div><div><strong>143.8 µm</strong><small>Optimised outer dimension</small></div><div><strong>0.60</strong><small>EM-extracted coupling</small></div><div><strong>4.81 dB</strong><small>Simulated insertion loss</small></div></div><article><h2>Design objective</h2><p>Replace the ideal transformer used in the differential BJT output stage with a planar silicon-technology transformer. The circuit targets 1:1 impedance transformation between 12.5 Ω terminations at 1.9 GHz, accounting for finite magnetic coupling, output capacitance and conductor losses.</p><div class="lna-flow">Size coupled inductors → Tune leakage inductance → Optimise spiral geometry → Extract EM parameters → Co-simulate tuning network → Fit lumped model</div></article><figure class="intro-figure" id="fig-1"><a href="../assets/transformer/layout.webp" rel="noopener" target="_blank"><img alt="Interleaved two-turn transformer layout with copper windings and underpasses." loading="lazy" src="../assets/transformer/layout.webp"/></a><figcaption><strong>Fig. 1. </strong>Interleaved two-turn transformer layout with copper windings and underpasses.</figcaption></figure><div aria-label="Table of contents" class="contents"><h2>Contents</h2><ol><li><span class="num">01</span><a href="#section-1">Circuit sizing and resonant compensation</a></li><li><span class="num">02</span><a href="#section-2">Physical layout and electromagnetic extraction</a></li><li><span class="num">03</span><a href="#section-3">EM and circuit co-simulation</a></li><li><span class="num">04</span><a href="#section-4">Lumped model and validation</a></li><li><span class="num">05</span><a href="#section-5">References</a></li></ol></div><div aria-label="Reading layout" class="layout-control" role="group"><span>Reading layout</span><button aria-controls="paper-body" aria-pressed="false" data-layout="single" title="Single column" type="button"><svg aria-hidden="true" viewbox="0 0 24 24"><rect height="18" rx="1" width="14" x="5" y="3"></rect><path d="M8 7h8M8 11h8M8 15h8"></path></svg>Single</button><button aria-controls="paper-body" aria-pressed="true" data-layout="double" title="Two columns" type="button"><svg aria-hidden="true" viewbox="0 0 24 24"><rect height="18" rx="1" width="18" x="3" y="3"></rect><path d="M12 3v18M5 7h5M5 11h5M5 15h5M14 7h5M14 11h5M14 15h5"></path></svg>Double</button></div><div class="paper-body" id="paper-body"><article id="section-1"><h2>01 · Circuit sizing and resonant compensation</h2><p>With equal source and load impedances, the initial model uses equal primary and secondary inductances and a target magnetic coupling coefficient of 0.7. A circuit sweep gives 1.47 nH per winding, placing the relatively flat transmission region near 1.9 GHz. The two 9 pF output capacitances of the differential transistor pair appear in series across the secondary.</p><div class="rf-equation">M = k<sub>m</sub>√(L<sub>p</sub>L<sub>s</sub>)<br/>C<sub>out</sub> = 9 pF / 2 = 4.5 pF<br/>ω<sub>0</sub> = 2πf<sub>0</sub><br/>C<sub>tune</sub> = 1/(ω<sub>0</sub>²L<sub>leak</sub>)</div><p>Primary-side capacitive tuning compensates the leakage inductance. The selected 6.22 pF capacitor improves simulated S₂₁ from −1.493 dB to −0.236 dB at 1.9 GHz in the initial coupled-inductor model. A secondary tuning capacitor of 1.72 pF complements the 4.5 pF output capacitance; it gives little additional benefit in this initial model.</p></article><article id="section-2"><h2>02 · Physical layout and electromagnetic extraction</h2><p>The transformer uses two interleaved copper spirals with symmetric underpasses. Geometry optimisation targets 1.47 nH per winding while reserving space for the second coil. The specified conductor thicknesses are 3.3 µm and 3 µm, with copper conductivity 5.8 × 10⁷ S/m.</p><figure class="" id="fig-2"><a href="../assets/transformer/stack.webp" rel="noopener" target="_blank"><img alt="Two-metal-layer stack used for the electromagnetic layout model." loading="lazy" src="../assets/transformer/stack.webp"/></a><figcaption><strong>Fig. 2. </strong>Two-metal-layer stack used for the electromagnetic layout model.</figcaption></figure><div class="table-scroll"><table><thead><tr><th>Layout parameter</th><th>Value</th></tr></thead><tbody><tr><td>Outer dimension</td><td>143.8 µm</td></tr><tr><td>Trace width</td><td>2 µm</td></tr><tr><td>Spacing parameter</td><td>6 µm</td></tr><tr><td>Turns per coil</td><td>2</td></tr></tbody></table></div><p>The four-port electromagnetic simulation is reduced to differential two-port impedance parameters. The winding inductances, mutual inductance, coupling and series losses are extracted at 1.9 GHz:</p><div class="rf-equation">L<sub>p</sub> = Im(Z<sub>11</sub>)/ω<br/>L<sub>s</sub> = Im(Z<sub>22</sub>)/ω<br/>M = Im(Z<sub>12</sub>)/ω<br/>k<sub>m</sub> = M/√(L<sub>p</sub>L<sub>s</sub>)<br/>R<sub>p</sub> = Re(Z<sub>11</sub>),   R<sub>s</sub> = Re(Z<sub>22</sub>)</div><div class="table-scroll"><table><thead><tr><th>Parameter</th><th>Target</th><th>EM result</th></tr></thead><tbody><tr><td>L<sub>p</sub></td><td>1.47 nH</td><td>1.524 nH</td></tr><tr><td>L<sub>s</sub></td><td>1.47 nH</td><td>1.745 nH</td></tr><tr><td>k<sub>m</sub></td><td>0.70</td><td>0.60</td></tr><tr><td>M</td><td>—</td><td>0.978 nH</td></tr><tr><td>R<sub>p</sub> / R<sub>s</sub></td><td>—</td><td>8.533 / 7.061 Ω</td></tr></tbody></table></div></article><article id="section-3"><h2>03 · EM and circuit co-simulation</h2><p>The extracted layout S-parameters are imported into the ADS schematic and combined with the primary and secondary tuning capacitors and 12.5 Ω terminations. This evaluates power transfer with the actual layout response rather than ideal coupled inductors.</p><figure class="" id="fig-3"><a href="../assets/transformer/em-circuit.webp" rel="noopener" target="_blank"><img alt="EM-extracted four-port transformer embedded in the tuned circuit." loading="lazy" src="../assets/transformer/em-circuit.webp"/></a><figcaption><strong>Fig. 3. </strong>EM-extracted four-port transformer embedded in the tuned circuit.</figcaption></figure><figure class="" id="fig-4"><a href="../assets/transformer/em-response.webp" rel="noopener" target="_blank"><img alt="Simulated transmission and input reflection of the tuned EM transformer." loading="lazy" src="../assets/transformer/em-response.webp"/></a><figcaption><strong>Fig. 4. </strong>Simulated transmission and input reflection of the tuned EM transformer.</figcaption></figure><p>At 1.902 GHz the tuned EM model gives S₂₁ = −4.812 dB, corresponding to approximately 33% transmitted incident power under the specified port reference impedances. The finite coupling and winding losses are included in this response.</p></article><article id="section-4"><h2>04 · Lumped model and validation</h2><p>A compact equivalent circuit is constructed from the extracted inductances, mutual coupling and series resistances. Cross-coupling and parallel parasitic capacitors are adjusted to reproduce the EM transmission characteristic.</p><figure class="" id="fig-5"><a href="../assets/transformer/lumped.webp" rel="noopener" target="_blank"><img alt="Lumped transformer model including winding resistance, mutual coupling and parasitic capacitances." loading="lazy" src="../assets/transformer/lumped.webp"/></a><figcaption><strong>Fig. 5. </strong>Lumped transformer model including winding resistance, mutual coupling and parasitic capacitances.</figcaption></figure><div class="rf-equation">C<sub>cross</sub> = 1.3 pF<br/>C<sub>par</sub> = 24 pF<br/>C<sub>tune,2</sub> = C<sub>tune</sub> − C<sub>out</sub> = 1.72 pF</div><figure class="" id="fig-6"><a href="../assets/transformer/comparison.webp" rel="noopener" target="_blank"><img alt="Transmission comparison between the lumped model (blue) and EM layout (magenta)." loading="lazy" src="../assets/transformer/comparison.webp"/></a><figcaption><strong>Fig. 6. </strong>Transmission comparison between the lumped model (blue) and EM layout (magenta).</figcaption></figure><p>The fitted lumped model follows the EM transmission response up to approximately 2.5 GHz. At higher frequencies the responses diverge, defining the useful frequency range of this compact approximation for circuit-level simulations.</p></article><article id="section-5"><h2>05 · References</h2><ol><li>J. R. Long, “Monolithic transformers for silicon RF IC design,” <em>IEEE Journal of Solid-State Circuits</em>, vol. 35, no. 9, pp. 1368–1382, Sept. 2000.</li><li>TU Delft, EE4605, <em>A Transformer in Silicon Technology</em>, 2024–2025, design specification.</li></ol></article></div></div></main><footer><div class="wrap">© 2026 Roman Koval · Engineering portfolio</div></footer><script>(()=>{const detail=document.querySelector('.detail'),buttons=[...document.querySelectorAll('[data-layout]')];function setLayout(mode){detail.classList.toggle('two-column',mode==='double');buttons.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.layout===mode)))}buttons.forEach(b=>b.addEventListener('click',()=>setLayout(b.dataset.layout)));setLayout('double')})();</script></body></html>
