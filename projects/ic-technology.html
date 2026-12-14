@@ -47,6 +47,17 @@
 .detail .paper-body .figure-pair.wide-pair > figure,.detail.two-column .paper-body .figure-pair.wide-pair > figure{width:100%;max-width:none;margin:0;padding:3px;box-sizing:border-box}
 .detail .paper-body .figure-pair.wide-pair img{width:100%;height:auto;object-fit:contain}
 @media(max-width:530px){.detail .paper-body .figure-pair.wide-pair{gap:4px}.detail .paper-body .figure-pair.wide-pair > figure{padding:2px}}
+</style><style>
+/* Final figure sizing: override earlier ID-specific width rules inside paired grids. */
+.detail .paper-body #fig-2{width:68.85%;max-width:616px}
+.detail.two-column .paper-body #fig-2{width:76.14%;max-width:none}
+.detail .paper-body .figure-pair.wide-pair{width:100%;max-width:none;gap:4px;padding:0;margin:18px 0;grid-template-columns:repeat(2,minmax(0,1fr));align-items:start}
+.detail .paper-body .figure-pair.wide-pair > :is(#fig-6,#fig-7,#fig-10,#fig-11),
+.detail.two-column .paper-body .figure-pair.wide-pair > :is(#fig-6,#fig-7,#fig-10,#fig-11){width:100%;max-width:none;min-width:0;margin:0;padding:0;border:0;background:transparent;box-sizing:border-box}
+.detail .paper-body .wide-pair > figure > a{width:100%;max-width:none;margin:0;padding:0;display:block}
+.detail .paper-body .wide-pair > figure img{display:block;width:100%;max-width:none;height:auto;margin:0;object-fit:contain;aspect-ratio:4/3}
+@media(max-width:850px){.detail.two-column .paper-body #fig-2{width:68.85%;max-width:616px}}
+@media(max-width:530px){.detail .paper-body #fig-2,.detail.two-column .paper-body #fig-2{width:81%}}
 </style></head><body><a class="skip" href="#main">Skip to content</a><header><div class="wrap nav"><a class="brand" href="../index.html">Roman Koval<b>.</b></a><nav aria-label="Main navigation"><a href="../index.html#projects">Projects</a><a href="../index.html#resume">Resume</a><a href="../index.html#contact">Contact</a></nav></div></header><main class="wrap wide-layout" id="main"><div class="detail two-column">
 <a class="back" href="../index.html#projects">← All projects</a><div class="eyebrow">TU Delft · 2026</div>
 <h1>CMOS process simulation, fabrication and characterisation</h1><p class="lead">An end-to-end IC technology laboratory project connecting Synopsys Sentaurus process and device simulations to cleanroom processing, wafer metrology and electrical characterisation of silicon MOSFETs.</p>
