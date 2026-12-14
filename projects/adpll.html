@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+
+<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1" name="viewport"/><title>2.4 GHz all-digital phase-locked loop (ADPLL) | Roman Koval</title><meta content="Phase-domain noise analysis and event-driven modelling of an all-digital frequency synthesiser for wireless transceivers." name="description"/><meta content="#f8faf9" name="theme-color"/><link href="../assets/style.css" rel="stylesheet"/><style>
+.detail{max-width:950px}
+.detail h1{font-size:clamp(36px,5vw,58px)}
+.detail .lead{max-width:850px}
+.detail figure{margin:22px 0 10px;padding:14px;background:white;border:1px solid var(--line);border-radius:10px}
+.detail figure img{display:block;width:100%;height:auto}
+.detail figcaption{font-size:12px;color:var(--muted);margin-top:12px}
+.detail article p+p{margin-top:12px}
+.specs{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin:25px 0}
+.specs div{padding:16px;background:white;border:1px solid var(--line);border-radius:8px}
+.specs strong{display:block;font-size:25px;color:var(--accent)}
+.specs small{color:var(--muted)}
+.table-scroll{overflow-x:auto;margin:18px 0}
+table{border-collapse:collapse;width:100%;font-size:14px;background:white}
+th,td{text-align:left;padding:10px;border-bottom:1px solid var(--line);white-space:nowrap}
+th{background:#e8efed}
+ol{padding-left:22px;color:var(--muted)}
+li{margin:8px 0}
+.toolline{margin:16px 0;font-size:14px}
+.warning{border-left:3px solid var(--accent);padding:10px 15px;background:#e8efed;margin-top:16px}
+
+.detail figure{width:50%;margin:22px auto 16px;padding:8px;border-radius:6px;max-width:100%;break-inside:avoid}
+
+.detail figure img{width:100%;height:auto;object-fit:contain}
+
+.detail figcaption{text-align:center;font-size:13px;line-height:1.45;margin:9px 3px 4px;color:var(--ink)}
+
+.detail figure a{display:block}
+.detail figure a:hover img{opacity:.88}
+
+.detail .fig-ref,.contents a{color:var(--accent);text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
+
+.detail .contents{border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:17px 0;margin:20px 0 8px}
+
+.contents h2{font-size:15px;letter-spacing:0;margin:0 0 10px}
+.contents ol{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px 24px;list-style:none;padding:0;margin:0;font-size:13px}
+.contents li{margin:0}
+.contents .num{display:inline-block;width:28px;color:var(--muted);font-variant-numeric:tabular-nums}
+
+.layout-control{display:flex;align-items:center;gap:6px;justify-content:flex-end;margin:10px 0 16px;font-size:12px;color:var(--muted)}
+
+.layout-control button{display:inline-flex;align-items:center;gap:6px;background:white;border:1px solid var(--line);border-radius:5px;padding:7px 10px;color:var(--muted);font:inherit;cursor:pointer}
+.layout-control button[aria-pressed=true]{background:#e8efed;color:var(--accent);border-color:var(--accent)}
+.layout-control svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.5}
+
+#main.wide-layout{max-width:1450px}
+.detail.two-column{max-width:1320px}
+.two-column .paper-body{column-count:2;column-gap:44px;column-rule:1px solid var(--line)}
+.two-column .paper-body article{padding:18px 0}
+.two-column .paper-body h2{font-size:23px;break-after:avoid}
+.two-column .paper-body p{orphans:3;widows:3}
+.two-column .paper-body figure{width:90%;margin:15px auto}
+.two-column .table-scroll,.two-column .warning{break-inside:avoid}
+.two-column .paper-body article:first-child{padding-top:0}
+.paper-body h2{break-after:avoid}
+.two-column .paper-body{font-size:15px}
+.two-column table{font-size:12px}
+.two-column th,.two-column td{padding:6px}
+.two-column .intro-figure{max-width:475px}
+
+@media(max-width:850px){.two-column .paper-body{column-count:1;column-rule:none}
+.two-column .paper-body figure,.detail figure{width:80%}
+.layout-control{display:none}
+}
+@media(max-width:530px){.contents ol{grid-template-columns:1fr}
+.detail figure,.two-column .paper-body figure{width:100%}
+.detail figcaption{font-size:13px}
+}
+
+
+/* Fixed-width introduction; only the technical body changes reading layout. */
+#main, #main.wide-layout{max-width:1450px}
+
+.detail,.detail.two-column{max-width:1320px;margin-inline:auto}
+
+.detail > :not(.paper-body){max-width:950px;margin-left:auto;margin-right:auto}
+
+.detail > .back{display:block}
+.detail > h1,.detail > .eyebrow,.detail > .lead,.detail > .toolline{width:100%}
+
+.detail > .intro-figure,.two-column .intro-figure{width:min(85%,760px);max-width:760px;margin:22px auto 16px}
+
+.detail > article{padding-top:16px;padding-bottom:8px}
+
+.detail .contents h2{font-size:20px}
+.detail .contents ol{font-size:17px;gap:8px 24px}
+
+.layout-control{justify-content:flex-start;font-size:14px}
+
+.paper-body{max-width:950px;margin-inline:auto}
+
+.two-column .paper-body{max-width:1320px}
+
+.detail .paper-body figure{width:82%;max-width:760px}
+
+.detail .paper-body .compact-figure{width:65%;max-width:560px}
+
+.detail.two-column .paper-body figure{width:90%;max-width:none}
+
+.detail.two-column .paper-body .compact-figure{width:65%}
+
+@media(max-width:850px){.detail.two-column .paper-body figure,.detail .paper-body figure{width:90%;max-width:760px}
+.detail.two-column .paper-body .compact-figure{width:65%;max-width:560px}
+}
+
+@media(max-width:530px){.detail .contents ol{font-size:16px}
+.detail > .intro-figure,.detail .paper-body figure,.detail.two-column .paper-body figure{width:100%}
+.detail .paper-body .compact-figure,.detail.two-column .paper-body .compact-figure{width:90%}
+}
+
+/* New project safeguard: keep table wrappers intact in either mode. */
+.detail .table-scroll{break-inside:avoid;max-width:100%}
+.detail .paper-body article{min-width:0}
+/* Report-enabled projects: compact, fixed-width top download row. */
+.detail > .specs{margin-bottom:8px}
+.detail > .report-download-top{display:flex;justify-content:flex-end;margin:0 auto 6px;width:100%;max-width:950px}
+.detail > .report-download-top + article{padding-top:8px}
+.report-download-button{background:#a33e42;color:white;border-color:#a33e42}
+.report-download-button:hover{background:#8c3034;color:white;border-color:#8c3034}
+
+.detail .paper-body .figure-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px;width:100%;margin:16px 0;break-inside:avoid}.detail .paper-body .figure-pair figure,.detail.two-column .paper-body .figure-pair figure{width:100%;max-width:none;margin:0;padding:5px;min-width:0}.detail .paper-body .figure-pair img{width:100%;height:auto}.detail .paper-body .figure-pair figcaption{font-size:13px}.detail > .intro-figure{width:min(85%,760px)}.detail .table-scroll{break-inside:avoid}.detail table td,.detail table th{white-space:normal}.detail .note{font-size:13px;margin-top:8px}
+.detail table caption{text-align:left;font-size:13px;font-weight:650;color:var(--ink);padding:5px 0}.detail .paper-body figure{padding:8px}.detail > .intro-figure{width:min(85%,760px)}
+
+
+.rf-equation{font-family:Cambria,Georgia,serif;text-align:center;background:#fff;border:1px solid var(--line);border-radius:5px;padding:8px;margin:12px 0;font-size:16px;line-height:1.9;overflow-wrap:anywhere;break-inside:avoid}.lna-flow{font-size:14px;color:var(--accent);font-weight:650;padding:12px 0;line-height:1.8}.detail .paper-body #fig-4{width:100%;max-width:none}.detail .paper-body .figure-pair figure{display:flex;flex-direction:column;justify-content:center}.detail .paper-body .figure-pair img{max-height:300px;object-fit:contain}
+.detail > .intro-figure{width:min(65%,620px);max-width:620px}.detail .paper-body #fig-4,.detail .paper-body #fig-6{width:76%;max-width:650px}.detail.two-column .paper-body #fig-4,.detail.two-column .paper-body #fig-6{width:85%;max-width:none}
+/* Transformer-specific refinement; dimensions apply in both reading modes. */
+.detail > #fig-1.intro-figure{width:100%;max-width:950px;box-sizing:border-box}
+.detail .paper-body #fig-2,.detail.two-column .paper-body #fig-2,.detail .paper-body #fig-4,.detail.two-column .paper-body #fig-4{width:100%;max-width:none;box-sizing:border-box}
+.detail .paper-body #fig-3,.detail .paper-body #fig-5{width:60.8%;max-width:520px;box-sizing:border-box}
+.detail.two-column .paper-body #fig-3,.detail.two-column .paper-body #fig-5{width:68%;max-width:none;box-sizing:border-box}
+
+.detail > #fig-1.intro-figure{width:100%;max-width:950px}.detail .paper-body figure:not(.compact-figure),.detail.two-column .paper-body figure:not(.compact-figure){width:100%;max-width:none}.detail .paper-body figure.compact-figure,.detail.two-column .paper-body figure.compact-figure{width:70%;max-width:600px}.detail .table-scroll td{overflow-wrap:anywhere}
+.detail > #fig-1.intro-figure{width:85%;max-width:800px}.detail .paper-body .figure-pair figure,.detail.two-column .paper-body .figure-pair figure{width:100%;max-width:none;margin:0}.detail .paper-body figure#fig-6,.detail.two-column .paper-body figure#fig-6{width:70%;max-width:600px}</style></head><body><a class="skip" href="#main">Skip to content</a><header><div class="wrap nav"><a class="brand" href="../index.html">Roman Koval<b>.</b></a><nav aria-label="Main navigation"><a href="../index.html#projects">Projects</a><a href="../index.html#resume">Resume</a><a href="../index.html#contact">Contact</a></nav></div></header><main class="wrap wide-layout" id="main"><div class="detail two-column"><a class="back" href="../index.html#projects">← All projects</a><div class="eyebrow">TU Delft · 2025 · Mixed-mode Wireless Transceivers</div><h1>2.4 GHz all-digital phase-locked loop (ADPLL)</h1><p class="lead">Phase-domain noise analysis and event-driven modelling of an all-digital frequency synthesiser for wireless transceivers.</p><p class="toolline"><strong>Tools &amp; skills:</strong> MATLAB · Phase-domain modelling · Digital loop filters · Phase-noise analysis · Event-driven simulation</p><div class="specs"><div><strong>2.4 GHz</strong><small>Target output frequency</small></div><div><strong>100 MHz</strong><small>Reference frequency</small></div><div><strong>76.3°</strong><small>Analytical phase margin</small></div><div><strong>4.22 µs</strong><small>Reported transient settling</small></div></div><article><h2>Design objective</h2><p>Model a 2.4 GHz synthesiser locked to a 100 MHz crystal reference, selecting loop-filter coefficients to reduce integrated phase noise while maintaining loop stability. Compare continuous-time phase-domain analysis with a discrete event-driven representation of the reference and oscillator clock domains.</p><div class="lna-flow">Define noise sources → Tune loop filter → Evaluate noise transfer → Model oscillator edges → Simulate acquisition</div></article><figure class="intro-figure" id="fig-1"><a href="../assets/adpll/architecture.webp" rel="noopener" target="_blank"><img alt="ADPLL time-domain architecture used for the model (design specification; see [1, 2])." loading="lazy" src="../assets/adpll/architecture.webp"/></a><figcaption><strong>Fig. 1.</strong> ADPLL time-domain architecture used for the model (design specification; see [1, 2]).</figcaption></figure><div aria-label="Table of contents" class="contents"><h2>Contents</h2><ol><li><span class="num">01</span><a href="#section-1">Loop dynamics and filter selection</a></li><li><span class="num">02</span><a href="#section-2">Phase-noise transfer and noise budgeting</a></li><li><span class="num">03</span><a href="#section-3">Time-domain oscillator modelling</a></li><li><span class="num">04</span><a href="#section-4">Event-driven acquisition and transient response</a></li><li><span class="num">05</span><a href="#section-5">References</a></li></ol></div><div aria-label="Reading layout" class="layout-control" role="group"><span>Reading layout</span><button aria-controls="paper-body" aria-pressed="false" data-layout="single" title="Single column" type="button"><svg aria-hidden="true" viewbox="0 0 24 24"><rect height="18" rx="1" width="14" x="5" y="3"></rect><path d="M8 7h8M8 11h8M8 15h8"></path></svg>Single</button><button aria-controls="paper-body" aria-pressed="true" data-layout="double" title="Two columns" type="button"><svg aria-hidden="true" viewbox="0 0 24 24"><rect height="18" rx="1" width="18" x="3" y="3"></rect><path d="M12 3v18M5 7h5M5 11h5M5 15h5M14 7h5M14 11h5M14 15h5"></path></svg>Double</button></div><div class="paper-body" id="paper-body"><article id="section-1"><h2>01 · Loop dynamics and filter selection</h2><p>The frequency command word is 24, corresponding to the ratio of output and reference frequencies. A type-II loop uses proportional and integral coefficients α and ρ. The proportional coefficient controls the noise-shaping bandwidth; the integral coefficient provides frequency tracking and is chosen for near-critical damping in the continuous-time approximation.</p><div class="rf-equation">FCW = f<sub>out</sub>/f<sub>ref</sub> = 24<br/>ζ = α/(2√ρ)<br/>α = 0.13; ρ ≈ 0.004; ζ ≈ 1</div><p>The selected coefficients yield a reported phase margin of 76.3° at a unity-loop-gain angular frequency of 1.29 × 10<sup>7</sup> rad/s (approximately 2.05 MHz). The type-I and type-II closed-loop responses are similar over much of the plotted range for the small integral coefficient.</p></article><article id="section-2"><h2>02 · Phase-noise transfer and noise budgeting</h2><p>The analytical model includes a −155 dBc/Hz reference floor, free-running DCO noise of −120 dBc/Hz at 1 MHz offset with a −20 dB/decade slope, a 2 ps TDC resolution and an assumed 88 kHz DCO frequency quantisation step without dithering.</p><p>For normalised loop gain L(s), oscillator phase disturbances are high-pass shaped, while reference and detector disturbances are low-pass shaped. The reference contribution additionally scales with the frequency multiplication ratio.</p><div class="rf-equation">H<sub>DCO</sub>(s) = 1/(1 + L(s))<br/>H<sub>LP</sub>(s) = L(s)/(1 + L(s))<br/>H<sub>REF</sub>(s) = 24 H<sub>LP</sub>(s)</div><figure class="" id="fig-2"><a href="../assets/adpll/dco-transfer.webp" rel="noopener" target="_blank"><img alt="DCO noise transfer and free-running/quantisation noise at the PLL output." loading="lazy" src="../assets/adpll/dco-transfer.webp"/></a><figcaption><strong>Fig. 2.</strong> DCO noise transfer and free-running/quantisation noise at the PLL output.</figcaption></figure><figure class="" id="fig-3"><a href="../assets/adpll/tdc-transfer.webp" rel="noopener" target="_blank"><img alt="TDC noise transfer and output phase-noise contribution." loading="lazy" src="../assets/adpll/tdc-transfer.webp"/></a><figcaption><strong>Fig. 3.</strong> TDC noise transfer and output phase-noise contribution.</figcaption></figure><figure class="" id="fig-4"><a href="../assets/adpll/reference-transfer.webp" rel="noopener" target="_blank"><img alt="Reference noise transfer and output contribution." loading="lazy" src="../assets/adpll/reference-transfer.webp"/></a><figcaption><strong>Fig. 4.</strong> Reference noise transfer and output contribution.</figcaption></figure><p>At low offsets, the reference floor is raised by 20 log<sub>10</sub>(24) ≈ 27.6 dB to approximately −127.4 dBc/Hz. The TDC contribution is around −121 dBc/Hz in the plotted passband. Changing the loop coefficients chiefly changes oscillator noise suppression and the transition between in-band and out-of-band noise.</p><figure class="" id="fig-5"><a href="../assets/adpll/noise-budget.webp" rel="noopener" target="_blank"><img alt="Comparison of the four individual output phase-noise contributions." loading="lazy" src="../assets/adpll/noise-budget.webp"/></a><figcaption><strong>Fig. 5.</strong> Comparison of the four individual output phase-noise contributions.</figcaption></figure><p>For independent noise sources, their linear power spectra are summed before integration. Using single-sideband phase noise ℒ(f) in dBc/Hz, the RMS timing jitter over a specified offset interval is:</p><div class="rf-equation">σ<sub>t</sub> = √(2 ∫ 10<sup>ℒ(f)/10</sup> df)/(2π f<sub>out</sub>)</div></article><article id="section-3"><h2>03 · Time-domain oscillator modelling</h2><p>The reference oscillator is represented by perturbed clock-edge times to reproduce its white phase-noise floor. For the DCO, random period deviations accumulate into phase fluctuations; the resulting spectrum approximates the expected 1/f² region. This separates oscillator noise generation from the feedback-loop dynamics.</p><figure class="compact-figure" id="fig-6"><a href="../assets/adpll/dco-noise.webp" rel="noopener" target="_blank"><img alt="Phase-noise spectrum of the standalone time-domain DCO model." loading="lazy" src="../assets/adpll/dco-noise.webp"/></a><figcaption><strong>Fig. 6.</strong> Phase-noise spectrum of the standalone time-domain DCO model.</figcaption></figure></article><article id="section-4"><h2>04 · Event-driven acquisition and transient response</h2><p>The event-driven ADPLL tracks reference and DCO edges separately. Reference phase accumulation follows the frequency command word; the oscillator counter and TDC provide integer and fractional phase information. The digital loop filter processes their difference and the DCO tuning word is normalised using the reference frequency and DCO gain.</p><div class="rf-equation">K<sub>DCO</sub> = 25 kHz/bit<br/>T<sub>REF</sub> = 10 ns<br/>T<sub>DCO,nom</sub> ≈ 416.7 ps</div><p>The event-driven model uses the specified 25 kHz/bit gain, distinct from the 88 kHz quantisation assumption in the analytical noise budget. With a specified initial frequency offset of 20 MHz, the simulated response exhibits ringing before converging; the reported frequency settling marker is approximately 4.22 µs.</p><div class="figure-pair"><figure class="" id="fig-7"><a href="../assets/adpll/frequency-settling.webp" rel="noopener" target="_blank"><img alt="Instantaneous DCO frequency deviation during acquisition." loading="lazy" src="../assets/adpll/frequency-settling.webp"/></a><figcaption><strong>Fig. 7.</strong> Instantaneous DCO frequency deviation during acquisition.</figcaption></figure><figure class="" id="fig-8"><a href="../assets/adpll/phase-error.webp" rel="noopener" target="_blank"><img alt="Normalised phase-detector error during acquisition." loading="lazy" src="../assets/adpll/phase-error.webp"/></a><figcaption><strong>Fig. 8.</strong> Normalised phase-detector error during acquisition.</figcaption></figure></div><p>The transient model demonstrates acquisition behaviour, rather than complete quantitative validation of the analytical noise budget. The reference noise is omitted from this loop simulation, and no final integrated locked jitter is reported.</p></article><article id="section-5"><h2>05 · References</h2><ol><li>R. B. Staszewski, C. Fernando and P. T. Balsara, “Event-driven simulation and modeling of phase noise of an RF oscillator,” IEEE TCAS-I, 52(4), 723–733, 2005. <a href="https://doi.org/10.1109/TCSI.2005.844236">DOI</a>.</li><li>I. L. Syllaios, R. B. Staszewski and P. T. Balsara, “Time-Domain Modeling of an RF All-Digital PLL,” IEEE TCAS-II, 55(6), 601–605, 2008. <a href="https://doi.org/10.1109/TCSII.2007.916845">DOI</a>.</li></ol></article></div></div></main><footer><div class="wrap">© 2026 Roman Koval · Engineering portfolio</div></footer><script>(()=>{const detail=document.querySelector('.detail'),buttons=[...document.querySelectorAll('[data-layout]')];function setLayout(mode){detail.classList.toggle('two-column',mode==='double');buttons.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.layout===mode)))}buttons.forEach(b=>b.addEventListener('click',()=>setLayout(b.dataset.layout)));setLayout('double')})();</script></body></html>
