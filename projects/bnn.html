@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+
+<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1" name="viewport"/><title>Binary neural network (BNN) accelerator | Roman Koval</title><meta content="Pruned convolutional neural network for MNIST inference, implemented in VHDL and optimised for ASIC area, latency and energy." name="description"/><meta content="#f8faf9" name="theme-color"/><link href="../assets/style.css" rel="stylesheet"/><style>
+.detail{max-width:950px}
+.detail h1{font-size:clamp(36px,5vw,58px)}
+.detail .lead{max-width:850px}
+.detail figure{margin:22px 0 10px;padding:14px;background:white;border:1px solid var(--line);border-radius:10px}
+.detail figure img{display:block;width:100%;height:auto}
+.detail figcaption{font-size:12px;color:var(--muted);margin-top:12px}
+.detail article p+p{margin-top:12px}
+.specs{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin:25px 0}
+.specs div{padding:16px;background:white;border:1px solid var(--line);border-radius:8px}
+.specs strong{display:block;font-size:25px;color:var(--accent)}
+.specs small{color:var(--muted)}
+.table-scroll{overflow-x:auto;margin:18px 0}
+table{border-collapse:collapse;width:100%;font-size:14px;background:white}
+th,td{text-align:left;padding:10px;border-bottom:1px solid var(--line);white-space:nowrap}
+th{background:#e8efed}
+ol{padding-left:22px;color:var(--muted)}
+li{margin:8px 0}
+.toolline{margin:16px 0;font-size:14px}
+.warning{border-left:3px solid var(--accent);padding:10px 15px;background:#e8efed;margin-top:16px}
+
+.detail figure{width:50%;margin:22px auto 16px;padding:8px;border-radius:6px;max-width:100%;break-inside:avoid}
+
+.detail figure img{width:100%;height:auto;object-fit:contain}
+
+.detail figcaption{text-align:center;font-size:13px;line-height:1.45;margin:9px 3px 4px;color:var(--ink)}
+
+.detail figure a{display:block}
+.detail figure a:hover img{opacity:.88}
+
+.detail .fig-ref,.contents a{color:var(--accent);text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
+
+.detail .contents{border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:17px 0;margin:20px 0 8px}
+
+.contents h2{font-size:15px;letter-spacing:0;margin:0 0 10px}
+.contents ol{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px 24px;list-style:none;padding:0;margin:0;font-size:13px}
+.contents li{margin:0}
+.contents .num{display:inline-block;width:28px;color:var(--muted);font-variant-numeric:tabular-nums}
+
+.layout-control{display:flex;align-items:center;gap:6px;justify-content:flex-end;margin:10px 0 16px;font-size:12px;color:var(--muted)}
+
+.layout-control button{display:inline-flex;align-items:center;gap:6px;background:white;border:1px solid var(--line);border-radius:5px;padding:7px 10px;color:var(--muted);font:inherit;cursor:pointer}
+.layout-control button[aria-pressed=true]{background:#e8efed;color:var(--accent);border-color:var(--accent)}
+.layout-control svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.5}
+
+#main.wide-layout{max-width:1450px}
+.detail.two-column{max-width:1320px}
+.two-column .paper-body{column-count:2;column-gap:44px;column-rule:1px solid var(--line)}
+.two-column .paper-body article{padding:18px 0}
+.two-column .paper-body h2{font-size:23px;break-after:avoid}
+.two-column .paper-body p{orphans:3;widows:3}
+.two-column .paper-body figure{width:90%;margin:15px auto}
+.two-column .table-scroll,.two-column .warning{break-inside:avoid}
+.two-column .paper-body article:first-child{padding-top:0}
+.paper-body h2{break-after:avoid}
+.two-column .paper-body{font-size:15px}
+.two-column table{font-size:12px}
+.two-column th,.two-column td{padding:6px}
+.two-column .intro-figure{max-width:475px}
+
+@media(max-width:850px){.two-column .paper-body{column-count:1;column-rule:none}
+.two-column .paper-body figure,.detail figure{width:80%}
+.layout-control{display:none}
+}
+@media(max-width:530px){.contents ol{grid-template-columns:1fr}
+.detail figure,.two-column .paper-body figure{width:100%}
+.detail figcaption{font-size:13px}
+}
+
+
+/* Fixed-width introduction; only the technical body changes reading layout. */
+#main, #main.wide-layout{max-width:1450px}
+
+.detail,.detail.two-column{max-width:1320px;margin-inline:auto}
+
+.detail > :not(.paper-body){max-width:950px;margin-left:auto;margin-right:auto}
+
+.detail > .back{display:block}
+.detail > h1,.detail > .eyebrow,.detail > .lead,.detail > .toolline{width:100%}
+
+.detail > .intro-figure,.two-column .intro-figure{width:min(85%,760px);max-width:760px;margin:22px auto 16px}
+
+.detail > article{padding-top:16px;padding-bottom:8px}
+
+.detail .contents h2{font-size:20px}
+.detail .contents ol{font-size:17px;gap:8px 24px}
+
+.layout-control{justify-content:flex-start;font-size:14px}
+
+.paper-body{max-width:950px;margin-inline:auto}
+
+.two-column .paper-body{max-width:1320px}
+
+.detail .paper-body figure{width:82%;max-width:760px}
+
+.detail .paper-body .compact-figure{width:65%;max-width:560px}
+
+.detail.two-column .paper-body figure{width:90%;max-width:none}
+
+.detail.two-column .paper-body .compact-figure{width:65%}
+
+@media(max-width:850px){.detail.two-column .paper-body figure,.detail .paper-body figure{width:90%;max-width:760px}
+.detail.two-column .paper-body .compact-figure{width:65%;max-width:560px}
+}
+
+@media(max-width:530px){.detail .contents ol{font-size:16px}
+.detail > .intro-figure,.detail .paper-body figure,.detail.two-column .paper-body figure{width:100%}
+.detail .paper-body .compact-figure,.detail.two-column .paper-body .compact-figure{width:90%}
+}
+
+/* New project safeguard: keep table wrappers intact in either mode. */
+.detail .table-scroll{break-inside:avoid;max-width:100%}
+.detail .paper-body article{min-width:0}
+/* Report-enabled projects: compact, fixed-width top download row. */
+.detail > .specs{margin-bottom:8px}
+.detail > .report-download-top{display:flex;justify-content:flex-end;margin:0 auto 6px;width:100%;max-width:950px}
+.detail > .report-download-top + article{padding-top:8px}
+.report-download-button{background:#a33e42;color:white;border-color:#a33e42}
+.report-download-button:hover{background:#8c3034;color:white;border-color:#8c3034}
+
+.detail .paper-body .figure-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px;width:100%;margin:16px 0;break-inside:avoid}.detail .paper-body .figure-pair figure,.detail.two-column .paper-body .figure-pair figure{width:100%;max-width:none;margin:0;padding:5px;min-width:0}.detail .paper-body .figure-pair img{width:100%;height:auto}.detail .paper-body .figure-pair figcaption{font-size:13px}.detail > .intro-figure{width:min(85%,760px)}.detail .table-scroll{break-inside:avoid}.detail table td,.detail table th{white-space:normal}.detail .note{font-size:13px;margin-top:8px}
+.detail table caption{text-align:left;font-size:13px;font-weight:650;color:var(--ink);padding:5px 0}.detail .paper-body figure{padding:8px}.detail > .intro-figure{width:min(85%,760px)}
+</style></head><body><a class="skip" href="#main">Skip to content</a><header><div class="wrap nav"><a class="brand" href="../index.html">Roman Koval<b>.</b></a><nav aria-label="Main navigation"><a href="../index.html#projects">Projects</a><a href="../index.html#resume">Resume</a><a href="../index.html#contact">Contact</a></nav></div></header><main class="wrap wide-layout" id="main"><div class="detail two-column"><a class="back" href="../index.html#projects">← All projects</a><div class="eyebrow">TU Delft · 2025</div><h1>Binary neural network (BNN) accelerator</h1><p class="lead">Design and RTL implementation of a compact binary convolutional neural network for handwritten digit recognition, combining filter pruning, pipelined datapaths and ASIC synthesis.</p><p class="toolline"><strong>Tools &amp; skills:</strong> VHDL · Cadence Genus · TensorFlow · Larq · NumPy · RTL design · ASIC synthesis</p><div class="specs"><div><strong>84.95%</strong><small>Pruned test accuracy (software)</small></div><div><strong>2.439 µs</strong><small>Inference time (3 ns clock)</small></div><div><strong>8.356 nJ</strong><small>Energy per inference (synthesis)</small></div><div><strong>7,972.552 µm²</strong><small>Synthesised area</small></div></div><article><h2>Design objective</h2><p>Implement MNIST digit classification on an ASIC with greater than 80% inference accuracy. Reduce the seven-filter binary CNN to four filters while maintaining accuracy, and optimise the VHDL datapath and control logic for area, power and inference time.</p></article><figure class="intro-figure" id="fig-1"><a href="../assets/bnn/architecture.webp" rel="noopener" target="_blank"><img alt="Convolutional neural network after pruning." loading="lazy" src="../assets/bnn/architecture.webp"/></a><figcaption><strong>Fig. 1. </strong>Convolutional neural network after pruning.</figcaption></figure><div aria-label="Table of contents" class="contents"><h2>Contents</h2><ol><li><span class="num">01</span><a href="#section-1">Network architecture and filter pruning</a></li><li><span class="num">02</span><a href="#section-2">VHDL datapath and control</a></li><li><span class="num">03</span><a href="#section-3">Synthesis and optimisation results</a></li><li><span class="num">04</span><a href="#section-4">References</a></li></ol></div><div aria-label="Reading layout" class="layout-control" role="group"><span>Reading layout</span><button aria-controls="paper-body" aria-pressed="false" data-layout="single" title="Single column" type="button"><svg aria-hidden="true" viewbox="0 0 24 24"><rect height="18" rx="1" width="14" x="5" y="3"></rect><path d="M8 7h8M8 11h8M8 15h8"></path></svg>Single</button><button aria-controls="paper-body" aria-pressed="true" data-layout="double" title="Two columns" type="button"><svg aria-hidden="true" viewbox="0 0 24 24"><rect height="18" rx="1" width="18" x="3" y="3"></rect><path d="M12 3v18M5 7h5M5 11h5M5 15h5M14 7h5M14 11h5M14 15h5"></path></svg>Double</button></div><div class="paper-body" id="paper-body"><article id="section-1"><h2>01 · Network architecture and filter pruning</h2><p>The original model takes a binarised 28 × 28 MNIST image, applies seven 3 × 3 convolution kernels, binarises activations and performs 2 × 2 max pooling with stride 2. The resulting 13 × 13 feature maps are flattened and passed to a ten-class dense layer. Softmax is used only in software.</p><p>Training used TensorFlow and Larq with straight-through estimation, clipped weights, Adam, batches of 256 and up to ten epochs. Filter importance was ranked by mean absolute activation on 20,000 training samples. The four highest-ranking filters were retained, their weights transferred and the reduced model fine-tuned. The reported test accuracy decreased from 89% to 84.95%, while the reported core parameter count fell from 11,893 to 6,796 (approximately 43%). The pruned network is shown in <a class="fig-ref" href="#fig-1">Fig. 1</a>.</p></article><article id="section-2"><h2>02 · VHDL datapath and control</h2><p>Three 28-bit shift registers form a sliding 3 × 3 window. XNOR and population count implement binary dot products, with all convolution kernels processed in parallel. Each output row takes 26 clock cycles. Current and previous convolution rows are retained so pooling can overlap convolution without storing the entire intermediate feature map.</p><figure id="fig-2"><a href="../assets/bnn/convolution.webp" rel="noopener" target="_blank"><img alt="Datapath of the convolutional layer (baseline)." loading="lazy" src="../assets/bnn/convolution.webp"/></a><figcaption><strong>Fig. 2. </strong>Datapath of the convolutional layer (baseline).</figcaption></figure><p>Thirteen parallel 2 × 2 pooling blocks implement binary max pooling using OR operations. The pooled values are stored in a register file organised for flattening. The fully connected layer processes 169 bits per cycle, accumulating across channels instead of duplicating a full-width dot-product datapath. The signed score is obtained as twice the population count minus the vector length (1,183 in the baseline, 676 after pruning).</p><figure id="fig-3"><a href="../assets/bnn/datapath.webp" rel="noopener" target="_blank"><img alt="Datapath of the max-pooling and fully connected layers (baseline)." loading="lazy" src="../assets/bnn/datapath.webp"/></a><figcaption><strong>Fig. 3. </strong>Datapath of the max-pooling and fully connected layers (baseline).</figcaption></figure><p>A Moore finite-state machine coordinates convolution, pooling, memory addressing, accumulation and output writes (<a class="fig-ref" href="#fig-4">Fig. 4</a>). Pruning reduces register, memory and multiplexer sizes. RTL testbench outputs matched the software scores for the illustrated validation input.</p><figure id="fig-4"><a href="../assets/bnn/fsm.webp" rel="noopener" target="_blank"><img alt="Finite-state machine of the hardware implementation (baseline)." loading="lazy" src="../assets/bnn/fsm.webp"/></a><figcaption><strong>Fig. 4. </strong>Finite-state machine of the hardware implementation (baseline).</figcaption></figure></article><article id="section-3"><h2>03 · Synthesis and optimisation results</h2><p>Cadence Genus synthesis was evaluated at clock periods of 5, 3 and 2 ns. At 3 ns, pruning reduced area by approximately 62%, power by 62% and energy by 64%, while reducing latency from 846 to 813 cycles. The clock sweep selected 3 ns as the lowest-energy configuration among the reported optimised designs, with 624 ps timing slack.</p><div class="table-scroll"><table><caption>Baseline versus optimised at 3 ns (Table I)</caption><thead><tr><th>Metric</th><th>Baseline</th><th>Optimised</th></tr></thead><tbody><tr><td>Area (µm²)</td><td>21,163.492</td><td>7,972.552</td></tr><tr><td>Power (mW)</td><td>9.111</td><td>3.426</td></tr><tr><td>Energy (nJ)</td><td>23.124</td><td>8.356</td></tr><tr><td>Latency (cycles)</td><td>846</td><td>813</td></tr><tr><td>Slack (ps)</td><td>603</td><td>624</td></tr></tbody></table></div><div class="table-scroll"><table><caption>Optimised clock-period sweep (Table I)</caption><thead><tr><th>Period (ns)</th><th>Power (mW)</th><th>Energy (nJ)</th><th>Slack (ps)</th></tr></thead><tbody><tr><td>5</td><td>2.084</td><td>8.471</td><td>2417</td></tr><tr><td>3</td><td>3.426</td><td>8.356</td><td>624</td></tr><tr><td>2</td><td>5.382</td><td>8.751</td><td>0</td></tr></tbody></table></div><div class="table-scroll"><table><caption>Selected configuration (Table II)</caption><tbody><tr><th>Clock period</th><td>3 ns</td></tr><tr><th>Area</th><td>7,972.552 µm²</td></tr><tr><th>Timing slack</th><td>624 ps</td></tr><tr><th>Latency</th><td>813 cycles</td></tr><tr><th>Inference time</th><td>2.439 µs</td></tr><tr><th>Power</th><td>3.426 mW</td></tr><tr><th>Leakage power</th><td>0.153 mW</td></tr><tr><th>Energy</th><td>8.356 nJ</td></tr><tr><th>Average training time</th><td>11.5 s</td></tr></tbody></table></div><p>The selected design demonstrates the trade-off between model accuracy and hardware resource usage, and between clock frequency, timing margin and energy per inference.</p></article><article id="section-4"><h2>04 · References</h2><ol><li> M. Courbariaux et al., “Binarized Neural Networks: Training Deep Neural Networks with Weights and Activations Constrained to +1 or −1,” 2016, <a class="fig-ref" href="https://arxiv.org/abs/1602.02830">arXiv:1602.02830</a>.</li><li>Y. LeCun et al., “Learning algorithms for classification: A comparison on handwritten digit recognition,” in <em>Neural Networks: The Statistical Mechanics Perspective</em>, 1995, pp. 261–276.</li><li>A. Zafar et al., “Convolutional Neural Networks: A Comprehensive Evaluation and Benchmarking of Pooling Layer Variants,” <em>Symmetry</em>, vol. 16, no. 11, p. 1516, 2024. <a class="fig-ref" href="https://doi.org/10.3390/sym16111516">doi:10.3390/sym16111516</a>.</li></ol></article></div></div></main><footer><div class="wrap">© 2026 Roman Koval · Engineering portfolio</div></footer><script>(()=>{const detail=document.querySelector('.detail'),buttons=[...document.querySelectorAll('[data-layout]')];function setLayout(mode){detail.classList.toggle('two-column',mode==='double');buttons.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.layout===mode)))}buttons.forEach(b=>b.addEventListener('click',()=>setLayout(b.dataset.layout)));setLayout('double')})();</script></body></html>
