@@ -1,1 +1,127 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>RF and microwave circuit design | Roman Koval</title><meta name="description" content="Circuit design and simulation across the RF signal chain."><meta name="theme-color" content="#f8faf9"><link rel="stylesheet" href="../assets/style.css"></head><body><a class="skip" href="#main">Skip to content</a><header><div class="wrap nav"><a class="brand" href="../index.html">Roman Koval<b>.</b></a><nav aria-label="Main navigation"><a href="../index.html#projects">Projects</a><a href="../index.html#resume">Resume</a><a href="../index.html#contact">Contact</a></nav></div></header><main id="main" class="wrap"><div class="detail"><a class="back" href="../index.html#projects">← All projects</a><div class="eyebrow">RF ICs · Keysight ADS</div><h1>RF and microwave circuit design</h1><p class="lead">Circuit design and simulation across the RF signal chain.</p><img class="cover" src="../assets/rf.svg" alt="Concept illustration for RF and microwave circuit design" width="660" height="350"><p class="note">Illustrative artwork, not experimental data.</p><article><h2>Overview</h2><p>MSc RF/Wireless track at TU Delft.</p></article><article><h2>Scope</h2><p>Designed and simulated LNAs, mixers, PLLs, RF amplifiers and output stages, matching and stabilisation networks, baluns and transformers in Keysight ADS.</p></article><p class="note">Initial case study based on résumé information. Detailed figures and supporting material to be added.</p></div></main><footer><div class="wrap">© 2026 Roman Koval · Engineering portfolio</div></footer></body></html>
+<!DOCTYPE html>
+
+<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1" name="viewport"/><title>2.4 GHz microwave amplifier | Roman Koval</title><meta content="Bilateral BJT amplifier design with resistive broadband stabilisation and transmission-line impedance matching in Keysight ADS." name="description"/><meta content="#f8faf9" name="theme-color"/><link href="../assets/style.css" rel="stylesheet"/><style>
+.detail{max-width:950px}
+.detail h1{font-size:clamp(36px,5vw,58px)}
+.detail .lead{max-width:850px}
+.detail figure{margin:22px 0 10px;padding:14px;background:white;border:1px solid var(--line);border-radius:10px}
+.detail figure img{display:block;width:100%;height:auto}
+.detail figcaption{font-size:12px;color:var(--muted);margin-top:12px}
+.detail article p+p{margin-top:12px}
+.specs{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin:25px 0}
+.specs div{padding:16px;background:white;border:1px solid var(--line);border-radius:8px}
+.specs strong{display:block;font-size:25px;color:var(--accent)}
+.specs small{color:var(--muted)}
+.table-scroll{overflow-x:auto;margin:18px 0}
+table{border-collapse:collapse;width:100%;font-size:14px;background:white}
+th,td{text-align:left;padding:10px;border-bottom:1px solid var(--line);white-space:nowrap}
+th{background:#e8efed}
+ol{padding-left:22px;color:var(--muted)}
+li{margin:8px 0}
+.toolline{margin:16px 0;font-size:14px}
+.warning{border-left:3px solid var(--accent);padding:10px 15px;background:#e8efed;margin-top:16px}
+
+.detail figure{width:50%;margin:22px auto 16px;padding:8px;border-radius:6px;max-width:100%;break-inside:avoid}
+
+.detail figure img{width:100%;height:auto;object-fit:contain}
+
+.detail figcaption{text-align:center;font-size:13px;line-height:1.45;margin:9px 3px 4px;color:var(--ink)}
+
+.detail figure a{display:block}
+.detail figure a:hover img{opacity:.88}
+
+.detail .fig-ref,.contents a{color:var(--accent);text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
+
+.detail .contents{border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:17px 0;margin:20px 0 8px}
+
+.contents h2{font-size:15px;letter-spacing:0;margin:0 0 10px}
+.contents ol{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px 24px;list-style:none;padding:0;margin:0;font-size:13px}
+.contents li{margin:0}
+.contents .num{display:inline-block;width:28px;color:var(--muted);font-variant-numeric:tabular-nums}
+
+.layout-control{display:flex;align-items:center;gap:6px;justify-content:flex-end;margin:10px 0 16px;font-size:12px;color:var(--muted)}
+
+.layout-control button{display:inline-flex;align-items:center;gap:6px;background:white;border:1px solid var(--line);border-radius:5px;padding:7px 10px;color:var(--muted);font:inherit;cursor:pointer}
+.layout-control button[aria-pressed=true]{background:#e8efed;color:var(--accent);border-color:var(--accent)}
+.layout-control svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.5}
+
+#main.wide-layout{max-width:1450px}
+.detail.two-column{max-width:1320px}
+.two-column .paper-body{column-count:2;column-gap:44px;column-rule:1px solid var(--line)}
+.two-column .paper-body article{padding:18px 0}
+.two-column .paper-body h2{font-size:23px;break-after:avoid}
+.two-column .paper-body p{orphans:3;widows:3}
+.two-column .paper-body figure{width:90%;margin:15px auto}
+.two-column .table-scroll,.two-column .warning{break-inside:avoid}
+.two-column .paper-body article:first-child{padding-top:0}
+.paper-body h2{break-after:avoid}
+.two-column .paper-body{font-size:15px}
+.two-column table{font-size:12px}
+.two-column th,.two-column td{padding:6px}
+.two-column .intro-figure{max-width:475px}
+
+@media(max-width:850px){.two-column .paper-body{column-count:1;column-rule:none}
+.two-column .paper-body figure,.detail figure{width:80%}
+.layout-control{display:none}
+}
+@media(max-width:530px){.contents ol{grid-template-columns:1fr}
+.detail figure,.two-column .paper-body figure{width:100%}
+.detail figcaption{font-size:13px}
+}
+
+
+/* Fixed-width introduction; only the technical body changes reading layout. */
+#main, #main.wide-layout{max-width:1450px}
+
+.detail,.detail.two-column{max-width:1320px;margin-inline:auto}
+
+.detail > :not(.paper-body){max-width:950px;margin-left:auto;margin-right:auto}
+
+.detail > .back{display:block}
+.detail > h1,.detail > .eyebrow,.detail > .lead,.detail > .toolline{width:100%}
+
+.detail > .intro-figure,.two-column .intro-figure{width:min(85%,760px);max-width:760px;margin:22px auto 16px}
+
+.detail > article{padding-top:16px;padding-bottom:8px}
+
+.detail .contents h2{font-size:20px}
+.detail .contents ol{font-size:17px;gap:8px 24px}
+
+.layout-control{justify-content:flex-start;font-size:14px}
+
+.paper-body{max-width:950px;margin-inline:auto}
+
+.two-column .paper-body{max-width:1320px}
+
+.detail .paper-body figure{width:82%;max-width:760px}
+
+.detail .paper-body .compact-figure{width:65%;max-width:560px}
+
+.detail.two-column .paper-body figure{width:90%;max-width:none}
+
+.detail.two-column .paper-body .compact-figure{width:65%}
+
+@media(max-width:850px){.detail.two-column .paper-body figure,.detail .paper-body figure{width:90%;max-width:760px}
+.detail.two-column .paper-body .compact-figure{width:65%;max-width:560px}
+}
+
+@media(max-width:530px){.detail .contents ol{font-size:16px}
+.detail > .intro-figure,.detail .paper-body figure,.detail.two-column .paper-body figure{width:100%}
+.detail .paper-body .compact-figure,.detail.two-column .paper-body .compact-figure{width:90%}
+}
+
+/* New project safeguard: keep table wrappers intact in either mode. */
+.detail .table-scroll{break-inside:avoid;max-width:100%}
+.detail .paper-body article{min-width:0}
+/* Report-enabled projects: compact, fixed-width top download row. */
+.detail > .specs{margin-bottom:8px}
+.detail > .report-download-top{display:flex;justify-content:flex-end;margin:0 auto 6px;width:100%;max-width:950px}
+.detail > .report-download-top + article{padding-top:8px}
+.report-download-button{background:#a33e42;color:white;border-color:#a33e42}
+.report-download-button:hover{background:#8c3034;color:white;border-color:#8c3034}
+
+.detail .paper-body .figure-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px;width:100%;margin:16px 0;break-inside:avoid}.detail .paper-body .figure-pair figure,.detail.two-column .paper-body .figure-pair figure{width:100%;max-width:none;margin:0;padding:5px;min-width:0}.detail .paper-body .figure-pair img{width:100%;height:auto}.detail .paper-body .figure-pair figcaption{font-size:13px}.detail > .intro-figure{width:min(85%,760px)}.detail .table-scroll{break-inside:avoid}.detail table td,.detail table th{white-space:normal}.detail .note{font-size:13px;margin-top:8px}
+.detail table caption{text-align:left;font-size:13px;font-weight:650;color:var(--ink);padding:5px 0}.detail .paper-body figure{padding:8px}.detail > .intro-figure{width:min(85%,760px)}
+
+
+.rf-equation{font-family:Cambria,Georgia,serif;text-align:center;background:#fff;border:1px solid var(--line);border-radius:5px;padding:8px;margin:12px 0;font-size:16px;overflow-wrap:anywhere;break-inside:avoid}.detail .paper-body #fig-2,.detail .paper-body #fig-5{max-width:430px}.detail > #fig-1{width:min(85%,760px)}</style></head><body><a class="skip" href="#main">Skip to content</a><header><div class="wrap nav"><a class="brand" href="../index.html">Roman Koval<b>.</b></a><nav aria-label="Main navigation"><a href="../index.html#projects">Projects</a><a href="../index.html#resume">Resume</a><a href="../index.html#contact">Contact</a></nav></div></header><main class="wrap wide-layout" id="main"><div class="detail two-column"><a class="back" href="../index.html#projects">← All projects</a><div class="eyebrow">TU Delft · 2025</div><h1>2.4 GHz microwave amplifier</h1><p class="lead">Bilateral BJT amplifier design with resistive broadband stabilisation and transmission-line impedance matching in Keysight ADS.</p><p class="toolline"><strong>Tools &amp; skills:</strong> Keysight ADS · S-parameter analysis · Smith charts · Impedance matching · RF stability analysis</p><div class="specs"><div><strong>2.4 GHz</strong><small>Design frequency</small></div><div><strong>9.61 dB</strong><small>Simulated matched power gain</small></div><div><strong>1.097</strong><small>Minimum simulated K</small></div><div><strong>1.44 mA</strong><small>Collector bias current</small></div></div><article><h2>Design objective</h2><p>Design a 50 Ω microwave amplifier using the NXP BFG425W bipolar transistor, including its Gummel–Poon model and package parasitics. Select stable terminations for a 12 dB gain target, then stabilise the device over frequency and implement input and output matching using transmission lines and shunt stubs.</p></article><figure class="intro-figure" id="fig-1"><a href="../assets/rf-amplifier/schematic.webp" rel="noopener" target="_blank"><img alt="ADS schematic of the stabilised amplifier with input and output transmission-line matching networks." loading="lazy" src="../assets/rf-amplifier/schematic.webp"/></a><figcaption><strong>Fig. 1. </strong>ADS schematic of the stabilised amplifier with input and output transmission-line matching networks.</figcaption></figure><div aria-label="Table of contents" class="contents"><h2>Contents</h2><ol><li><span class="num">01</span><a href="#section-1">Bias and conditional stability</a></li><li><span class="num">02</span><a href="#section-2">Broadband resistive stabilisation</a></li><li><span class="num">03</span><a href="#section-3">Bilateral impedance matching</a></li><li><span class="num">04</span><a href="#section-4">Gain verification</a></li><li><span class="num">05</span><a href="#section-5">References</a></li></ol></div><div aria-label="Reading layout" class="layout-control" role="group"><span>Reading layout</span><button aria-controls="paper-body" aria-pressed="false" data-layout="single" title="Single column" type="button"><svg aria-hidden="true" viewbox="0 0 24 24"><rect height="18" rx="1" width="14" x="5" y="3"></rect><path d="M8 7h8M8 11h8M8 15h8"></path></svg>Single</button><button aria-controls="paper-body" aria-pressed="true" data-layout="double" title="Two columns" type="button"><svg aria-hidden="true" viewbox="0 0 24 24"><rect height="18" rx="1" width="18" x="3" y="3"></rect><path d="M12 3v18M5 7h5M5 11h5M5 15h5M14 7h5M14 11h5M14 15h5"></path></svg>Double</button></div><div class="paper-body" id="paper-body"><article id="section-1"><h2>01 · Bias and conditional stability</h2><p>A DC sweep established V<sub>BE</sub> = 0.823 V for I<sub>C</sub> ≈ 1.44 mA at V<sub>CE</sub> = 2.9 V. DC feeds and blocks isolate the RF ports from the bias network. At the design frequency, the unmatched circuit was conditionally stable (K = 0.569). The source and load stability circles were used to select a termination on the 12 dB operating-power-gain circle (<a class="fig-ref" href="#fig-2">Fig. 2</a>).</p><div class="rf-equation">Γ<sub>in</sub> = S<sub>11</sub> + (S<sub>12</sub>S<sub>21</sub>Γ<sub>L</sub>)/(1 − S<sub>22</sub>Γ<sub>L</sub>)</div><div class="rf-equation">Γ<sub>S</sub> = Γ<sub>in</sub><sup>*</sup></div><p>The selected load reflection coefficient was Γ<sub>L</sub> = 0.258∠−0.599°, giving Γ<sub>S</sub> = 0.476∠113.0°. These terminations lie in the selected stable regions.</p><figure class="" id="fig-2"><a href="../assets/rf-amplifier/gain-circle.webp" rel="noopener" target="_blank"><img alt="Source and load stability circles with the 12 dB operating-power-gain circle at 2.4 GHz." loading="lazy" src="../assets/rf-amplifier/gain-circle.webp"/></a><figcaption><strong>Fig. 2. </strong>Source and load stability circles with the 12 dB operating-power-gain circle at 2.4 GHz.</figcaption></figure></article><article id="section-2"><h2>02 · Broadband resistive stabilisation</h2><p>An output shunt resistor was introduced to trade maximum gain for stability. The amplifier Z-matrix was converted to ABCD parameters, cascaded with the resistor two-port, and converted back to Z-parameters to solve for K = 1.2.</p><div class="rf-equation">T<sub>total</sub> = T<sub>amp</sub> × [1, 0; 1/R<sub>stab</sub>, 1]</div><div class="rf-equation">K = [2 Re(z<sub>11</sub>) Re(z<sub>22</sub>) − Re(z<sub>12</sub>z<sub>21</sub>)] / |z<sub>12</sub>z<sub>21</sub>|</div><p>The calculated resistance of 117.2 Ω agreed with the ADS sweep (117.5 Ω). However, the frequency sweep revealed K = 0.785 near 803.6 MHz (<a class="fig-ref" href="#fig-3">Fig. 3</a>). Reducing the resistance to 78 Ω raised the minimum K to 1.097 and K near 2.4 GHz to 1.517 (<a class="fig-ref" href="#fig-4">Fig. 4</a>). The stability-circle analysis and K sweep support the selected design across the simulated 100 MHz–10 GHz range.</p><div class="figure-pair"><figure class="" id="fig-3"><a href="../assets/rf-amplifier/initial-stability.webp" rel="noopener" target="_blank"><img alt="Stability factor and maximum gain with 117.5 Ω output shunt." loading="lazy" src="../assets/rf-amplifier/initial-stability.webp"/></a><figcaption><strong>Fig. 3. </strong>Stability factor and maximum gain with 117.5 Ω output shunt.</figcaption></figure><figure class="" id="fig-4"><a href="../assets/rf-amplifier/final-stability.webp" rel="noopener" target="_blank"><img alt="Broadband stability factor and maximum gain after reducing the shunt to 78 Ω." loading="lazy" src="../assets/rf-amplifier/final-stability.webp"/></a><figcaption><strong>Fig. 4. </strong>Broadband stability factor and maximum gain after reducing the shunt to 78 Ω.</figcaption></figure></div></article><article id="section-3"><h2>03 · Bilateral impedance matching</h2><p>After stabilisation, a load point on the 12 dB operating-power-gain circle was chosen near the Smith chart centre: Γ<sub>L</sub> = 0.504∠108.917°. The source termination was obtained from the conjugate of the input reflection coefficient. For reference, bilateral matching requires:</p><div class="rf-equation">Γ<sub>out</sub> = S<sub>22</sub> + (S<sub>12</sub>S<sub>21</sub>Γ<sub>S</sub>)/(1 − S<sub>11</sub>Γ<sub>S</sub>)</div><div class="rf-equation">Γ<sub>S</sub> = Γ<sub>in</sub><sup>*</sup>,   Γ<sub>L</sub> = Γ<sub>out</sub><sup>*</sup></div><div class="rf-equation">Γ = (Z − Z<sub>0</sub>)/(Z + Z<sub>0</sub>)</div><p>Smith-chart impedance transformations yielded 50 Ω transmission-line sections and shunt stubs, with lengths normalised to guided wavelength λ at 2.4 GHz. The input transformation is shown in <a class="fig-ref" href="#fig-5">Fig. 5</a>; the complete circuit is in <a class="fig-ref" href="#fig-1">Fig. 1</a>.</p><figure class="" id="fig-5"><a href="../assets/rf-amplifier/input-match.webp" rel="noopener" target="_blank"><img alt="Input matching trajectory on the Smith chart." loading="lazy" src="../assets/rf-amplifier/input-match.webp"/></a><figcaption><strong>Fig. 5. </strong>Input matching trajectory on the Smith chart.</figcaption></figure><div class="table-scroll"><table><thead><tr><th>Network</th><th>Series line</th><th>Shunt stub</th></tr></thead><tbody><tr><td>Input</td><td>0.1582 λ</td><td>0.1748 λ</td></tr><tr><td>Output</td><td>0.1760 λ</td><td>0.1372 λ</td></tr></tbody></table></div></article><article id="section-4"><h2>04 · Gain verification</h2><p>Frequency-domain simulations compared the stabilised amplifier before and after matching (<a class="fig-ref" href="#fig-6">Fig. 6</a> and <a class="fig-ref" href="#fig-7">Fig. 7</a>). At 2.4 GHz, operating power gain increased from 8.37 to 9.61 dB, a 1.24 dB improvement. The simulated maximum gain of the stabilised device was 12.105 dB, leaving scope for further matching optimisation.</p><div class="figure-pair"><figure class="" id="fig-6"><a href="../assets/rf-amplifier/unmatched-gain.webp" rel="noopener" target="_blank"><img alt="Operating power gain and maximum gain before matching." loading="lazy" src="../assets/rf-amplifier/unmatched-gain.webp"/></a><figcaption><strong>Fig. 6. </strong>Operating power gain and maximum gain before matching.</figcaption></figure><figure class="" id="fig-7"><a href="../assets/rf-amplifier/matched-gain.webp" rel="noopener" target="_blank"><img alt="Operating power gain and maximum gain with both matching networks." loading="lazy" src="../assets/rf-amplifier/matched-gain.webp"/></a><figcaption><strong>Fig. 7. </strong>Operating power gain and maximum gain with both matching networks.</figcaption></figure></div><div class="table-scroll"><table><thead><tr><th>Metric at 2.4 GHz</th><th>Gain</th></tr></thead><tbody><tr><td>Before matching</td><td>8.37 dB</td></tr><tr><td>After matching</td><td>9.61 dB</td></tr><tr><td>Maximum gain</td><td>12.105 dB</td></tr></tbody></table></div></article><article id="section-5"><h2>05 · References</h2><ol><li>EE4605, <em>Conventional microwave amplifier design</em>, TU Delft, course specification, 2024–2025.</li></ol></article></div></div></main><footer><div class="wrap">© 2026 Roman Koval · Engineering portfolio</div></footer><script>(()=>{const detail=document.querySelector('.detail'),buttons=[...document.querySelectorAll('[data-layout]')];function setLayout(mode){detail.classList.toggle('two-column',mode==='double');buttons.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.layout===mode)))}buttons.forEach(b=>b.addEventListener('click',()=>setLayout(b.dataset.layout)));setLayout('double')})();</script></body></html>
