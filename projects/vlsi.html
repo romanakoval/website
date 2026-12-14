@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+
+<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1" name="viewport"/><title>Energy-efficient Dijkstra accelerator on PicoSoC | Roman Koval</title><meta content="Hardware/software co-design, synthesis and physical implementation of a RISC-V shortest-path accelerator." name="description"/><meta content="#f8faf9" name="theme-color"/><link href="../assets/style.css" rel="stylesheet"/><style>
+.detail{max-width:950px}
+.detail h1{font-size:clamp(36px,5vw,58px)}
+.detail .lead{max-width:850px}
+.detail figure{margin:22px 0 10px;padding:14px;background:white;border:1px solid var(--line);border-radius:10px}
+.detail figure img{display:block;width:100%;height:auto}
+.detail figcaption{font-size:12px;color:var(--muted);margin-top:12px}
+.detail article p+p{margin-top:12px}
+.specs{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin:25px 0}
+.specs div{padding:16px;background:white;border:1px solid var(--line);border-radius:8px}
+.specs strong{display:block;font-size:25px;color:var(--accent)}
+.specs small{color:var(--muted)}
+.table-scroll{overflow-x:auto;margin:18px 0}
+table{border-collapse:collapse;width:100%;font-size:14px;background:white}
+th,td{text-align:left;padding:10px;border-bottom:1px solid var(--line);white-space:nowrap}
+th{background:#e8efed}
+ol{padding-left:22px;color:var(--muted)}
+li{margin:8px 0}
+.toolline{margin:16px 0;font-size:14px}
+.warning{border-left:3px solid var(--accent);padding:10px 15px;background:#e8efed;margin-top:16px}
+
+.detail figure{width:50%;margin:22px auto 16px;padding:8px;border-radius:6px;max-width:100%;break-inside:avoid}
+
+.detail figure img{width:100%;height:auto;object-fit:contain}
+
+.detail figcaption{text-align:center;font-size:13px;line-height:1.45;margin:9px 3px 4px;color:var(--ink)}
+
+.detail figure a{display:block}
+.detail figure a:hover img{opacity:.88}
+
+.detail .fig-ref,.contents a{color:var(--accent);text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
+
+.detail .contents{border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:17px 0;margin:20px 0 8px}
+
+.contents h2{font-size:15px;letter-spacing:0;margin:0 0 10px}
+.contents ol{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px 24px;list-style:none;padding:0;margin:0;font-size:13px}
+.contents li{margin:0}
+.contents .num{display:inline-block;width:28px;color:var(--muted);font-variant-numeric:tabular-nums}
+
+.layout-control{display:flex;align-items:center;gap:6px;justify-content:flex-end;margin:10px 0 16px;font-size:12px;color:var(--muted)}
+
+.layout-control button{display:inline-flex;align-items:center;gap:6px;background:white;border:1px solid var(--line);border-radius:5px;padding:7px 10px;color:var(--muted);font:inherit;cursor:pointer}
+.layout-control button[aria-pressed=true]{background:#e8efed;color:var(--accent);border-color:var(--accent)}
+.layout-control svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.5}
+
+#main.wide-layout{max-width:1450px}
+.detail.two-column{max-width:1320px}
+.two-column .paper-body{column-count:2;column-gap:44px;column-rule:1px solid var(--line)}
+.two-column .paper-body article{padding:18px 0}
+.two-column .paper-body h2{font-size:23px;break-after:avoid}
+.two-column .paper-body p{orphans:3;widows:3}
+.two-column .paper-body figure{width:90%;margin:15px auto}
+.two-column .table-scroll,.two-column .warning{break-inside:avoid}
+.two-column .paper-body article:first-child{padding-top:0}
+.paper-body h2{break-after:avoid}
+.two-column .paper-body{font-size:15px}
+.two-column table{font-size:12px}
+.two-column th,.two-column td{padding:6px}
+.two-column .intro-figure{max-width:475px}
+
+@media(max-width:850px){.two-column .paper-body{column-count:1;column-rule:none}
+.two-column .paper-body figure,.detail figure{width:80%}
+.layout-control{display:none}
+}
+@media(max-width:530px){.contents ol{grid-template-columns:1fr}
+.detail figure,.two-column .paper-body figure{width:100%}
+.detail figcaption{font-size:13px}
+}
+
+
+/* Fixed-width introduction; only the technical body changes reading layout. */
+#main, #main.wide-layout{max-width:1450px}
+
+.detail,.detail.two-column{max-width:1320px;margin-inline:auto}
+
+.detail > :not(.paper-body){max-width:950px;margin-left:auto;margin-right:auto}
+
+.detail > .back{display:block}
+.detail > h1,.detail > .eyebrow,.detail > .lead,.detail > .toolline{width:100%}
+
+.detail > .intro-figure,.two-column .intro-figure{width:min(85%,760px);max-width:760px;margin:22px auto 16px}
+
+.detail > article{padding-top:16px;padding-bottom:8px}
+
+.detail .contents h2{font-size:20px}
+.detail .contents ol{font-size:17px;gap:8px 24px}
+
+.layout-control{justify-content:flex-start;font-size:14px}
+
+.paper-body{max-width:950px;margin-inline:auto}
+
+.two-column .paper-body{max-width:1320px}
+
+.detail .paper-body figure{width:82%;max-width:760px}
+
+.detail .paper-body .compact-figure{width:65%;max-width:560px}
+
+.detail.two-column .paper-body figure{width:90%;max-width:none}
+
+.detail.two-column .paper-body .compact-figure{width:65%}
+
+@media(max-width:850px){.detail.two-column .paper-body figure,.detail .paper-body figure{width:90%;max-width:760px}
+.detail.two-column .paper-body .compact-figure{width:65%;max-width:560px}
+}
+
+@media(max-width:530px){.detail .contents ol{font-size:16px}
+.detail > .intro-figure,.detail .paper-body figure,.detail.two-column .paper-body figure{width:100%}
+.detail .paper-body .compact-figure,.detail.two-column .paper-body .compact-figure{width:90%}
+}
+
+/* New project safeguard: keep table wrappers intact in either mode. */
+.detail .table-scroll{break-inside:avoid;max-width:100%}
+.detail .paper-body article{min-width:0}
+/* Report-enabled projects: compact, fixed-width top download row. */
+.detail > .specs{margin-bottom:8px}
+.detail > .report-download-top{display:flex;justify-content:flex-end;margin:0 auto 6px;width:100%;max-width:950px}
+.detail > .report-download-top + article{padding-top:8px}
+.report-download-button{background:#a33e42;color:white;border-color:#a33e42}
+.report-download-button:hover{background:#8c3034;color:white;border-color:#8c3034}
+
+.detail .paper-body .figure-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px;width:100%;margin:16px 0;break-inside:avoid}.detail .paper-body .figure-pair figure,.detail.two-column .paper-body .figure-pair figure{width:100%;max-width:none;margin:0;padding:5px;min-width:0}.detail .paper-body .figure-pair img{width:100%;height:auto}.detail .paper-body .figure-pair figcaption{font-size:13px}.detail > .intro-figure{width:min(85%,760px)}.detail .table-scroll{break-inside:avoid}.detail table td,.detail table th{white-space:normal}.detail .note{font-size:13px;margin-top:8px}
+.detail table caption{text-align:left;font-size:13px;font-weight:650;color:var(--ink);padding:5px 0}.detail .paper-body figure{padding:8px}.detail > .intro-figure{width:min(85%,760px)}
+
+.detail > #fig-1{width:min(65%,500px);max-width:500px}.detail .paper-body #fig-3,.detail.two-column .paper-body #fig-3{width:100%;max-width:640px}.detail .paper-body table{font-size:12px}.detail .paper-body td,.detail .paper-body th{padding:6px}
+</style></head><body><a class="skip" href="#main">Skip to content</a><header><div class="wrap nav"><a class="brand" href="../index.html">Roman Koval<b>.</b></a><nav aria-label="Main navigation"><a href="../index.html#projects">Projects</a><a href="../index.html#resume">Resume</a><a href="../index.html#contact">Contact</a></nav></div></header><main class="wrap wide-layout" id="main"><div class="detail two-column"><a class="back" href="../index.html#projects">← All projects</a><div class="eyebrow">TU Delft · 2025</div><h1>Energy-efficient Dijkstra accelerator on PicoSoC</h1><p class="lead">Hardware/software co-design of a shortest-path accelerator integrated into a PicoRV32 RISC-V system, optimised for energy and execution time through RTL synthesis and physical implementation.</p><p class="collaboration-note" style="font-size:12px;color:var(--muted);margin:8px auto 0;max-width:950px">* Project completed in collaboration with fellow MSc Electrical Engineering students.</p><p class="toolline"><strong>Tools &amp; skills:</strong> SystemVerilog · C · QuestaSim · Cadence Genus · Cadence Innovus · VLSI physical design</p><div class="specs"><div><strong>16</strong><small>Graph nodes</small></div><div><strong>18.75 MHz</strong><small>Selected clock</small></div><div><strong>6.177 ms</strong><small>Accelerator runtime</small></div><div><strong>3.8 µJ</strong><small>Estimated energy</small></div></div><article><h2>Design objective</h2><p>Find shortest paths between node pairs in a weighted 16-node graph within a 513 × 513 µm core. Reduce energy, defined as SoC power multiplied by accelerator runtime, and improve the baseline latency of 47.76 ms at 12 MHz.</p></article><figure class="intro-figure" id="fig-1"><a href="../assets/vlsi/layout.webp" rel="noopener" target="_blank"><img alt="Physical layout with SRAM cells positioned on the left and right." loading="lazy" src="../assets/vlsi/layout.webp"/></a><figcaption><strong>Fig. 1. </strong>Physical layout with SRAM cells positioned on the left and right.</figcaption></figure><div aria-label="Table of contents" class="contents"><h2>Contents</h2><ol><li><span class="num">01</span><a href="#section-1">SoC architecture and firmware</a></li><li><span class="num">02</span><a href="#section-2">Accelerator architecture</a></li><li><span class="num">03</span><a href="#section-3">Power-aware synthesis and physical design</a></li><li><span class="num">04</span><a href="#section-4">Post-layout performance and SRAM exploration</a></li><li><span class="num">05</span><a href="#section-5">References</a></li></ol></div><div aria-label="Reading layout" class="layout-control" role="group"><span>Reading layout</span><button aria-controls="paper-body" aria-pressed="false" data-layout="single" title="Single column" type="button"><svg aria-hidden="true" viewbox="0 0 24 24"><rect height="18" rx="1" width="14" x="5" y="3"></rect><path d="M8 7h8M8 11h8M8 15h8"></path></svg>Single</button><button aria-controls="paper-body" aria-pressed="true" data-layout="double" title="Two columns" type="button"><svg aria-hidden="true" viewbox="0 0 24 24"><rect height="18" rx="1" width="18" x="3" y="3"></rect><path d="M12 3v18M5 7h5M5 11h5M5 15h5M14 7h5M14 11h5M14 15h5"></path></svg>Double</button></div><div class="paper-body" id="paper-body"><article id="section-1"><h2>01 · SoC architecture and firmware</h2><p>The PicoSoC combines a PicoRV32 RISC-V processor with a memory-mapped accelerator for a 16-node weighted graph. Firmware loads the adjacency matrix and triggers shortest-path searches between node pairs. <a class="fig-ref" href="#fig-2">Fig. 2</a> shows the system and memory map.</p><figure class="" id="fig-2"><a href="../assets/vlsi/soc.webp" rel="noopener" target="_blank"><img alt="Architecture of the PicoSoC and memory map." loading="lazy" src="../assets/vlsi/soc.webp"/></a><figcaption><strong>Fig. 2. </strong>Architecture of the PicoSoC and memory map.</figcaption></figure><p>Behavioural profiling identified startup and idle overhead as major contributors to latency. Compiler optimisation (-O3), precomputed node-pair arguments and inlined flash accesses reduced total execution time from 47.76 to 15.85 ms at 12 MHz. Startup fell from 18.56 to 4.81 ms.</p></article><article id="section-2"><h2>02 · Accelerator architecture</h2><p>Bidirectional Dijkstra was implemented in SystemVerilog using separate forward and reverse distance, parent and visited-node registers. The finite-state machine alternates exploration directions, evaluates candidate connections and reconstructs the path when the stopping criterion is met. Priority-queue and binary-heap alternatives were also explored at behavioural level; the reported physical design uses bidirectional Dijkstra.</p><figure class="" id="fig-3"><a href="../assets/vlsi/fsm.webp" rel="noopener" target="_blank"><img alt="Bidirectional Dijkstra finite-state machine." loading="lazy" src="../assets/vlsi/fsm.webp"/></a><figcaption><strong>Fig. 3. </strong>Bidirectional Dijkstra finite-state machine.</figcaption></figure></article><article id="section-3"><h2>03 · Power-aware synthesis and physical design</h2><p>Cadence Genus Low Power was used for power-aware mapping and incremental optimisation. At 12 MHz, synthesis optimisation reduced estimated post-layout power from 0.44688 to 0.43516 mW at unchanged accelerator runtime. Clock gating was evaluated but not retained because its overhead outweighed its benefit for this design.</p><p>Cadence Innovus was used for floorplanning, placement, clock-tree synthesis, routing and post-route optimisation. Power effort and leakage-to-dynamic trade-offs were adjusted alongside timing recovery. The GPDK045 standard-cell library was used with a fixed 513 × 513 µm core.</p></article><article id="section-4"><h2>04 · Post-layout performance and SRAM exploration</h2><p>The final register-based accelerator was evaluated at 12 and 18.75 MHz. The higher frequency reduced accelerator runtime by approximately 34%, while estimated energy remained approximately constant. At 18.75 MHz, the reported setup slack was +18.964 ns; the reported cell area was 208,490 µm², including 80,535 µm² for the accelerator.</p><div class="table-scroll"><table><caption>Reported post-layout comparison</caption><thead><tr><th>Frequency</th><th>Power</th><th>Runtime</th><th>Energy</th></tr></thead><tbody><tr><td>12 MHz</td><td>0.406 mW</td><td>9.347 ms</td><td>3.8 µJ</td></tr><tr><td>18.75 MHz</td><td>0.616 mW</td><td>6.177 ms</td><td>3.8 µJ</td></tr></tbody></table></div><p>Memory registers accounted for 35,773 µm². An alternative floorplan investigated replacing them with four 64 × 8 SRAM macros, positioned near a dedicated Metal 6 power stripe with a routing halo. This layout exploration is shown in <a class="fig-ref" href="#fig-4">Fig. 4</a>; the performance table refers to the register-based accelerator, not this SRAM variant. Power figures are report estimates, not silicon measurements.</p><figure class="compact-figure" id="fig-4"><a href="../assets/vlsi/sram-layout.webp" rel="noopener" target="_blank"><img alt="Alternative layout with accelerator SRAM bank in the bottom-right corner." loading="lazy" src="../assets/vlsi/sram-layout.webp"/></a><figcaption><strong>Fig. 4. </strong>Alternative layout with accelerator SRAM bank in the bottom-right corner.</figcaption></figure></article><article id="section-5"><h2>05 · References</h2><ol><li>Cadence Design Systems, <em>Cadence Genus User Guide</em>, 2021.</li><li>Cadence Design Systems, <em>Cadence Genus Low Power User Guide</em>, 2021.</li><li>Cadence Design Systems, <em>Cadence Innovus User Guide</em>, 2021.</li></ol></article></div></div></main><footer><div class="wrap">© 2026 Roman Koval · Engineering portfolio</div></footer><script>(()=>{const detail=document.querySelector('.detail'),buttons=[...document.querySelectorAll('[data-layout]')];function setLayout(mode){detail.classList.toggle('two-column',mode==='double');buttons.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.layout===mode)))}buttons.forEach(b=>b.addEventListener('click',()=>setLayout(b.dataset.layout)));setLayout('double')})();</script></body></html>
