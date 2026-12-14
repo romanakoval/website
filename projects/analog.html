@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+
+<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1" name="viewport"/><title>Low-noise fully differential folded-cascode CMOS operational amplifier | Roman Koval</title><meta content="Design and optimisation of a gain-boosted folded-cascode operational amplifier for low noise, fast settling and low power consumption." name="description"/><meta content="#f8faf9" name="theme-color"/><link href="../assets/style.css" rel="stylesheet"/><style>
+.detail{max-width:950px}
+.detail h1{font-size:clamp(36px,5vw,58px)}
+.detail .lead{max-width:850px}
+.detail figure{margin:22px 0 10px;padding:14px;background:white;border:1px solid var(--line);border-radius:10px}
+.detail figure img{display:block;width:100%;height:auto}
+.detail figcaption{font-size:12px;color:var(--muted);margin-top:12px}
+.detail article p+p{margin-top:12px}
+.specs{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin:25px 0}
+.specs div{padding:16px;background:white;border:1px solid var(--line);border-radius:8px}
+.specs strong{display:block;font-size:25px;color:var(--accent)}
+.specs small{color:var(--muted)}
+.table-scroll{overflow-x:auto;margin:18px 0}
+table{border-collapse:collapse;width:100%;font-size:14px;background:white}
+th,td{text-align:left;padding:10px;border-bottom:1px solid var(--line);white-space:nowrap}
+th{background:#e8efed}
+ol{padding-left:22px;color:var(--muted)}
+li{margin:8px 0}
+.toolline{margin:16px 0;font-size:14px}
+.warning{border-left:3px solid var(--accent);padding:10px 15px;background:#e8efed;margin-top:16px}
+
+.detail figure{width:50%;margin:22px auto 16px;padding:8px;border-radius:6px;max-width:100%;break-inside:avoid}
+
+.detail figure img{width:100%;height:auto;object-fit:contain}
+
+.detail figcaption{text-align:center;font-size:13px;line-height:1.45;margin:9px 3px 4px;color:var(--ink)}
+
+.detail figure a{display:block}
+.detail figure a:hover img{opacity:.88}
+
+.detail .fig-ref,.contents a{color:var(--accent);text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
+
+.detail .contents{border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:17px 0;margin:20px 0 8px}
+
+.contents h2{font-size:15px;letter-spacing:0;margin:0 0 10px}
+.contents ol{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px 24px;list-style:none;padding:0;margin:0;font-size:13px}
+.contents li{margin:0}
+.contents .num{display:inline-block;width:28px;color:var(--muted);font-variant-numeric:tabular-nums}
+
+.layout-control{display:flex;align-items:center;gap:6px;justify-content:flex-end;margin:10px 0 16px;font-size:12px;color:var(--muted)}
+
+.layout-control button{display:inline-flex;align-items:center;gap:6px;background:white;border:1px solid var(--line);border-radius:5px;padding:7px 10px;color:var(--muted);font:inherit;cursor:pointer}
+.layout-control button[aria-pressed=true]{background:#e8efed;color:var(--accent);border-color:var(--accent)}
+.layout-control svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.5}
+
+#main.wide-layout{max-width:1450px}
+.detail.two-column{max-width:1320px}
+.two-column .paper-body{column-count:2;column-gap:44px;column-rule:1px solid var(--line)}
+.two-column .paper-body article{padding:18px 0}
+.two-column .paper-body h2{font-size:23px;break-after:avoid}
+.two-column .paper-body p{orphans:3;widows:3}
+.two-column .paper-body figure{width:90%;margin:15px auto}
+.two-column .table-scroll,.two-column .warning{break-inside:avoid}
+.two-column .paper-body article:first-child{padding-top:0}
+.paper-body h2{break-after:avoid}
+.two-column .paper-body{font-size:15px}
+.two-column table{font-size:12px}
+.two-column th,.two-column td{padding:6px}
+.two-column .intro-figure{max-width:475px}
+
+@media(max-width:850px){.two-column .paper-body{column-count:1;column-rule:none}
+.two-column .paper-body figure,.detail figure{width:80%}
+.layout-control{display:none}
+}
+@media(max-width:530px){.contents ol{grid-template-columns:1fr}
+.detail figure,.two-column .paper-body figure{width:100%}
+.detail figcaption{font-size:13px}
+}
+
+
+/* Fixed-width introduction; only the technical body changes reading layout. */
+#main, #main.wide-layout{max-width:1450px}
+
+.detail,.detail.two-column{max-width:1320px;margin-inline:auto}
+
+.detail > :not(.paper-body){max-width:950px;margin-left:auto;margin-right:auto}
+
+.detail > .back{display:block}
+.detail > h1,.detail > .eyebrow,.detail > .lead,.detail > .toolline{width:100%}
+
+.detail > .intro-figure,.two-column .intro-figure{width:min(85%,760px);max-width:760px;margin:22px auto 16px}
+
+.detail > article{padding-top:16px;padding-bottom:8px}
+
+.detail .contents h2{font-size:20px}
+.detail .contents ol{font-size:17px;gap:8px 24px}
+
+.layout-control{justify-content:flex-start;font-size:14px}
+
+.paper-body{max-width:950px;margin-inline:auto}
+
+.two-column .paper-body{max-width:1320px}
+
+.detail .paper-body figure{width:82%;max-width:760px}
+
+.detail .paper-body .compact-figure{width:65%;max-width:560px}
+
+.detail.two-column .paper-body figure{width:90%;max-width:none}
+
+.detail.two-column .paper-body .compact-figure{width:65%}
+
+@media(max-width:850px){.detail.two-column .paper-body figure,.detail .paper-body figure{width:90%;max-width:760px}
+.detail.two-column .paper-body .compact-figure{width:65%;max-width:560px}
+}
+
+@media(max-width:530px){.detail .contents ol{font-size:16px}
+.detail > .intro-figure,.detail .paper-body figure,.detail.two-column .paper-body figure{width:100%}
+.detail .paper-body .compact-figure,.detail.two-column .paper-body .compact-figure{width:90%}
+}
+
+/* New project safeguard: keep table wrappers intact in either mode. */
+.detail .table-scroll{break-inside:avoid;max-width:100%}
+.detail .paper-body article{min-width:0}
+/* Report-enabled projects: compact, fixed-width top download row. */
+.detail > .specs{margin-bottom:8px}
+.detail > .report-download-top{display:flex;justify-content:flex-end;margin:0 auto 6px;width:100%;max-width:950px}
+.detail > .report-download-top + article{padding-top:8px}
+.report-download-button{background:#a33e42;color:white;border-color:#a33e42}
+.report-download-button:hover{background:#8c3034;color:white;border-color:#8c3034}
+
+.detail .paper-body .figure-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px;width:100%;margin:16px 0;break-inside:avoid}.detail .paper-body .figure-pair figure,.detail.two-column .paper-body .figure-pair figure{width:100%;max-width:none;margin:0;padding:5px;min-width:0}.detail .paper-body .figure-pair img{width:100%;height:auto}.detail .paper-body .figure-pair figcaption{font-size:13px}.detail > .intro-figure{width:min(85%,760px)}.detail .table-scroll{break-inside:avoid}.detail table td,.detail table th{white-space:normal}.detail .note{font-size:13px;margin-top:8px}
+.detail table caption{text-align:left;font-size:13px;font-weight:650;color:var(--ink);padding:5px 0}.detail .paper-body figure{padding:8px}.detail > .intro-figure{width:min(85%,760px)}
+
+
+.rf-equation{font-family:Cambria,Georgia,serif;text-align:center;background:#fff;border:1px solid var(--line);border-radius:5px;padding:8px;margin:12px 0;font-size:16px;line-height:1.9;overflow-wrap:anywhere;break-inside:avoid}.lna-flow{font-size:14px;color:var(--accent);font-weight:650;padding:12px 0;line-height:1.8}.detail .paper-body #fig-4{width:100%;max-width:none}.detail .paper-body .figure-pair figure{display:flex;flex-direction:column;justify-content:center}.detail .paper-body .figure-pair img{max-height:300px;object-fit:contain}
+.detail > .intro-figure{width:min(65%,620px);max-width:620px}.detail .paper-body #fig-4,.detail .paper-body #fig-6{width:76%;max-width:650px}.detail.two-column .paper-body #fig-4,.detail.two-column .paper-body #fig-6{width:85%;max-width:none}
+/* Transformer-specific refinement; dimensions apply in both reading modes. */
+.detail > #fig-1.intro-figure{width:100%;max-width:950px;box-sizing:border-box}
+.detail .paper-body #fig-2,.detail.two-column .paper-body #fig-2,.detail .paper-body #fig-4,.detail.two-column .paper-body #fig-4{width:100%;max-width:none;box-sizing:border-box}
+.detail .paper-body #fig-3,.detail .paper-body #fig-5{width:60.8%;max-width:520px;box-sizing:border-box}
+.detail.two-column .paper-body #fig-3,.detail.two-column .paper-body #fig-5{width:68%;max-width:none;box-sizing:border-box}
+
+.detail > #fig-1.intro-figure{width:100%;max-width:950px}.detail .paper-body figure:not(.compact-figure),.detail.two-column .paper-body figure:not(.compact-figure){width:100%;max-width:none}.detail .paper-body figure.compact-figure,.detail.two-column .paper-body figure.compact-figure{width:70%;max-width:600px}.detail .table-scroll td{overflow-wrap:anywhere}</style></head><body><a class="skip" href="#main">Skip to content</a><header><div class="wrap nav"><a class="brand" href="../index.html">Roman Koval<b>.</b></a><nav aria-label="Main navigation"><a href="../index.html#projects">Projects</a><a href="../index.html#resume">Resume</a><a href="../index.html#contact">Contact</a></nav></div></header><main class="wrap wide-layout" id="main"><div class="detail two-column"><a class="back" href="../index.html#projects">← All projects</a><div class="eyebrow">TU Delft · 2025 · Analogue IC Design</div><h1>Low-noise fully differential folded-cascode CMOS operational amplifier</h1><p class="lead">Design and optimisation of a gain-boosted folded-cascode operational amplifier for low noise, fast settling and low power consumption.</p><p class="toolline"><strong>Tools &amp; skills:</strong> LTspice · CMOS analogue design · Noise analysis · Feedback and stability · Transistor sizing</p><div class="specs"><div><strong>69.97 dB</strong><small>Simulated SNR</small></div><div><strong>132.95 µW</strong><small>Reported op-amp power</small></div><div><strong>4.28 MHz</strong><small>Closed-loop bandwidth</small></div><div><strong>350 ns</strong><small>Reported settling time</small></div></div><article><h2>Design objective</h2><p>Develop a 1.8 V fully differential CMOS folded-cascode amplifier with a closed-loop voltage gain of eight, a 1.2 V differential output step, SNR ≥ 68.51 dB and settling accuracy ≥ 66 dB within 380 ns. The design combines a six-node cascode bias generator with transistor sizing and optimisation of the noise, power and settling-time trade-off. Ideal gain-boosting and common-mode feedback blocks are used in the simulation.</p><div class="lna-flow">Design bias network → Set cascode headroom → Size differential amplifier → Optimise noise and power → Verify loop stability → Validate settling and SNR</div></article><figure class="intro-figure" id="fig-1"><a href="../assets/analog/cover.webp" rel="noopener" target="_blank"><img alt="Combined bias network and fully differential folded-cascode amplifier with ideal gain boosting and common-mode feedback." loading="lazy" src="../assets/analog/cover.webp"/></a><figcaption><strong>Fig. 1.</strong> Combined bias network and fully differential folded-cascode amplifier with ideal gain boosting and common-mode feedback.</figcaption></figure><div aria-label="Table of contents" class="contents"><h2>Contents</h2><ol><li><span class="num">01</span><a href="#section-1">Cascode bias network and headroom</a></li><li><span class="num">02</span><a href="#section-2">Folded-cascode architecture and sizing</a></li><li><span class="num">03</span><a href="#section-3">Noise, power and feedback optimisation</a></li><li><span class="num">04</span><a href="#section-4">Loop gain and closed-loop frequency response</a></li><li><span class="num">05</span><a href="#section-5">Transient settling and integrated noise</a></li><li><span class="num">06</span><a href="#section-6">Final performance and design trade-offs</a></li><li><span class="num">07</span><a href="#section-7">References</a></li></ol></div><div aria-label="Reading layout" class="layout-control" role="group"><span>Reading layout</span><button aria-controls="paper-body" aria-pressed="false" data-layout="single" title="Single column" type="button"><svg aria-hidden="true" viewbox="0 0 24 24"><rect height="18" rx="1" width="14" x="5" y="3"></rect><path d="M8 7h8M8 11h8M8 15h8"></path></svg>Single</button><button aria-controls="paper-body" aria-pressed="true" data-layout="double" title="Two columns" type="button"><svg aria-hidden="true" viewbox="0 0 24 24"><rect height="18" rx="1" width="18" x="3" y="3"></rect><path d="M12 3v18M5 7h5M5 11h5M5 15h5M14 7h5M14 11h5M14 15h5"></path></svg>Double</button></div><div class="paper-body" id="paper-body"><article id="section-1"><h2>01 · Cascode bias network and headroom</h2><p>The first design stage establishes the bias voltages independently of the amplifier. With a 200 µA reference current and 1 µm unit widths, NMOS and PMOS multiplicities are swept to obtain approximately 100 mV overdrive. Initial values M<sub>n</sub> = 12 and M<sub>p</sub> = 68 give overdrives of 85–117 mV. The cascode bias currents are then adjusted to maintain a nominal 50 mV saturation margin.</p><div class="rf-equation">V<sub>OV</sub> = V<sub>GS</sub> − V<sub>TH</sub><br/>V<sub>DS</sub> ≥ V<sub>OV</sub> + 50 mV<br/>I<sub>b,ncas</sub> = 4.84 I<sub>b,main</sub><br/>I<sub>b,pcas</sub> = 6.05 I<sub>b,main</sub></div><p>At the initial reference current the corresponding cascode currents are 968 µA and 1.21 mA. The bias network is also evaluated at 100 and 50 µA to assess scaling.</p><figure class="compact-figure" id="fig-2"><a href="../assets/analog/bias-initial.webp" rel="noopener" target="_blank"><img alt="Initial cascode bias network operating point at 200 µA reference current." loading="lazy" src="../assets/analog/bias-initial.webp"/></a><figcaption><strong>Fig. 2.</strong> Initial cascode bias network operating point at 200 µA reference current.</figcaption></figure><p>Output-voltage sweeps establish approximately 300 mV headroom at either rail. Within their saturation region the complementary branches behave as high-output-resistance current sources, with reported resistance magnitudes of approximately 240–400 kΩ. This supports the folded-cascode architecture and sets the available output swing.</p><figure class="" id="fig-3"><a href="../assets/analog/output-impedance.webp" rel="noopener" target="_blank"><img alt="Current and incremental output impedance versus branch output voltage." loading="lazy" src="../assets/analog/output-impedance.webp"/></a><figcaption><strong>Fig. 3.</strong> Current and incremental output impedance versus branch output voltage.</figcaption></figure></article><article id="section-2"><h2>02 · Folded-cascode architecture and sizing</h2><p>The differential input pair steers current into complementary folded-cascode output branches. Cascoding raises output resistance and DC gain, while ideal auxiliary gain stages further increase the effective cascode resistance. Common-mode feedback establishes the output common-mode voltage near 0.9 V independently of the differential signal.</p><figure class="compact-figure" id="fig-4"><a href="../assets/analog/nodes.webp" rel="noopener" target="_blank"><img alt="Final amplifier DC node voltages; both output nodes settle near 0.908 V." loading="lazy" src="../assets/analog/nodes.webp"/></a><figcaption><strong>Fig. 4.</strong> Final amplifier DC node voltages; both output nodes settle near 0.908 V.</figcaption></figure><figure class="" id="fig-5"><a href="../assets/analog/opamp.webp" rel="noopener" target="_blank"><img alt="Differential folded-cascode amplifier with ideal NMOS and PMOS gain boosting." loading="lazy" src="../assets/analog/opamp.webp"/></a><figcaption><strong>Fig. 5.</strong> Differential folded-cascode amplifier with ideal NMOS and PMOS gain boosting.</figcaption></figure><p>The design uses a separate six-node bias generator (<a class="fig-ref" href="#fig-6">Fig. 6</a>). The final sizing uses M<sub>n</sub> = 12, M<sub>p</sub> = 60, a global scale of 0.17 and a differential-pair scaling ratio of 260. Increasing the input-pair size separately allows transconductance and settling speed to be adjusted without proportionally enlarging every branch.</p><figure class="compact-figure" id="fig-6"><a href="../assets/analog/bias-final.webp" rel="noopener" target="_blank"><img alt="Final six-node bias generator with decoupling capacitors." loading="lazy" src="../assets/analog/bias-final.webp"/></a><figcaption><strong>Fig. 6.</strong> Final six-node bias generator with decoupling capacitors.</figcaption></figure></article><article id="section-3"><h2>03 · Noise, power and feedback optimisation</h2><p>The optimisation prioritises thermal noise under the report’s assumption that flicker noise is neglected. Input-referred MOS thermal noise scales approximately inversely with transconductance. The input pair is biased at low overdrive to improve transconductance efficiency, while current-source and other gain-branch devices are biased to reduce their relative noise contribution. The bias current, global width scaling, differential-pair sizing and load capacitance are varied jointly to meet SNR and settling requirements without unnecessary current consumption.</p><div class="rf-equation">S<sub>v,in</sub> ≈ 4kTγ/g<sub>m</sub><br/>g<sub>m</sub>/I<sub>D</sub> ≈ 2/V<sub>OV</sub> (strong-inversion approximation)<br/>|A<sub>CL</sub>| ≈ C<sub>in</sub>/C<sub>fb</sub> = 8</div><p>The final capacitive feedback network uses C<sub>in</sub> = 1 pF, C<sub>fb</sub> = 0.125 pF and C<sub>load</sub> = 1.5 pF. Large parallel resistors establish DC bias without dominating the intended AC feedback. The 150 mV input step produces a nominal 1.2 V differential output step.</p><figure class="" id="fig-7"><a href="../assets/analog/feedback.webp" rel="noopener" target="_blank"><img alt="Capacitive feedback network and AC/transient excitation setup." loading="lazy" src="../assets/analog/feedback.webp"/></a><figcaption><strong>Fig. 7.</strong> Capacitive feedback network and AC/transient excitation setup.</figcaption></figure><p>The final parameter set uses a 700 µA bias-generator reference parameter, ideal auxiliary gain of 100 and 0.125 pF common-mode feedback capacitance.</p><figure class="compact-figure" id="fig-8"><a href="../assets/analog/parameters.webp" rel="noopener" target="_blank"><img alt="Final scaling, bias, ideal feedback and loading parameters." loading="lazy" src="../assets/analog/parameters.webp"/></a><figcaption><strong>Fig. 8.</strong> Final scaling, bias, ideal feedback and loading parameters.</figcaption></figure></article><article id="section-4"><h2>04 · Loop gain and closed-loop frequency response</h2><p>Open-loop gain and loop gain Aβ are simulated with the feedback network correctly loaded by an equivalent dummy amplifier. This avoids overestimating loop gain through an unloaded feedback network. The reported loop-gain plot indicates approximately 90° phase margin and 61.91 dB gain margin.</p><figure class="" id="fig-9"><a href="../assets/analog/open-loop.webp" rel="noopener" target="_blank"><img alt="Open-loop and loop-gain Bode responses, including stability margins." loading="lazy" src="../assets/analog/open-loop.webp"/></a><figcaption><strong>Fig. 9.</strong> Open-loop and loop-gain Bode responses, including stability margins.</figcaption></figure><p>The closed-loop response gives 18.06 dB gain (8 V/V) and a −3 dB bandwidth of 4.28 MHz. The resulting dominant-pole time constant agrees closely with the transient extraction.</p><div class="rf-equation">τ<sub>CL</sub> ≈ 1/(2π BW<sub>3dB</sub>) = 37.18 ns<br/>|A<sub>CL</sub>| = 10<sup>18.06/20</sup> ≈ 8</div><figure class="" id="fig-10"><a href="../assets/analog/closed-loop.webp" rel="noopener" target="_blank"><img alt="Closed-loop magnitude and phase response with 4.28 MHz bandwidth." loading="lazy" src="../assets/analog/closed-loop.webp"/></a><figcaption><strong>Fig. 10.</strong> Closed-loop magnitude and phase response with 4.28 MHz bandwidth.</figcaption></figure></article><article id="section-5"><h2>05 · Transient settling and integrated noise</h2><p>The settling accuracy is extracted from the transient response. The final report gives 350 ns settling time and 66.804 dB accuracy at the 380 ns deadline. The time between the 40 dB and 48.69 dB crossings gives an independent estimate of the dominant time constant.</p><div class="rf-equation">T<sub>40 dB</sub> = 100.1 ns<br/>T<sub>48.69 dB</sub> = 139.5 ns<br/>τ<sub>CL</sub> ≈ T<sub>48.69 dB</sub> − T<sub>40 dB</sub> = 39.4 ns<br/>BW<sub>equiv</sub> = 1/(2π τ<sub>CL</sub>) = 4.04 MHz</div><figure class="" id="fig-11"><a href="../assets/analog/settling.webp" rel="noopener" target="_blank"><img alt="Settling accuracy and time-constant extraction from the transient simulation." loading="lazy" src="../assets/analog/settling.webp"/></a><figcaption><strong>Fig. 11.</strong> Settling accuracy and time-constant extraction from the transient simulation.</figcaption></figure><p>Output voltage noise is integrated from 10 kHz to 100 GHz. The reported RMS noise is 269.36 µV, yielding a signal-to-noise ratio of 69.966 dB with the report’s 0.8485 V RMS signal convention.</p><div class="rf-equation">v<sub>n,rms</sub> = √(∫ S<sub>v,out</sub>(f) df)<br/>SNR<sub>dB</sub> = 20 log<sub>10</sub>(0.8485 V / 269.36 µV) ≈ 69.97 dB</div><figure class="" id="fig-12"><a href="../assets/analog/noise.webp" rel="noopener" target="_blank"><img alt="Simulated output voltage noise spectral density and integrated RMS noise." loading="lazy" src="../assets/analog/noise.webp"/></a><figcaption><strong>Fig. 12.</strong> Simulated output voltage noise spectral density and integrated RMS noise.</figcaption></figure></article><article id="section-6"><h2>06 · Final performance and design trade-offs</h2><p>The amplifier meets the three stated SNR and settling targets in simulation. The optimisation balances bias current and device dimensions against the required bandwidth and integrated noise. The reported power refers to the op-amp supply measurement; the separate bias-generator and ideal auxiliary blocks are not established as included in a complete implementation power budget.</p><div class="table-scroll"><table><thead><tr><th>Parameter</th><th>Target</th><th>Simulation</th></tr></thead><tbody><tr><td>Supply voltage</td><td>—</td><td>1.8 V</td></tr><tr><td>Closed-loop gain</td><td>8 V/V</td><td>8 V/V</td></tr><tr><td>SNR</td><td>≥ 68.51 dB</td><td>69.966 dB</td></tr><tr><td>Settling accuracy</td><td>≥ 66 dB</td><td>66.804 dB</td></tr><tr><td>Settling time</td><td>≤ 380 ns</td><td>350 ns</td></tr><tr><td>Closed-loop bandwidth</td><td>—</td><td>4.28 MHz</td></tr><tr><td>AC time constant</td><td>—</td><td>37.18 ns</td></tr><tr><td>Transient time constant</td><td>—</td><td>39.4 ns</td></tr><tr><td>Integrated output noise</td><td>—</td><td>269.36 µV RMS</td></tr><tr><td>Op-amp power</td><td>—</td><td>132.95 µW</td></tr><tr><td>Input / output step</td><td>—</td><td>150 mV / 1.2 V</td></tr><tr><td>Input / feedback capacitance</td><td>—</td><td>1 / 0.125 pF</td></tr><tr><td>Load capacitance</td><td>—</td><td>1.5 pF</td></tr><tr><td>Phase / gain margin</td><td>—</td><td>≈ 90° / 61.91 dB</td></tr><tr><td>Reported FoM</td><td>—</td><td>3.317 × 10⁻¹⁸ J</td></tr><tr><td>Reported FoM (dB)</td><td>—</td><td>174.8 dB</td></tr></tbody></table></div><p>The reported figure of merit combines power, settling time constant and squared linear SNR, rewarding low energy expenditure for a given accuracy.</p><div class="rf-equation">FoM = 2π P τ<sub>CL</sub> / SNR<sub>lin</sub>²<br/>FoM<sub>dB</sub> = −10 log<sub>10</sub>(FoM / 1 J)</div></article><article id="section-7"><h2>07 · References</h2><ol><li>TU Delft, EE4520, <em>Analog IC Design / Analog CMOS I</em>, 2024–2025. Bias circuit design and folded-cascode amplifier simulation reports.</li></ol></article></div></div></main><footer><div class="wrap">© 2026 Roman Koval · Engineering portfolio</div></footer><script>(()=>{const detail=document.querySelector('.detail'),buttons=[...document.querySelectorAll('[data-layout]')];function setLayout(mode){detail.classList.toggle('two-column',mode==='double');buttons.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.layout===mode)))}buttons.forEach(b=>b.addEventListener('click',()=>setLayout(b.dataset.layout)));setLayout('double')})();</script></body></html>
