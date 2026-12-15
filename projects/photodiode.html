@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Silicon photodiode design, fabrication and characterisation | Roman Koval</title>
+  <meta name="description" content="TCAD-guided optimisation and fabrication of silicon photodiodes, followed by dark and illuminated I–V measurements, parameter extraction and wafer-level comparison.">
+  <meta name="theme-color" content="#f8faf9">
+  <link href="../assets/style.css" rel="stylesheet">
+  <style>.detail{max-width:950px}
+.detail h1{font-size:clamp(36px,5vw,58px)}
+.detail .lead{max-width:850px}
+.detail figure{margin:22px 0 10px;padding:14px;background:white;border:1px solid var(--line);border-radius:10px}
+.detail figure img{display:block;width:100%;height:auto}
+.detail figcaption{font-size:12px;color:var(--muted);margin-top:12px}
+.detail article p+p{margin-top:12px}
+.specs{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin:25px 0}
+.specs div{padding:16px;background:white;border:1px solid var(--line);border-radius:8px}
+.specs strong{display:block;font-size:25px;color:var(--accent)}
+.specs small{color:var(--muted)}
+.table-scroll{overflow-x:auto;margin:18px 0}
+table{border-collapse:collapse;width:100%;font-size:14px;background:white}
+th,td{text-align:left;padding:10px;border-bottom:1px solid var(--line);white-space:nowrap}
+th{background:#e8efed}
+ol{padding-left:22px;color:var(--muted)}
+li{margin:8px 0}
+.toolline{margin:16px 0;font-size:14px}
+.warning{border-left:3px solid var(--accent);padding:10px 15px;background:#e8efed;margin-top:16px}
+
+.detail figure{width:50%;margin:22px auto 16px;padding:8px;border-radius:6px;max-width:100%;break-inside:avoid}
+
+.detail figure img{width:100%;height:auto;object-fit:contain}
+
+.detail figcaption{text-align:center;font-size:13px;line-height:1.45;margin:9px 3px 4px;color:var(--ink)}
+
+.detail figure a{display:block}
+.detail figure a:hover img{opacity:.88}
+
+.detail .fig-ref,.contents a{color:var(--accent);text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
+
+.detail .contents{border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:17px 0;margin:20px 0 8px}
+
+.contents h2{font-size:15px;letter-spacing:0;margin:0 0 10px}
+.contents ol{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px 24px;list-style:none;padding:0;margin:0;font-size:13px}
+.contents li{margin:0}
+.contents .num{display:inline-block;width:28px;color:var(--muted);font-variant-numeric:tabular-nums}
+
+.layout-control{display:flex;align-items:center;gap:6px;justify-content:flex-end;margin:10px 0 16px;font-size:12px;color:var(--muted)}
+
+.layout-control button{display:inline-flex;align-items:center;gap:6px;background:white;border:1px solid var(--line);border-radius:5px;padding:7px 10px;color:var(--muted);font:inherit;cursor:pointer}
+.layout-control button[aria-pressed=true]{background:#e8efed;color:var(--accent);border-color:var(--accent)}
+.layout-control svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.5}
+
+#main.wide-layout{max-width:1450px}
+.detail.two-column{max-width:1320px}
+.two-column .paper-body{column-count:2;column-gap:44px;column-rule:1px solid var(--line)}
+.two-column .paper-body article{padding:18px 0}
+.two-column .paper-body h2{font-size:23px;break-after:avoid}
+.two-column .paper-body p{orphans:3;widows:3}
+.two-column .paper-body figure{width:90%;margin:15px auto}
+.two-column .table-scroll,.two-column .warning{break-inside:avoid}
+.two-column .paper-body article:first-child{padding-top:0}
+.paper-body h2{break-after:avoid}
+.two-column .paper-body{font-size:15px}
+.two-column table{font-size:12px}
+.two-column th,.two-column td{padding:6px}
+.two-column .intro-figure{max-width:475px}
+
+@media(max-width:850px){.two-column .paper-body{column-count:1;column-rule:none}
+.two-column .paper-body figure,.detail figure{width:80%}
+.layout-control{display:none}
+}
+@media(max-width:530px){.contents ol{grid-template-columns:1fr}
+.detail figure,.two-column .paper-body figure{width:100%}
+.detail figcaption{font-size:13px}
+}
+
+
+/* Fixed-width introduction; only the technical body changes reading layout. */
+#main, #main.wide-layout{max-width:1450px}
+
+.detail,.detail.two-column{max-width:1320px;margin-inline:auto}
+
+.detail > :not(.paper-body){max-width:950px;margin-left:auto;margin-right:auto}
+
+.detail > .back{display:block}
+.detail > h1,.detail > .eyebrow,.detail > .lead,.detail > .toolline{width:100%}
+
+.detail > .intro-figure,.two-column .intro-figure{width:min(85%,760px);max-width:760px;margin:22px auto 16px}
+
+.detail > article{padding-top:16px;padding-bottom:8px}
+
+.detail .contents h2{font-size:20px}
+.detail .contents ol{font-size:17px;gap:8px 24px}
+
+.layout-control{justify-content:flex-start;font-size:14px}
+
+.paper-body{max-width:950px;margin-inline:auto}
+
+.two-column .paper-body{max-width:1320px}
+
+.detail .paper-body figure{width:82%;max-width:760px}
+
+.detail .paper-body .compact-figure{width:65%;max-width:560px}
+
+.detail.two-column .paper-body figure{width:90%;max-width:none}
+
+.detail.two-column .paper-body .compact-figure{width:65%}
+
+@media(max-width:850px){.detail.two-column .paper-body figure,.detail .paper-body figure{width:90%;max-width:760px}
+.detail.two-column .paper-body .compact-figure{width:65%;max-width:560px}
+}
+
+@media(max-width:530px){.detail .contents ol{font-size:16px}
+.detail > .intro-figure,.detail .paper-body figure,.detail.two-column .paper-body figure{width:100%}
+.detail .paper-body .compact-figure,.detail.two-column .paper-body .compact-figure{width:90%}
+}
+
+/* New project safeguard: keep table wrappers intact in either mode. */
+.detail .table-scroll{break-inside:avoid;max-width:100%}
+.detail .paper-body article{min-width:0}
+/* Report-enabled projects: compact, fixed-width top download row. */
+.detail > .specs{margin-bottom:8px}
+.detail > .report-download-top{display:flex;justify-content:flex-end;margin:0 auto 6px;width:100%;max-width:950px}
+.detail > .report-download-top + article{padding-top:8px}
+.report-download-button{background:#a33e42;color:white;border-color:#a33e42}
+.report-download-button:hover{background:#8c3034;color:white;border-color:#8c3034}
+
+.detail > .lead{font-size:16px;line-height:1.65}.detail figure{box-sizing:border-box;scroll-margin-top:85px}.detail figure img{background:#fff}.paper-body article,.paper-body li{scroll-margin-top:85px}.rf-equation{font-family:Cambria,Georgia,serif;text-align:center;background:#fff;border:1px solid var(--line);border-radius:5px;padding:8px;margin:12px 0;font-size:16px;line-height:1.9;overflow-wrap:anywhere;break-inside:avoid}.detail .paper-body .figure-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;width:100%;margin:16px 0;break-inside:avoid}.detail .paper-body .figure-pair figure,.detail.two-column .paper-body .figure-pair figure{width:100%;max-width:none;margin:0;padding:5px;min-width:0}.detail .paper-body .figure-pair img{width:100%;height:auto}.detail .paper-body .figure-pair figcaption{font-size:12px}.detail table td,.detail table th{white-space:normal}.detail .note{font-size:13px;margin-top:8px}
+.detail > .specs{margin-bottom:20px}
+.detail .paper-body #fig-2{width:100%;max-width:760px}
+.detail.two-column .paper-body #fig-2{width:100%;max-width:none}
+.detail .paper-body #fig-3{width:100%;max-width:760px}
+.detail.two-column .paper-body #fig-3{width:100%;max-width:none}
+.detail .paper-body #fig-14{width:95%;max-width:760px}
+.detail.two-column .paper-body #fig-14{width:100%;max-width:none}
+.detail .paper-body .figure-pair img{display:block;object-fit:contain}
+@media(max-width:530px){.detail .paper-body .figure-pair{grid-template-columns:1fr}.detail .paper-body #fig-14{width:100%}.detail .paper-body #fig-2,.detail .paper-body #fig-3{width:100%}}
+</style>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header><div class="wrap nav">
+    <a class="brand" href="../index.html">Roman Koval<b>.</b></a>
+    <nav aria-label="Main navigation">
+      <a href="../index.html#projects">Projects</a>
+      <a href="../index.html#resume">Resume</a>
+      <a href="../index.html#contact">Contact</a>
+    </nav>
+  </div></header>
+  <main class="wrap wide-layout" id="main">
+    <div class="detail two-column">
+<a class="back" href="../index.html#projects">← All projects</a>
+<div class="eyebrow">University of Twente · Optoelectronic devices · 2024</div>
+<h1>Silicon photodiode design, fabrication and characterisation</h1>
+<p class="lead">Process optimisation, fabrication and experimental characterisation of silicon p–n photodiodes, with a complementary PMOS TCAD study. The work compared the effect of boron diffusion, oxide coverage and wafer position on electrical and optoelectronic device performance.</p>
+<p class="toolline"><strong>Tools &amp; skills:</strong> TCAD process and device modelling · Silicon microfabrication · Photolithography · Wafer probing · Electrical and optical characterisation · Parameter extraction</p>
+<div class="specs"><div><strong>0.883 µm</strong><small>Optimised junction depth (TCAD)</small></div><div><strong>≈600 nm</strong><small>Optimised spectral peak (TCAD)</small></div><div><strong>≈−59 V</strong><small>Small-diode breakdown (measured)</small></div><div><strong>4.12 MΩ</strong><small>D4 shunt resistance (extracted)</small></div></div>
+<article><h2>Design objective</h2><p>Develop and fabricate silicon photodiodes with a broader visible-wavelength response and compare their measured electrical and optical behaviour with and without an oxide top layer. The process parameters were also evaluated in PMOS simulations, while wafer-level measurements were used to assess device consistency, parasitic resistance and breakdown.</p></article>
+<figure id="fig-1" class="intro-figure"><a href="../assets/photodiode/cover.webp" target="_blank" rel="noopener"><img src="../assets/photodiode/cover.webp" alt="Simulated PMOS cross-section and dopant distribution using the optimised process parameters." width="1573" height="843" loading="lazy"></a><figcaption><strong>Fig. 1. </strong>Simulated PMOS cross-section and dopant distribution using the optimised process parameters.</figcaption></figure><div class="contents" aria-label="Table of contents"><h2>Contents</h2><ol><li><span class="num">01</span><a href="#section-1">Device structure and fabrication</a></li><li><span class="num">02</span><a href="#section-2">TCAD process optimisation and spectral response</a></li><li><span class="num">03</span><a href="#section-3">PMOS compatibility and electrical modelling</a></li><li><span class="num">04</span><a href="#section-4">Measured dark I–V characteristics and wafer uniformity</a></li><li><span class="num">05</span><a href="#section-5">Illuminated I–V response and photovoltaic parameters</a></li><li><span class="num">06</span><a href="#section-6">Equivalent-circuit resistance and reverse breakdown</a></li><li><span class="num">07</span><a href="#section-7">Process-monitor measurements and engineering findings</a></li><li><span class="num">08</span><a href="#section-8">References</a></li></ol></div><div class="layout-control" role="group" aria-label="Reading layout">
+        <span>Reading layout</span>
+        <button type="button" data-layout="single" aria-controls="paper-body" aria-pressed="false" title="Single column">
+          <svg aria-hidden="true" viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="1"/><path d="M8 7h8M8 11h8M8 15h8"/></svg>Single
+        </button>
+        <button type="button" data-layout="double" aria-controls="paper-body" aria-pressed="true" title="Two columns">
+          <svg aria-hidden="true" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="1"/><path d="M12 3v18M5 7h5M5 11h5M5 15h5M14 7h5M14 11h5M14 15h5"/></svg>Double
+        </button>
+      </div>
+      <div class="paper-body" id="paper-body"><article id="section-1"><h2>01 · Device structure and fabrication</h2>
+<p>The project combined a silicon p–n photodiode process with a PMOS test-device study. The photodiode process used an n-type silicon wafer, boron diffusion to establish the p-type active region, silicon dioxide for insulation and surface coverage, and aluminium contacts patterned around the optical aperture. The fabrication cross-sections in <a class="fig-ref" href="#fig-2">Fig. 2</a> show how the final structure was obtained while keeping the central photosensitive area exposed to incoming light.</p>
+<figure id="fig-2"><a href="../assets/photodiode/fabrication-flow.webp" target="_blank" rel="noopener"><img src="../assets/photodiode/fabrication-flow.webp" alt="Fabrication sequence and cross-sections of the silicon photodiode, showing boron diffusion, oxide patterning and aluminium contacts." width="1800" height="1350" loading="lazy"></a><figcaption><strong>Fig. 2. </strong>Fabrication sequence and cross-sections of the silicon photodiode, showing boron diffusion, oxide patterning and aluminium contacts.</figcaption></figure>
+<p>Three lithographic masks defined the boron-diffusion region, the contact openings and the aluminium metallisation. The contact pattern was restricted to the perimeter of the active region to avoid obscuring it. The contact-opening mask was adapted for devices retaining the oxide top layer. The wafer included small- and large-area photodiodes with and without that layer, providing a basis for comparing optical response and electrical uniformity.</p>
+<div class="table-scroll"><table><thead><tr><th scope="col">Fabrication condition</th><th scope="col">Selected value</th></tr></thead><tbody><tr><td>Annealing temperature</td><td>1050 °C</td></tr><tr><td>Total annealing time</td><td>25 min</td></tr><tr><td>Oxidation time</td><td>20 min</td></tr></tbody></table></div>
+<p>Oxidation was performed within the annealing cycle, so the oxidation time could not exceed the total thermal treatment time. The thermal budget was the principal process variable for controlling boron penetration, while the oxide configuration affected both electrical isolation and optical reflection. The fabricated devices were subsequently assessed through electrical probing and controlled illumination.</p>
+</article><article id="section-2"><h2>02 · TCAD process optimisation and spectral response</h2>
+<p>Technology computer-aided design (TCAD) was used to explore annealing temperature, annealing duration and oxidation duration before selecting the process conditions. The optimisation targeted a broader spectral response around the visible range, particularly 550–650 nm, by modifying the vertical acceptor distribution and junction depth. Longer-wavelength light penetrates further into silicon, so the depth and extent of the carrier-collection region matter for the spectral response <a class="fig-ref" href="#ref-2">[2]</a>.</p>
+<p>The reference structure had a simulated junction depth of 0.332 µm. In the optimised structure, the boron concentration decreased more gradually with depth (<a class="fig-ref" href="#fig-3">Fig. 3</a>), and the simulated junction moved to 0.883 µm. The oxide thickness changed comparatively little, to approximately 308 nm in the optimised model.</p>
+<figure id="fig-3"><a href="../assets/photodiode/photodiode-doping.webp" target="_blank" rel="noopener"><img src="../assets/photodiode/photodiode-doping.webp" alt="Optimised photodiode cross-section and vertical boron doping profile." width="1800" height="955" loading="lazy"></a><figcaption><strong>Fig. 3. </strong>Optimised photodiode cross-section and vertical boron doping profile.</figcaption></figure>
+<figure id="fig-4"><a href="../assets/photodiode/spectral-response.webp" target="_blank" rel="noopener"><img src="../assets/photodiode/spectral-response.webp" alt="Simulated spectral response of the optimised silicon photodiode." width="1567" height="797" loading="lazy"></a><figcaption><strong>Fig. 4. </strong>Simulated spectral response of the optimised silicon photodiode.</figcaption></figure>
+<div class="table-scroll"><table><thead><tr><th scope="col">Simulated parameter</th><th scope="col">Reference</th><th scope="col">Optimised</th></tr></thead><tbody><tr><td>Junction depth</td><td>0.332 µm</td><td>0.883 µm</td></tr><tr><td>Peak spectral response</td><td>≈500 nm</td><td>≈600 nm</td></tr><tr><td>Spectral response shape</td><td>Narrower</td><td>Broader</td></tr></tbody></table></div>
+<p>The deeper simulated junction and broader collection region were accompanied by an increase in simulated photocurrent and a red-shift of the spectral response peak from approximately 500 nm to 600 nm. The oxide layer also contributes wavelength-dependent reflection; the original process model considered both its thickness and the junction profile. The optimisation therefore targeted the interaction of optical absorption with the device's electrical structure, rather than selecting a coating thickness in isolation.</p>
+<p>Simulated current–voltage curves also showed a lower forward turn-on voltage and greater forward current for the optimised photodiode. These TCAD results motivated the fabrication choice; they are not experimental spectral-responsivity measurements.</p>
+</article><article id="section-3"><h2>03 · PMOS compatibility and electrical modelling</h2>
+<p>The same process parameters were evaluated for a p-channel MOSFET to assess their impact on another device type. Reference thin- and thick-oxide PMOS structures had simulated gate-oxide thicknesses of 68 nm and 241 nm respectively. The custom process was compared with the thin-oxide reference, including its altered boron-diffusion profile and the resulting source/drain junction geometry. <a class="fig-ref" href="#fig-1">Fig. 1</a> shows the custom device, while <a class="fig-ref" href="#fig-5">Fig. 5</a> shows the reference cross-section.</p>
+<figure id="fig-5"><a href="../assets/photodiode/pmos-reference.webp" target="_blank" rel="noopener"><img src="../assets/photodiode/pmos-reference.webp" alt="PMOS cross-section obtained using the reference process parameters." width="1555" height="880" loading="lazy"></a><figcaption><strong>Fig. 5. </strong>PMOS cross-section obtained using the reference process parameters.</figcaption></figure>
+<p>Transfer characteristics were evaluated at V<sub>DS</sub> = −0.25 V and −1 V. The thin-oxide and custom devices had similar threshold voltages and subthreshold behaviour, whereas the thick-oxide device required a larger magnitude of gate bias for inversion. Subthreshold behaviour was assessed using the report’s exponential-current framework <a class="fig-ref" href="#ref-3">[3]</a>. The custom device retained a comparatively high on/off current ratio.</p>
+<div class="table-scroll"><table><thead><tr><th scope="col">Simulated metric at V<sub>DS</sub> = −1 V</th><th scope="col">Thick oxide</th><th scope="col">Thin oxide</th><th scope="col">Custom</th></tr></thead><tbody><tr><td>Threshold voltage</td><td>−1.624 V</td><td>−1.034 V</td><td>−1.040 V</td></tr><tr><td>Peak g<sub>m</sub></td><td>4.03 × 10<sup>−8</sup></td><td>1.23 × 10<sup>−7</sup></td><td>1.15 × 10<sup>−7</sup></td></tr><tr><td>SS (V/dec)</td><td>0.132</td><td>0.102</td><td>0.100</td></tr><tr><td>I<sub>on</sub>/I<sub>off</sub></td><td>1.51 × 10<sup>4</sup></td><td>5.62 × 10<sup>4</sup></td><td>6.08 × 10<sup>4</sup></td></tr></tbody></table></div>
+<p class="note">Transconductance values are reproduced on the report's simulated current basis; the transconductance table does not explicitly state the device-width normalisation.</p>
+<p>Substrate-bias sweeps revealed the limits of conventional threshold extraction. At V<sub>DS</sub> = −0.25 V, increasing the positive substrate bias from 0.1 V to 3 V changed the custom threshold voltage from −1.076 V to −1.36 V. At sufficiently negative substrate bias, however, the simulated drain-current sign changed and the gate lost normal control of the current; the conventional threshold and transconductance extraction was no longer meaningful. The contrasting curves in <a class="fig-ref" href="#fig-6">Fig. 6</a> and <a class="fig-ref" href="#fig-7">Fig. 7</a> illustrate the different regimes.</p>
+<div class="figure-pair"><figure id="fig-6"><a href="../assets/photodiode/pmos-body-negative.webp" target="_blank" rel="noopener"><img src="../assets/photodiode/pmos-body-negative.webp" alt="Simulated custom PMOS transfer characteristic at Vsub = −3 V." width="1800" height="1026" loading="lazy"></a><figcaption><strong>Fig. 6. </strong>Simulated custom PMOS transfer characteristic at Vsub = −3 V.</figcaption></figure><figure id="fig-7"><a href="../assets/photodiode/pmos-body-positive.webp" target="_blank" rel="noopener"><img src="../assets/photodiode/pmos-body-positive.webp" alt="Simulated custom PMOS transfer characteristic at Vsub = +3 V." width="1800" height="1052" loading="lazy"></a><figcaption><strong>Fig. 7. </strong>Simulated custom PMOS transfer characteristic at Vsub = +3 V.</figcaption></figure></div>
+<p>The exercise highlighted the need to check the actual transfer characteristic and terminal-bias conditions before accepting an automatically extracted MOSFET parameter. The PMOS modelling was a process-compatibility study rather than a claim of fabricated transistor performance.</p>
+</article><article id="section-4"><h2>04 · Measured dark I–V characteristics and wafer uniformity</h2>
+<p>The fabricated photodiodes were measured in a dark box to separate the junction's electrical behaviour from photocurrent. The comparison covered ten small-area positions and two large-area devices in each oxide configuration. Both linear and logarithmic plots were used: linear plots highlight forward conduction and differences in high-current behaviour, while logarithmic current magnitude reveals reverse-current variation and departures from exponential forward conduction.</p>
+<div class="figure-pair"><figure id="fig-8"><a href="../assets/photodiode/dark-iv-linear-bare.webp" target="_blank" rel="noopener"><img src="../assets/photodiode/dark-iv-linear-bare.webp" alt="Measured dark I–V characteristics without the oxide top layer (linear scale)." width="560" height="420" loading="lazy"></a><figcaption><strong>Fig. 8. </strong>Measured dark I–V characteristics without the oxide top layer (linear scale).</figcaption></figure><figure id="fig-9"><a href="../assets/photodiode/dark-iv-linear-oxide.webp" target="_blank" rel="noopener"><img src="../assets/photodiode/dark-iv-linear-oxide.webp" alt="Measured dark I–V characteristics with the oxide top layer (linear scale)." width="560" height="420" loading="lazy"></a><figcaption><strong>Fig. 9. </strong>Measured dark I–V characteristics with the oxide top layer (linear scale).</figcaption></figure></div>
+<div class="figure-pair"><figure id="fig-10"><a href="../assets/photodiode/dark-iv-log-bare.webp" target="_blank" rel="noopener"><img src="../assets/photodiode/dark-iv-log-bare.webp" alt="Measured dark I–V characteristics without the oxide top layer (logarithmic current magnitude)." width="560" height="420" loading="lazy"></a><figcaption><strong>Fig. 10. </strong>Measured dark I–V characteristics without the oxide top layer (logarithmic current magnitude).</figcaption></figure><figure id="fig-11"><a href="../assets/photodiode/dark-iv-log-oxide.webp" target="_blank" rel="noopener"><img src="../assets/photodiode/dark-iv-log-oxide.webp" alt="Measured dark I–V characteristics with the oxide top layer (logarithmic current magnitude)." width="560" height="420" loading="lazy"></a><figcaption><strong>Fig. 11. </strong>Measured dark I–V characteristics with the oxide top layer (logarithmic current magnitude).</figcaption></figure></div>
+<p>The large-area photodiodes exhibited lower apparent forward turn-on voltages. Most small-area devices followed a closely grouped characteristic, but D9 and particularly D10 deviated. In the coated set, D4 also exhibited a less steep forward current increase. The logarithmic plots made several outliers visible that would be difficult to identify on a linear scale.</p>
+<p>Dark reverse current was estimated by averaging 30 samples around −0.5 V rather than using a single data point. The extracted currents were close to zero on the measurement scale for most small-area devices. D10 exhibited approximately −0.4 µA in both configurations, while the two large-area oxide-coated devices showed reverse currents of order −0.6 µA. The wafer-position comparison in <a class="fig-ref" href="#fig-12">Fig. 12</a> and <a class="fig-ref" href="#fig-13">Fig. 13</a> pointed to a possible process non-uniformity near the wafer edge, but the cause was not established.</p>
+<div class="figure-pair"><figure id="fig-12"><a href="../assets/photodiode/dark-current-bare.webp" target="_blank" rel="noopener"><img src="../assets/photodiode/dark-current-bare.webp" alt="Dark reverse current extracted near −0.5 V for uncoated photodiodes." width="560" height="420" loading="lazy"></a><figcaption><strong>Fig. 12. </strong>Dark reverse current extracted near −0.5 V for uncoated photodiodes.</figcaption></figure><figure id="fig-13"><a href="../assets/photodiode/dark-current-oxide.webp" target="_blank" rel="noopener"><img src="../assets/photodiode/dark-current-oxide.webp" alt="Dark reverse current extracted near −0.5 V for oxide-coated photodiodes." width="560" height="420" loading="lazy"></a><figcaption><strong>Fig. 13. </strong>Dark reverse current extracted near −0.5 V for oxide-coated photodiodes.</figcaption></figure></div>
+<p>Ideality factors were obtained from the slope of a selected forward-bias interval on the semilogarithmic characteristic, excluding the regions dominated by low-current noise and series resistance. Using the exponential approximation to the Shockley equation, the extraction is:</p>
+<div class="rf-equation">I ≈ I<sub>S</sub> exp(qV / nkT)<br>n = q / (kT · d ln I / dV)</div>
+<figure id="fig-14"><a href="../assets/photodiode/ideality-factor.webp" target="_blank" rel="noopener"><img src="../assets/photodiode/ideality-factor.webp" alt="Representative semilogarithmic fits used to extract diode ideality factors across the wafer." width="805" height="623" loading="lazy"></a><figcaption><strong>Fig. 14. </strong>Representative semilogarithmic fits used to extract diode ideality factors across the wafer.</figcaption></figure>
+<p>For most devices the fitted ideality factor was close to 1.1 in both sets. The representative fit plot shows D1–D8 near this value, D9 near 2 and D10 above 6. This is useful as a comparative indicator of non-ideal junction behaviour, although the extracted value is sensitive to the selected voltage interval. The report's figure caption and accompanying text disagree on the oxide assignment of this particular plot, so it is shown as a representative fit rather than attributed to a specific coating configuration.</p>
+</article><article id="section-5"><h2>05 · Illuminated I–V response and photovoltaic parameters</h2>
+<p>The same devices were characterised at two relative illumination settings, 50% and 100% of source power. Increasing illumination increased the magnitude of the reverse photocurrent and shifted the zero-current crossing towards a higher forward voltage, as expected from the superposition of photocurrent and the diode characteristic.</p>
+<figure id="fig-15"><a href="../assets/photodiode/illuminated-iv.webp" target="_blank" rel="noopener"><img src="../assets/photodiode/illuminated-iv.webp" alt="Logarithmic I–V overlays for oxide-coated photodiodes at 50% and 100% source settings." width="560" height="420" loading="lazy"></a><figcaption><strong>Fig. 15. </strong>Logarithmic I–V overlays for oxide-coated photodiodes at 50% and 100% source settings.</figcaption></figure>
+<p>In the oxide-coated set, most small-area devices again displayed similar curves. The coated photodiodes generally generated greater photocurrent than comparable uncoated devices in the reported measurements. The report attributes this trend to lower optical reflection at the coated surface; the improvement was not uniform across the wafer. Since illumination was specified by relative source settings rather than calibrated incident optical power, this comparison demonstrates relative response, not an absolute responsivity in A/W or a quantum-efficiency measurement.</p>
+<figure id="fig-16"><a href="../assets/photodiode/illuminated-power.webp" target="_blank" rel="noopener"><img src="../assets/photodiode/illuminated-power.webp" alt="Measured P–V curves of oxide-coated photodiodes at the two illumination settings." width="560" height="420" loading="lazy"></a><figcaption><strong>Fig. 16. </strong>Measured P–V curves of oxide-coated photodiodes at the two illumination settings.</figcaption></figure>
+<p>Current–voltage measurements were also used to extract short-circuit current I<sub>SC</sub>, open-circuit voltage V<sub>OC</sub>, maximum generated power P<sub>max</sub> and curve factor (CF). The maximum generated power is determined in the photovoltaic quadrant, not from power dissipated at a large applied forward or reverse voltage.</p>
+<div class="rf-equation">I<sub>SC</sub> = I(V = 0), &nbsp; I(V<sub>OC</sub>) = 0<br>P<sub>max</sub> = max(−VI) in the generating quadrant<br>CF = P<sub>max</sub> / (|I<sub>SC</sub>| · V<sub>OC</sub>)</div>
+<p>The parameter extraction allowed the many devices and illumination conditions to be compared without reproducing every individual I–V trace. The large-area photodiodes produced higher short-circuit current and maximum power than the small-area devices, consistent with their greater illuminated collection area. D10 also exhibited unusually high extracted values among the small-area devices, but its dark-current and ideality-factor results mean that this alone cannot be taken as evidence of better overall quality.</p>
+<p>The full-intensity coated-device parameter summary is included in <a class="fig-ref" href="#fig-19">Fig. 19</a> below, alongside the equivalent-circuit parameter extraction.</p>
+</article><article id="section-6"><h2>06 · Equivalent-circuit resistance and reverse breakdown</h2>
+<p>Shunt and series resistance were extracted using graphical methods from the course manual <a class="fig-ref" href="#ref-2">[2]</a>. Shunt resistance was estimated from the inverse differential conductance in the reverse-bias region. D4 with an oxide top layer exhibited a particularly small slope, yielding R<sub>p</sub> = 4.12 MΩ.</p>
+<figure id="fig-17"><a href="../assets/photodiode/shunt-resistance.webp" target="_blank" rel="noopener"><img src="../assets/photodiode/shunt-resistance.webp" alt="Graphical shunt-resistance extraction for oxide-coated photodiode D4." width="560" height="420" loading="lazy"></a><figcaption><strong>Fig. 17. </strong>Graphical shunt-resistance extraction for oxide-coated photodiode D4.</figcaption></figure>
+<p>Series resistance was assessed using illuminated I–V curves at two source settings. The curves were offset graphically and the voltage/current differences at the chosen intersections used to estimate R<sub>s</sub>. This approach relies on the shunt resistance being sufficiently high for reverse-branch slopes not to dominate the estimate.</p>
+<div class="rf-equation">R<sub>p</sub> ≈ (dI/dV)<sup>−1</sup> in reverse bias<br>R<sub>s</sub> ≈ |ΔV / ΔI|</div>
+<figure id="fig-18"><a href="../assets/photodiode/series-resistance.webp" target="_blank" rel="noopener"><img src="../assets/photodiode/series-resistance.webp" alt="Graphical series-resistance extraction from two illuminated I–V curves of oxide-coated D9." width="601" height="455" loading="lazy"></a><figcaption><strong>Fig. 18. </strong>Graphical series-resistance extraction from two illuminated I–V curves of oxide-coated D9.</figcaption></figure>
+<p class="note">The numerical series-resistance values in the report are not consistent in scale with the plotted voltage/current annotations. The original extraction illustration is retained, but a numerical R<sub>s</sub> result is not claimed here.</p>
+<figure id="fig-19"><a href="../assets/photodiode/photovoltaic-parameters.webp" target="_blank" rel="noopener"><img src="../assets/photodiode/photovoltaic-parameters.webp" alt="Extracted short-circuit current, open-circuit voltage, maximum power and curve factor at the 100% illumination setting for oxide-coated devices." width="560" height="420" loading="lazy"></a><figcaption><strong>Fig. 19. </strong>Extracted short-circuit current, open-circuit voltage, maximum power and curve factor at the 100% illumination setting for oxide-coated devices.</figcaption></figure>
+<p>High reverse-bias sweeps from 0 to −70 V were then used to determine breakdown behaviour for adjacent devices with and without oxide. The measured breakdown voltages for the two small-area locations were close to −59 V. No breakdown was observed for the selected large-area pair within the tested −70 V range. The oxide coating did not produce a systematic shift in the small-area breakdown results.</p>
+<figure id="fig-20"><a href="../assets/photodiode/reverse-breakdown.webp" target="_blank" rel="noopener"><img src="../assets/photodiode/reverse-breakdown.webp" alt="Reverse-bias I–V measurements of adjacent coated and uncoated devices, comparing two small-area positions and a large-area position." width="560" height="420" loading="lazy"></a><figcaption><strong>Fig. 20. </strong>Reverse-bias I–V measurements of adjacent coated and uncoated devices, comparing two small-area positions and a large-area position.</figcaption></figure>
+<div class="table-scroll"><table><thead><tr><th scope="col">Wafer position</th><th scope="col">Without oxide</th><th scope="col">With oxide</th></tr></thead><tbody><tr><td>D1</td><td>−59 V</td><td>−60.5 V</td></tr><tr><td>D6</td><td>−58.5 V</td><td>−58 V</td></tr><tr><td>Large-area pair</td><td>Not reached at −70 V</td><td>Not reached at −70 V</td></tr></tbody></table></div>
+<p>The reverse curves also showed different leakage behaviour before breakdown: D6 developed increasing reverse current with bias, whereas D1 remained comparatively low until the onset of breakdown. The large-area devices had greater reverse leakage at high bias. These measurements complement the lower-voltage dark-current analysis and demonstrate why breakdown voltage and leakage need to be evaluated separately from photocurrent.</p>
+</article><article id="section-7"><h2>07 · Process-monitor measurements and engineering findings</h2>
+<p>Additional test structures were used to characterise the fabricated wafer independently of the photodiode I–V curves. Long diffusion-area structures with two lengths allowed sheet resistance and contact resistance to be separated, while Greek-cross structures provided a second sheet-resistance measurement using separate current and voltage terminals. This helped identify spatial variation in the diffusion layer and contacts.</p>
+<div class="rf-equation">R(L) = R<sub>sheet</sub> · L/B + 2R<sub>c</sub><br>R<sub>sheet</sub> = B · (R<sub>1</sub> − R<sub>2</sub>) / (L<sub>1</sub> − L<sub>2</sub>)<br>R<sub>sheet,cross</sub> = (π / ln 2) · V/I</div>
+<p>The long diffusion-area results showed a decrease in extracted sheet resistance from approximately 1012 Ω/□ to 863 Ω/□ across locations 1–9, with contact resistance generally between 67 and 122 Ω. The tenth location was a strong outlier: 296 Ω/□ and approximately 867 Ω contact resistance. Greek-cross measurements at 100 µA gave sheet resistances of approximately 1.48–1.77 kΩ/□ across positions 1–9, increasing to 4.33 kΩ/□ at position 10. The differing absolute values obtained by the two structure types limit a direct equivalence between their sheet-resistance estimates, but both identify location 10 as atypical.</p>
+<p>The report also evaluated junction-depth extraction from ball-groove/stain-etch example images. The geometric relation x<sub>j</sub> = ab/(2R) gave example depths of 1.74 and 1.47 µm; these are results from the supplied images, not a direct validation of the 0.883 µm simulated junction depth for this wafer.</p>
+<p>Overall, the work linked thermal-process selection and TCAD predictions to device fabrication and wafer-level experimental characterisation. Most small-area photodiodes operated consistently, and the coating comparison showed an optical-response benefit. D9 and D10 were identified as outliers by several independent electrical measurements. Possible causes included non-uniform diffusion, etching, annealing or material defects, but no root cause was confirmed. The measured dark and forward currents were several orders of magnitude larger than the simulated curves, so the study did not establish quantitative TCAD-to-measurement agreement. The key engineering outcome was the use of multiple complementary measurements to distinguish useful optical response from electrical non-idealities and process variation.</p>
+</article><article id="section-8"><h2>08 · References</h2>
+<ol>
+<li id="ref-1">T. Wei, L. You-bao and W. Long-sheng, “Thermal analysis of deep sub-micron PD SOI MOSFET with asymmetric source and drain,” <em>2010 3rd International Conference on Computer Science and Information Technology</em>, vol. 7, pp. 322–325, 2010. <a href="https://doi.org/10.1109/ICCSIT.2010.5563530" target="_blank" rel="noopener">DOI: 10.1109/ICCSIT.2010.5563530</a>.</li>
+<li id="ref-2"><em>Manual for the Photodiode Project</em>, course laboratory manual.</li>
+<li id="ref-3">M. H. Perrott, <em>Subthreshold Operation and g<sub>m</sub>/I<sub>D</sub> Design</em>, 2012. <a href="https://www.cppsim.com/CircuitLectures/Lecture16.pdf" target="_blank" rel="noopener">Lecture notes</a>.</li>
+</ol></article></div></div></main><footer><div class="wrap">© 2026 Roman Koval · Engineering portfolio</div></footer>
+  <script>(()=>{const detail=document.querySelector('.detail'),buttons=[...document.querySelectorAll('[data-layout]')];function setLayout(mode){detail.classList.toggle('two-column',mode==='double');buttons.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.layout===mode)))}buttons.forEach(b=>b.addEventListener('click',()=>setLayout(b.dataset.layout)));setLayout('double')})();
+</script>
+</body>
+</html>
