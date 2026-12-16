@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>433 MHz six-element Yagi–Uda antenna | Roman Koval</title>
+  <meta name="description" content="433 MHz six-element Yagi–Uda antenna, COMSOL FEM optimisation, MATLAB radiation-pattern analysis and miniVNA characterisation.">
+  <meta name="theme-color" content="#f8faf9">
+  <link href="../assets/style.css" rel="stylesheet">
+  <style>.detail{max-width:950px}
+.detail h1{font-size:clamp(36px,5vw,58px)}
+.detail .lead{max-width:850px}
+.detail figure{margin:22px 0 10px;padding:14px;background:white;border:1px solid var(--line);border-radius:10px}
+.detail figure img{display:block;width:100%;height:auto}
+.detail figcaption{font-size:12px;color:var(--muted);margin-top:12px}
+.detail article p+p{margin-top:12px}
+.specs{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin:25px 0}
+.specs div{padding:16px;background:white;border:1px solid var(--line);border-radius:8px}
+.specs strong{display:block;font-size:25px;color:var(--accent)}
+.specs small{color:var(--muted)}
+.table-scroll{overflow-x:auto;margin:18px 0}
+table{border-collapse:collapse;width:100%;font-size:14px;background:white}
+th,td{text-align:left;padding:10px;border-bottom:1px solid var(--line);white-space:nowrap}
+th{background:#e8efed}
+ol{padding-left:22px;color:var(--muted)}
+li{margin:8px 0}
+.toolline{margin:16px 0;font-size:14px}
+.warning{border-left:3px solid var(--accent);padding:10px 15px;background:#e8efed;margin-top:16px}
+
+.detail figure{width:50%;margin:22px auto 16px;padding:8px;border-radius:6px;max-width:100%;break-inside:avoid}
+
+.detail figure img{width:100%;height:auto;object-fit:contain}
+
+.detail figcaption{text-align:center;font-size:13px;line-height:1.45;margin:9px 3px 4px;color:var(--ink)}
+
+.detail figure a{display:block}
+.detail figure a:hover img{opacity:.88}
+
+.detail .fig-ref,.contents a{color:var(--accent);text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
+
+.detail .contents{border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:17px 0;margin:20px 0 8px}
+
+.contents h2{font-size:15px;letter-spacing:0;margin:0 0 10px}
+.contents ol{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px 24px;list-style:none;padding:0;margin:0;font-size:13px}
+.contents li{margin:0}
+.contents .num{display:inline-block;width:28px;color:var(--muted);font-variant-numeric:tabular-nums}
+
+.layout-control{display:flex;align-items:center;gap:6px;justify-content:flex-end;margin:10px 0 16px;font-size:12px;color:var(--muted)}
+
+.layout-control button{display:inline-flex;align-items:center;gap:6px;background:white;border:1px solid var(--line);border-radius:5px;padding:7px 10px;color:var(--muted);font:inherit;cursor:pointer}
+.layout-control button[aria-pressed=true]{background:#e8efed;color:var(--accent);border-color:var(--accent)}
+.layout-control svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.5}
+
+#main.wide-layout{max-width:1450px}
+.detail.two-column{max-width:1320px}
+.two-column .paper-body{column-count:2;column-gap:44px;column-rule:1px solid var(--line)}
+.two-column .paper-body article{padding:18px 0}
+.two-column .paper-body h2{font-size:23px;break-after:avoid}
+.two-column .paper-body p{orphans:3;widows:3}
+.two-column .paper-body figure{width:90%;margin:15px auto}
+.two-column .table-scroll,.two-column .warning{break-inside:avoid}
+.two-column .paper-body article:first-child{padding-top:0}
+.paper-body h2{break-after:avoid}
+.two-column .paper-body{font-size:15px}
+.two-column table{font-size:12px}
+.two-column th,.two-column td{padding:6px}
+.two-column .intro-figure{max-width:475px}
+
+@media(max-width:850px){.two-column .paper-body{column-count:1;column-rule:none}
+.two-column .paper-body figure,.detail figure{width:80%}
+.layout-control{display:none}
+}
+@media(max-width:530px){.contents ol{grid-template-columns:1fr}
+.detail figure,.two-column .paper-body figure{width:100%}
+.detail figcaption{font-size:13px}
+}
+
+
+/* Fixed-width introduction; only the technical body changes reading layout. */
+#main, #main.wide-layout{max-width:1450px}
+
+.detail,.detail.two-column{max-width:1320px;margin-inline:auto}
+
+.detail > :not(.paper-body){max-width:950px;margin-left:auto;margin-right:auto}
+
+.detail > .back{display:block}
+.detail > h1,.detail > .eyebrow,.detail > .lead,.detail > .toolline{width:100%}
+
+.detail > .intro-figure,.two-column .intro-figure{width:min(85%,760px);max-width:760px;margin:22px auto 16px}
+
+.detail > article{padding-top:16px;padding-bottom:8px}
+
+.detail .contents h2{font-size:20px}
+.detail .contents ol{font-size:17px;gap:8px 24px}
+
+.layout-control{justify-content:flex-start;font-size:14px}
+
+.paper-body{max-width:950px;margin-inline:auto}
+
+.two-column .paper-body{max-width:1320px}
+
+.detail .paper-body figure{width:82%;max-width:760px}
+
+.detail .paper-body .compact-figure{width:65%;max-width:560px}
+
+.detail.two-column .paper-body figure{width:90%;max-width:none}
+
+.detail.two-column .paper-body .compact-figure{width:65%}
+
+@media(max-width:850px){.detail.two-column .paper-body figure,.detail .paper-body figure{width:90%;max-width:760px}
+.detail.two-column .paper-body .compact-figure{width:65%;max-width:560px}
+}
+
+@media(max-width:530px){.detail .contents ol{font-size:16px}
+.detail > .intro-figure,.detail .paper-body figure,.detail.two-column .paper-body figure{width:100%}
+.detail .paper-body .compact-figure,.detail.two-column .paper-body .compact-figure{width:90%}
+}
+
+/* New project safeguard: keep table wrappers intact in either mode. */
+.detail .table-scroll{break-inside:avoid;max-width:100%}
+.detail .paper-body article{min-width:0}
+/* Report-enabled projects: compact, fixed-width top download row. */
+.detail > .specs{margin-bottom:8px}
+.detail > .report-download-top{display:flex;justify-content:flex-end;margin:0 auto 6px;width:100%;max-width:950px}
+.detail > .report-download-top + article{padding-top:8px}
+.report-download-button{background:#a33e42;color:white;border-color:#a33e42}
+.report-download-button:hover{background:#8c3034;color:white;border-color:#8c3034}
+
+.detail > .lead{font-size:16px;line-height:1.65}.detail figure{box-sizing:border-box;scroll-margin-top:85px}.detail figure img{background:#fff}.paper-body article,.paper-body li{scroll-margin-top:85px}.rf-equation{font-family:Cambria,Georgia,serif;text-align:center;background:#fff;border:1px solid var(--line);border-radius:5px;padding:8px;margin:12px 0;font-size:16px;line-height:1.9;overflow-wrap:anywhere;break-inside:avoid}.detail .paper-body .figure-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;width:100%;margin:16px 0;break-inside:avoid}.detail .paper-body .figure-pair figure,.detail.two-column .paper-body .figure-pair figure{width:100%;max-width:none;margin:0;padding:5px;min-width:0}.detail .paper-body .figure-pair img{width:100%;height:auto}.detail .paper-body .figure-pair figcaption{font-size:12px}.detail table td,.detail table th{white-space:normal}.detail .paper-body #fig-4{width:100%;max-width:none}.detail .paper-body #fig-6{width:100%;max-width:none}.detail .note{font-size:13px;margin-top:8px}</style>
+<style>
+.detail .collab-star{font-size:.43em;vertical-align:super;color:var(--muted);margin-left:.12em}.detail > .collab-note{font-size:12px;color:var(--muted);margin-top:5px;margin-bottom:8px}
+.detail > .specs{margin-bottom:20px}.detail .paper-body #fig-4{width:100%;max-width:none}.detail .paper-body #fig-6{width:65%;max-width:560px}.detail.two-column .paper-body #fig-6{width:65%;max-width:560px}@media(max-width:530px){.detail .paper-body #fig-6,.detail.two-column .paper-body #fig-6{width:90%}}
+</style>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header><div class="wrap nav">
+    <a class="brand" href="../index.html">Roman Koval<b>.</b></a>
+    <nav aria-label="Main navigation">
+      <a href="../index.html#projects">Projects</a>
+      <a href="../index.html#resume">Resume</a>
+      <a href="../index.html#contact">Contact</a>
+    </nav>
+  </div></header>
+  <main class="wrap wide-layout" id="main">
+    <div class="detail two-column">
+      <a class="back" href="../index.html#projects">← All projects</a>
+      <div class="eyebrow">University of Twente · RF antenna design · 2023</div><h1>433 MHz six-element Yagi–Uda antenna<sup class="collab-star" aria-label="Collaborative project">*</sup></h1><p class="lead">Design, finite-element optimisation and experimental characterisation of a six-element directional antenna operating at 433 MHz, combining MATLAB radiation-pattern analysis, COMSOL modelling and vector network analyser measurements.</p><p class="collab-note">* Collaborative project.</p><p class="toolline"><strong>Tools &amp; skills:</strong> COMSOL Multiphysics · FEM · MATLAB antenna modelling · RF antenna design · Smith-chart matching · miniVNA Tiny</p><div class="specs"><div><strong>433 MHz</strong><small>Design frequency</small></div><div><strong>6 elements</strong><small>Array configuration</small></div><div><strong>8.17 dB</strong><small>Simulated peak directivity</small></div><div><strong>10 + j58.8 Ω</strong><small>Measured input impedance</small></div></div><article><h2>Design objective</h2><p>Develop a directional transmitting antenna for a 433 MHz amplitude-modulated signal, targeting at least 8 dBi directivity and compatibility with a 50 Ω transmitter. The project combines literature-guided geometry selection, numerical optimisation and construction of an adjustable prototype followed by impedance characterisation.</p></article><figure id="fig-1" class="intro-figure"><a href="../assets/yagi-uda/array.webp" target="_blank" rel="noopener"><img src="../assets/yagi-uda/array.webp" alt="Diagram of a Yagi–Uda array with reflector, driven dipole and four directors" width="1174" height="663" loading="lazy"></a><figcaption><strong>Fig. 1. </strong>Yagi–Uda array architecture (report Fig. 1).</figcaption></figure><div class="contents" aria-label="Table of contents"><h2>Contents</h2><ol><li><span class="num">01</span><a href="#section-1">Array design and material selection</a></li><li><span class="num">02</span><a href="#section-2">Parasitic-element coupling and spacing</a></li><li><span class="num">03</span><a href="#section-3">COMSOL finite-element optimisation</a></li><li><span class="num">04</span><a href="#section-4">Fabrication and experimental characterisation</a></li><li><span class="num">05</span><a href="#section-5">Impedance matching and engineering findings</a></li><li><span class="num">06</span><a href="#section-6">References</a></li></ol></div><div class="layout-control" role="group" aria-label="Reading layout">
+        <span>Reading layout</span>
+        <button type="button" data-layout="single" aria-controls="paper-body" aria-pressed="false" title="Single column">
+          <svg aria-hidden="true" viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="1"/><path d="M8 7h8M8 11h8M8 15h8"/></svg>Single
+        </button>
+        <button type="button" data-layout="double" aria-controls="paper-body" aria-pressed="true" title="Two columns">
+          <svg aria-hidden="true" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="1"/><path d="M12 3v18M5 7h5M5 11h5M5 15h5M14 7h5M14 11h5M14 15h5"/></svg>Double
+        </button>
+      </div>
+      <div class="paper-body" id="paper-body"><article id="section-1"><h2>01 · Array design and material selection</h2><p>The six-element configuration comprises a driven dipole, a rear reflector and four parasitic directors (<a class="fig-ref" href="#fig-1">Fig. 1</a>). The parasitic elements are excited by mutual coupling; their dimensions and spacing set the relative amplitude and phase of their reradiated fields. This enables constructive interference towards the forward direction while reducing backward and off-axis radiation <a class="fig-ref" href="#ref-1">[1]</a>.</p><p>Aluminium cylindrical rods of 8 mm diameter were selected for conductivity, weight, availability and cost. The adjustable conductive boom provides mechanical support, with the elements mounted about 3 cm above it. The report considered a literature-based correction of approximately 1.3 mm to director length for boom effects, and assessed the steel boom in the numerical model <a class="fig-ref" href="#ref-2">[2]</a>.</p><div class="rf-equation">λ = c/f ≈ 0.692 m at 433 MHz<br>δ = √(ρ / (πfμ))<br>G = η<sub>rad</sub>D</div><p>The initial design sought at least 8 dBi directivity. The MATLAB antenna-toolbox sweep compared forward gain against the amount of director material; four directors gave approximately 9.4 dB in that preliminary study <a class="fig-ref" href="#ref-5">[5]</a>, balancing performance and physical size (<a class="fig-ref" href="#fig-2">Fig. 2</a>). This was a simulated design-selection result, not a measured gain.</p><figure id="fig-2"><a href="../assets/yagi-uda/director-count.webp" target="_blank" rel="noopener"><img src="../assets/yagi-uda/director-count.webp" alt="MATLAB plot of gain and total director length versus director count" width="700" height="525" loading="lazy"></a><figcaption><strong>Fig. 2. </strong>Effect of director count on calculated gain and total director material at 433 MHz (report Fig. 5).</figcaption></figure></article><article id="section-2"><h2>02 · Parasitic-element coupling and spacing</h2><p>A two-element model was used to investigate how a parasitic element changes the radiation pattern. In the simplified analytical treatment, the driven current has a sinusoidal standing-wave distribution and the passive current is described by a relative magnitude γ and phase ψ. The far field is obtained by superposition of the element contributions, including their spatial phase difference <a class="fig-ref" href="#ref-1">[1]</a>.</p><div class="rf-equation">I<sub>2</sub> ∝ γe<sup>jψ</sup>I<sub>1</sub><br>E<sub>θ,total</sub> = E<sub>θ,1</sub> + E<sub>θ,2</sub><br>U = r²|E<sub>θ</sub>|² / (2η)<br>D = 4πU / P<sub>rad</sub></div><p>MATLAB polar-pattern sweeps used a driven element length of 0.47λ, with the director 10% shorter and the reflector 10% longer. The opposing directional tendencies of the two cases were used to establish a physically motivated starting point for the six-element numerical search (<a class="fig-ref" href="#fig-3">Fig. 3</a> and <a class="fig-ref" href="#fig-4">Fig. 4</a>). Element spacing changes the propagation phase and mutual coupling, so the optimum cannot generally be inferred from length alone.</p><div class="figure-pair"><figure id="fig-3"><a href="../assets/yagi-uda/director-pattern.webp" target="_blank" rel="noopener"><img src="../assets/yagi-uda/director-pattern.webp" alt="Polar radiation pattern for a driven dipole and a director across several spacings" width="700" height="525" loading="lazy"></a><figcaption><strong>Fig. 3. </strong>Calculated director radiation patterns for a range of spacings (report Fig. 6).</figcaption></figure><figure id="fig-4"><a href="../assets/yagi-uda/reflector-pattern.webp" target="_blank" rel="noopener"><img src="../assets/yagi-uda/reflector-pattern.webp" alt="Polar radiation pattern for a driven dipole and a reflector across several spacings" width="700" height="525" loading="lazy"></a><figcaption><strong>Fig. 4. </strong>Calculated reflector radiation patterns for a range of spacings (report Fig. 7).</figcaption></figure></div></article><article id="section-3"><h2>03 · COMSOL finite-element optimisation</h2><p>The full array was modelled in COMSOL to capture the coupling between all six elements and the three-dimensional far-field pattern. The model used the available aluminium and steel material definitions, a lumped excitation port and an outer radiation-matching boundary to approximate an open domain. Mesh scaling was considered to reduce computational cost while retaining the far-field behaviour of interest.</p><p>The report considered genetic algorithms and gradient-based optimisation from published Yagi–Uda studies <a class="fig-ref" href="#ref-3">[3]</a> <a class="fig-ref" href="#ref-4">[4]</a>. In the implemented workflow, a more limited iterative parametric sweep was used, starting from experimentally established element proportions <a class="fig-ref" href="#ref-2">[2]</a>. The initial uniform director length was 0.425λ; the director-spacing search covered 0.15–0.45λ with a coarse 0.1λ increment. The final proposed geometry was selected from that restricted search rather than a global optimisation.</p><div class="table-scroll"><table><thead><tr><th scope="col">Element</th><th scope="col">Length (λ)</th><th scope="col">Spacing (λ)</th></tr></thead><tbody><tr><td>Reflector</td><td>0.482</td><td>0.20</td></tr><tr><td>Director 1</td><td>0.35</td><td>0.35</td></tr><tr><td>Director 2</td><td>0.35</td><td>0.35</td></tr><tr><td>Director 3</td><td>0.35</td><td>0.25</td></tr><tr><td>Director 4</td><td>0.35</td><td>0.45</td></tr></tbody></table></div><p class="note">Spacings are measured from the adjacent element; reflector and first-director spacings are relative to the driven element. The report contains a conflicting decimal for the driven length in its optimisation section; the 0.47λ value is explicitly used in its radiation-pattern study.</p><p>The proposed COMSOL configuration returned a peak directivity of 8.1665 dB and a lumped-port impedance of 77.041 + j81.487 Ω. The separately reported gain of 8.3092 dB exceeds the stated directivity; because that is inconsistent with conventional passive antenna gain definitions under identical normalisation, the directivity is retained as the headline simulation result and the gain value is not treated as verified performance.</p></article><article id="section-4"><h2>04 · Fabrication and experimental characterisation</h2><p>The array was constructed using six rod elements on an adjustable metal boom. The photograph in <a class="fig-ref" href="#fig-5">Fig. 5</a> shows the completed assembly on a tripod. The experimental input impedance was measured outdoors using a miniVNA Tiny vector network analyser, reducing nearby-ground interference.</p><figure id="fig-5"><a href="../assets/yagi-uda/built-antenna.webp" target="_blank" rel="noopener"><img src="../assets/yagi-uda/built-antenna.webp" alt="Photograph of the six-element antenna on an adjustable metal boom and tripod" width="1600" height="824" loading="lazy"></a><figcaption><strong>Fig. 5. </strong>Fabricated six-element Yagi–Uda antenna, photographed by the project team.</figcaption></figure><p>The characterisation section reports an input impedance of 10.0 + j58.8 Ω at the operating frequency. This differs substantially from the simulated lumped-port impedance. The report identifies the improvised friction-fit feed connection to aluminium and construction tolerances as important limitations. It does not establish a calibrated far-field gain measurement or a verified transmission distance.</p><div class="table-scroll"><table><thead><tr><th scope="col">Impedance</th><th scope="col">Value</th></tr></thead><tbody><tr><td>Transmitter reference</td><td>50 + j0 Ω</td></tr><tr><td>COMSOL lumped port</td><td>77.041 + j81.487 Ω</td></tr><tr><td>miniVNA measurement</td><td>10.0 + j58.8 Ω</td></tr></tbody></table></div></article><article id="section-5"><h2>05 · Impedance matching and engineering findings</h2><p>The VNA measurement informed a proposed lumped-element matching network between the antenna and the 50 Ω transmitter. The input reflection coefficient and corresponding return loss are related to the complex antenna impedance:</p><div class="rf-equation">Γ = S<sub>11</sub> = (Z<sub>L</sub> − Z<sub>0</sub>) / (Z<sub>L</sub> + Z<sub>0</sub>)<br>RL = −20 log<sub>10</sub>|Γ|<br>z<sub>L</sub> = Z<sub>L</sub> / Z<sub>0</sub></div><p>The normalised Smith chart (<a class="fig-ref" href="#fig-6">Fig. 6</a>) illustrates how series reactance and shunt susceptance can transform a load towards the chart centre. Using the measured complex impedance, the matching objective was to cancel its reactive component while transforming its resistive part towards 50 Ω.</p><figure id="fig-6" class="compact-figure"><a href="../assets/yagi-uda/smith-chart.webp" target="_blank" rel="noopener"><img src="../assets/yagi-uda/smith-chart.webp" alt="Normalised Smith chart with an example impedance-transformation path" width="1087" height="1063" loading="lazy"></a><figcaption><strong>Fig. 6. </strong>Normalised Smith chart with an illustrative matching trajectory (report Fig. 4); not a measured match.</figcaption></figure><p>The report describes a calculated matching-network proposal, but the network was not implemented or experimentally verified. The project therefore demonstrates antenna geometry optimisation, physical assembly and input-impedance characterisation rather than a completed matched RF link. A narrower simulation search, a mechanically reliable feed and a calibrated post-match VNA and radiation-pattern measurement would be the next steps.</p></article><article id="section-6"><h2>06 · References</h2><ol><li id="ref-1">C. A. Balanis, <em>Modern Antenna Handbook</em>. John Wiley &amp; Sons, 2011.</li><li id="ref-2">P. P. Viezbicke, <em>Yagi Antenna Design</em>. National Bureau of Standards, 1976.</li><li id="ref-3">C. Chen and D. Cheng, “Optimum element lengths for Yagi–Uda arrays,” <em>IEEE Transactions on Antennas and Propagation</em>, vol. 23, no. 1, pp. 8–15, 1975.</li><li id="ref-4">E. Jones and W. Joines, “Design of Yagi–Uda antennas using genetic algorithms,” <em>IEEE Transactions on Antennas and Propagation</em>, vol. 45, no. 9, pp. 1386–1392, 1997.</li><li id="ref-5">S. Orfanidis, <em>Electromagnetic Waves and Antennas</em>. Rutgers University, 2004.</li></ol></article></div></div></main><footer><div class="wrap">© 2026 Roman Koval · Engineering portfolio</div></footer>
+  <script>(()=>{const detail=document.querySelector('.detail'),buttons=[...document.querySelectorAll('[data-layout]')];function setLayout(mode){detail.classList.toggle('two-column',mode==='double');buttons.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.layout===mode)))}buttons.forEach(b=>b.addEventListener('click',()=>setLayout(b.dataset.layout)));setLayout('double')})();
+</script>
+</body>
+</html>
