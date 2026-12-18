@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>100 MHz FM radio transmitter | Roman Koval</title>
+  <meta name="description" content="100 MHz Colpitts FM transmitter design, LTspice simulation, antenna impedance measurement and ADALM-PLUTO SDR characterisation.">
+  <meta name="theme-color" content="#f8faf9">
+  <link href="../assets/style.css" rel="stylesheet">
+  <style>.detail{max-width:950px}
+.detail h1{font-size:clamp(36px,5vw,58px)}
+.detail .lead{max-width:850px}
+.detail figure{margin:22px 0 10px;padding:14px;background:white;border:1px solid var(--line);border-radius:10px}
+.detail figure img{display:block;width:100%;height:auto}
+.detail figcaption{font-size:12px;color:var(--muted);margin-top:12px}
+.detail article p+p{margin-top:12px}
+.specs{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin:25px 0}
+.specs div{padding:16px;background:white;border:1px solid var(--line);border-radius:8px}
+.specs strong{display:block;font-size:25px;color:var(--accent)}
+.specs small{color:var(--muted)}
+.table-scroll{overflow-x:auto;margin:18px 0}
+table{border-collapse:collapse;width:100%;font-size:14px;background:white}
+th,td{text-align:left;padding:10px;border-bottom:1px solid var(--line);white-space:nowrap}
+th{background:#e8efed}
+ol{padding-left:22px;color:var(--muted)}
+li{margin:8px 0}
+.toolline{margin:16px 0;font-size:14px}
+.warning{border-left:3px solid var(--accent);padding:10px 15px;background:#e8efed;margin-top:16px}
+
+.detail figure{width:50%;margin:22px auto 16px;padding:8px;border-radius:6px;max-width:100%;break-inside:avoid}
+
+.detail figure img{width:100%;height:auto;object-fit:contain}
+
+.detail figcaption{text-align:center;font-size:13px;line-height:1.45;margin:9px 3px 4px;color:var(--ink)}
+
+.detail figure a{display:block}
+.detail figure a:hover img{opacity:.88}
+
+.detail .fig-ref,.contents a{color:var(--accent);text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
+
+.detail .contents{border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:17px 0;margin:20px 0 8px}
+
+.contents h2{font-size:15px;letter-spacing:0;margin:0 0 10px}
+.contents ol{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px 24px;list-style:none;padding:0;margin:0;font-size:13px}
+.contents li{margin:0}
+.contents .num{display:inline-block;width:28px;color:var(--muted);font-variant-numeric:tabular-nums}
+
+.layout-control{display:flex;align-items:center;gap:6px;justify-content:flex-end;margin:10px 0 16px;font-size:12px;color:var(--muted)}
+
+.layout-control button{display:inline-flex;align-items:center;gap:6px;background:white;border:1px solid var(--line);border-radius:5px;padding:7px 10px;color:var(--muted);font:inherit;cursor:pointer}
+.layout-control button[aria-pressed=true]{background:#e8efed;color:var(--accent);border-color:var(--accent)}
+.layout-control svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.5}
+
+#main.wide-layout{max-width:1450px}
+.detail.two-column{max-width:1320px}
+.two-column .paper-body{column-count:2;column-gap:44px;column-rule:1px solid var(--line)}
+.two-column .paper-body article{padding:18px 0}
+.two-column .paper-body h2{font-size:23px;break-after:avoid}
+.two-column .paper-body p{orphans:3;widows:3}
+.two-column .paper-body figure{width:90%;margin:15px auto}
+.two-column .table-scroll,.two-column .warning{break-inside:avoid}
+.two-column .paper-body article:first-child{padding-top:0}
+.paper-body h2{break-after:avoid}
+.two-column .paper-body{font-size:15px}
+.two-column table{font-size:12px}
+.two-column th,.two-column td{padding:6px}
+.two-column .intro-figure{max-width:475px}
+
+@media(max-width:850px){.two-column .paper-body{column-count:1;column-rule:none}
+.two-column .paper-body figure,.detail figure{width:80%}
+.layout-control{display:none}
+}
+@media(max-width:530px){.contents ol{grid-template-columns:1fr}
+.detail figure,.two-column .paper-body figure{width:100%}
+.detail figcaption{font-size:13px}
+}
+
+
+/* Fixed-width introduction; only the technical body changes reading layout. */
+#main, #main.wide-layout{max-width:1450px}
+
+.detail,.detail.two-column{max-width:1320px;margin-inline:auto}
+
+.detail > :not(.paper-body){max-width:950px;margin-left:auto;margin-right:auto}
+
+.detail > .back{display:block}
+.detail > h1,.detail > .eyebrow,.detail > .lead,.detail > .toolline{width:100%}
+
+.detail > .intro-figure,.two-column .intro-figure{width:min(85%,760px);max-width:760px;margin:22px auto 16px}
+
+.detail > article{padding-top:16px;padding-bottom:8px}
+
+.detail .contents h2{font-size:20px}
+.detail .contents ol{font-size:17px;gap:8px 24px}
+
+.layout-control{justify-content:flex-start;font-size:14px}
+
+.paper-body{max-width:950px;margin-inline:auto}
+
+.two-column .paper-body{max-width:1320px}
+
+.detail .paper-body figure{width:82%;max-width:760px}
+
+.detail .paper-body .compact-figure{width:65%;max-width:560px}
+
+.detail.two-column .paper-body figure{width:90%;max-width:none}
+
+.detail.two-column .paper-body .compact-figure{width:65%}
+
+@media(max-width:850px){.detail.two-column .paper-body figure,.detail .paper-body figure{width:90%;max-width:760px}
+.detail.two-column .paper-body .compact-figure{width:65%;max-width:560px}
+}
+
+@media(max-width:530px){.detail .contents ol{font-size:16px}
+.detail > .intro-figure,.detail .paper-body figure,.detail.two-column .paper-body figure{width:100%}
+.detail .paper-body .compact-figure,.detail.two-column .paper-body .compact-figure{width:90%}
+}
+
+/* New project safeguard: keep table wrappers intact in either mode. */
+.detail .table-scroll{break-inside:avoid;max-width:100%}
+.detail .paper-body article{min-width:0}
+/* Report-enabled projects: compact, fixed-width top download row. */
+.detail > .specs{margin-bottom:8px}
+.detail > .report-download-top{display:flex;justify-content:flex-end;margin:0 auto 6px;width:100%;max-width:950px}
+.detail > .report-download-top + article{padding-top:8px}
+.report-download-button{background:#a33e42;color:white;border-color:#a33e42}
+.report-download-button:hover{background:#8c3034;color:white;border-color:#8c3034}
+
+.detail > .lead{font-size:16px;line-height:1.65}.detail figure{box-sizing:border-box;scroll-margin-top:85px}.detail figure img{background:#fff}.paper-body article,.paper-body li{scroll-margin-top:85px}.rf-equation{font-family:Cambria,Georgia,serif;text-align:center;background:#fff;border:1px solid var(--line);border-radius:5px;padding:8px;margin:12px 0;font-size:16px;line-height:1.9;overflow-wrap:anywhere;break-inside:avoid}.detail .paper-body .figure-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;width:100%;margin:16px 0;break-inside:avoid}.detail .paper-body .figure-pair figure,.detail.two-column .paper-body .figure-pair figure{width:100%;max-width:none;margin:0;padding:5px;min-width:0}.detail .paper-body .figure-pair img{width:100%;height:auto}.detail .paper-body .figure-pair figcaption{font-size:12px}.detail table td,.detail table th{white-space:normal}.detail .note{font-size:13px;margin-top:8px}</style>
+
+<style>.detail > .collab-note{font-size:12px;color:var(--muted);margin:5px auto 8px}.detail > .specs{margin-bottom:20px}.detail > .intro-figure{width:min(90%,855px);max-width:855px}.detail .paper-body figure{width:90%}.detail.two-column .paper-body figure{width:100%}.detail .paper-body .compact-figure,.detail.two-column .paper-body .compact-figure{width:70%;max-width:560px}@media(max-width:530px){.detail .paper-body .compact-figure,.detail.two-column .paper-body .compact-figure{width:90%}.detail .paper-body .figure-pair{grid-template-columns:1fr}}</style></head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header><div class="wrap nav">
+    <a class="brand" href="../index.html">Roman Koval<b>.</b></a>
+    <nav aria-label="Main navigation">
+      <a href="../index.html#projects">Projects</a>
+      <a href="../index.html#resume">Resume</a>
+      <a href="../index.html#contact">Contact</a>
+    </nav>
+  </div></header>
+  <main class="wrap wide-layout" id="main">
+    <div class="detail two-column">
+      <a class="back" href="../index.html#projects">← All projects</a>
+      <div class="eyebrow">University of Twente · RF and analog electronics · 2022</div><h1>100 MHz FM radio transmitter</h1><p class="lead">Design, construction and experimental characterisation of a discrete-transistor FM audio transmitter, combining a Colpitts oscillator, voltage-dependent junction capacitance, a quarter-wave monopole and software-defined radio measurements.</p><p class="collab-note">* Collaborative project.</p><p class="toolline"><strong>Tools &amp; skills:</strong> LTspice · Analog circuit design · RF oscillators · Frequency modulation · miniVNA · Oscilloscope and FFT · ADALM-PLUTO SDR · Experimental circuit assembly</p><div class="specs"><div><strong>100 MHz</strong><small>Design carrier frequency</small></div><div><strong>≈90.5 MHz</strong><small>Measured FFT peak</small></div><div><strong>±10 kHz</strong><small>Reported modulation excursion</small></div><div><strong>17.8 + j18.5 Ω</strong><small>Measured antenna impedance at 100 MHz</small></div></div><article><h2>Design objective</h2><p>Develop a wireless FM audio link using a discrete BF199 transistor oscillator, a voltage-sensitive resonant tank and a characterised transmitting antenna. The project combined hand calculations, LTspice transient and spectral simulation, assembly of the circuit and RF measurements at the antenna feed, followed by reception and demodulation with ADALM-PLUTO.</p></article><figure id="fig-1" class="intro-figure"><a href="../assets/fm-radio/cover.webp" target="_blank" rel="noopener"><img src="../assets/fm-radio/cover.webp" alt="LTspice schematic of the BF199 oscillator, diode-tuned tank and antenna model" width="2000" height="746" loading="lazy"></a><figcaption><strong>Fig. 1. </strong>Complete simulated FM transmitter circuit, using the supplied replacement for report Fig. 5.</figcaption></figure><div class="contents" aria-label="Table of contents"><h2>Contents</h2><ol><li><span class="num">01</span><a href="#section-1">Oscillator topology and biasing</a></li><li><span class="num">02</span><a href="#section-2">Frequency modulation and RF isolation</a></li><li><span class="num">03</span><a href="#section-3">Antenna characterisation</a></li><li><span class="num">04</span><a href="#section-4">LTspice simulation and spectral analysis</a></li><li><span class="num">05</span><a href="#section-5">Experimental circuit and SDR measurements</a></li><li><span class="num">06</span><a href="#section-6">Engineering findings</a></li><li><span class="num">07</span><a href="#section-7">References</a></li></ol></div><div class="layout-control" role="group" aria-label="Reading layout">
+        <span>Reading layout</span>
+        <button type="button" data-layout="single" aria-controls="paper-body" aria-pressed="false" title="Single column">
+          <svg aria-hidden="true" viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="1"/><path d="M8 7h8M8 11h8M8 15h8"/></svg>Single
+        </button>
+        <button type="button" data-layout="double" aria-controls="paper-body" aria-pressed="true" title="Two columns">
+          <svg aria-hidden="true" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="1"/><path d="M12 3v18M5 7h5M5 11h5M5 15h5M14 7h5M14 11h5M14 15h5"/></svg>Double
+        </button>
+      </div>
+      <div class="paper-body" id="paper-body"><article id="section-1"><h2>01 · Oscillator topology and biasing</h2><p>A Colpitts topology was selected because its capacitive feedback network and LC resonator support oscillation at the intended VHF carrier. The BF199 NPN transistor was selected from its gain-bandwidth characteristics, targeting a collector current of 5 mA from a 9 V supply <a class="fig-ref" href="#ref-1">[1]</a>. A common-emitter gain stage was biased using a resistive divider and an emitter resistor; the nominal calculations used V<sub>BE</sub> ≈ 0.6 V and V<sub>E</sub> ≈ 1 V.</p><figure id="fig-2" class="compact-figure"><a href="../assets/fm-radio/oscillator.webp" target="_blank" rel="noopener"><img src="../assets/fm-radio/oscillator.webp" alt="Original common-emitter Colpitts oscillator schematic with capacitive feedback" width="960" height="720" loading="lazy"></a><figcaption><strong>Fig. 2. </strong>Original 100 MHz oscillator topology (report Fig. 1).</figcaption></figure><p>The original design calculated R<sub>1</sub> = 14.8 kΩ, R<sub>2</sub> = 3.556 kΩ and R<sub>E</sub> = 198 Ω. The tank was initially dimensioned around a hand-wound 100 nH inductor and a capacitor ratio of ten, resulting in C<sub>1</sub> ≈ 27.8 pF and C<sub>2</sub> ≈ 278 pF. The capacitive divider establishes feedback and its equivalent series capacitance sets the ideal resonant frequency.</p><div class="rf-equation">g<sub>m</sub> = I<sub>C</sub>/V<sub>T</sub><br>C<sub>eq</sub> = C<sub>1</sub>C<sub>2</sub>/(C<sub>1</sub> + C<sub>2</sub>)<br>f<sub>0</sub> = 1/(2π√(LC<sub>eq</sub>))</div><p>The 100 nF coupling and emitter bypass capacitors were selected to present a low ideal reactance at the design frequency while coupling the RF feedback and isolating DC between stages. In a discrete VHF prototype, real capacitor and wiring parasitics must also be considered.</p></article><article id="section-2"><h2>02 · Frequency modulation and RF isolation</h2><p>Rather than modulating the amplifier gain, the audio input varies the resonator capacitance. A reverse-biased diode is placed in series with C<sub>2</sub>, making the effective tank capacitance a function of its junction voltage. This shifts the instantaneous oscillation frequency about the carrier. The report considered the diode's reverse-capacitance characteristics <a class="fig-ref" href="#ref-2">[2]</a>, while the LTspice schematic uses a different available diode model; the physical diode identity is not unambiguously documented.</p><figure id="fig-3" class="compact-figure"><a href="../assets/fm-radio/modulation.webp" target="_blank" rel="noopener"><img src="../assets/fm-radio/modulation.webp" alt="Reverse-biased diode connected in series with the tank capacitor and an audio-feed RF choke" width="323" height="359" loading="lazy"></a><figcaption><strong>Fig. 3. </strong>Voltage-dependent junction capacitance used to implement FM (report Fig. 2).</figcaption></figure><div class="rf-equation">C<sub>2,eff</sub>(V) = C<sub>2</sub>C<sub>j</sub>(V)/(C<sub>2</sub> + C<sub>j</sub>(V))<br>f(V) = 1/(2π√(LC<sub>eq</sub>(V)))<br>|Z<sub>L</sub>| = 2πfL</div><p>An RF choke separates the low-frequency audio input from the resonator. The initial sizing used 0.5 mH, giving an ideal inductive reactance of about 63 Ω at 20 kHz and much higher impedance at the carrier. The input was intended to remain in the reverse-bias operating region. The simulation later used a 20 kHz sinusoidal source with 0.5 V amplitude and a 0.5 V DC offset.</p></article><article id="section-3"><h2>03 · Antenna characterisation</h2><p>The oscillator's single-ended output motivated a quarter-wave monopole rather than a balanced dipole. At 100 MHz, λ is approximately 3 m, leading to a nominal monopole length of 0.75 m. Its complex feed impedance was characterised using a miniVNA rather than assuming an ideal resonant load <a class="fig-ref" href="#ref-3">[3]</a>.</p><figure id="fig-4"><a href="../assets/fm-radio/antenna-impedance.webp" target="_blank" rel="noopener"><img src="../assets/fm-radio/antenna-impedance.webp" alt="Measured resistance and reactance versus frequency for the approximately 0.75 metre monopole" width="895" height="695" loading="lazy"></a><figcaption><strong>Fig. 4. </strong>VNA-derived monopole resistance and reactance around the design band (report Fig. 4).</figcaption></figure><p>At approximately 100 MHz, the measured resistance was 17.8 Ω and reactance was +18.5 Ω, giving an impedance magnitude of about 25.6 Ω. The measured inductive component was represented in simulation by a series inductance of approximately 30 nH.</p><div class="rf-equation">l ≈ λ/4 = c/(4f)<br>L<sub>ant</sub> = X<sub>ant</sub>/(2πf) ≈ 29.4 nH<br>Γ = (Z<sub>L</sub> − Z<sub>0</sub>)/(Z<sub>L</sub> + Z<sub>0</sub>)<br>VSWR = (1 + |Γ|)/(1 − |Γ|)</div><p>The mismatch analysis relates the antenna feed to a real reference impedance <a class="fig-ref" href="#ref-4">[4]</a>. The actual oscillator output impedance and a completed matching network were not experimentally established; the measured antenna impedance was instead incorporated directly into the circuit model.</p></article><article id="section-4"><h2>04 · LTspice simulation and spectral analysis</h2><p>The final transient simulation (<a class="fig-ref" href="#fig-1">Fig. 1</a>) incorporated the BF199 stage, the voltage-dependent diode capacitance, audio source and the VNA-derived series antenna load (17.5 Ω and 30 nH in the schematic). A short current pulse initiated oscillation in LTspice; in hardware, electrical noise and circuit transients can initiate oscillation when the loop-gain condition is satisfied.</p><p>The supplied schematic represents a later simulation configuration, with R<sub>C</sub> = 900 Ω, L<sub>1</sub> = 80 nH, C<sub>1</sub> = 27.86 pF and C<sub>2</sub> = 278.6 pF. These values are retained as shown, rather than silently equating them with the initial analytical design (which used 100 nH and a different calculated collector resistance).</p><figure id="fig-5"><a href="../assets/fm-radio/wide-spectrum.webp" target="_blank" rel="noopener"><img src="../assets/fm-radio/wide-spectrum.webp" alt="Broad simulated frequency spectrum with a main carrier near 100 MHz and harmonic peaks" width="1606" height="584" loading="lazy"></a><figcaption><strong>Fig. 5. </strong>LTspice wideband FFT of the simulated transmitter (report Fig. 6).</figcaption></figure><p>The simulated spectrum has a dominant peak close to 100 MHz and additional harmonic components. A closer view of the modulated carrier shows the broadened spectrum produced by the audio-dependent resonance. The unmodulated comparison in the report has a much sharper carrier peak.</p><figure id="fig-6"><a href="../assets/fm-radio/modulated-spectrum.webp" target="_blank" rel="noopener"><img src="../assets/fm-radio/modulated-spectrum.webp" alt="Close-up simulated FFT of the frequency-modulated carrier" width="1604" height="584" loading="lazy"></a><figcaption><strong>Fig. 6. </strong>Simulated spectrum close to the modulated carrier (report Fig. 7).</figcaption></figure></article><article id="section-5"><h2>05 · Experimental circuit and SDR measurements</h2><p>The discrete circuit was assembled and tested at the antenna output with an oscilloscope. Its measured FFT peak was approximately 90.5 MHz, below the simulation's carrier near 100 MHz. The separate time-domain screenshot indicates approximately 92 MHz and 182 mV peak-to-peak, corresponding to about 91 mV amplitude. The report contrasts this with approximately 3.5 V simulated amplitude; these are measurements from different captures and do not establish a single precisely calibrated carrier frequency.</p><div class="table-scroll"><table><thead><tr><th>Quantity</th><th>Simulation / design</th><th>Experimental</th></tr></thead><tbody><tr><td>Carrier</td><td>≈100 MHz</td><td>≈90.5 MHz FFT peak</td></tr><tr><td>Output amplitude</td><td>≈3.5 V</td><td>≈91 mV</td></tr></tbody></table></div><p>A 1 kHz audio test tone was then applied to the transmitter and the received RF signal was processed with the ADALM-PLUTO software-defined radio. The report shows the demodulated time-domain samples and their FFT. Marked spectral peaks occur near integer multiples of 1 kHz, alongside DC and distortion components. The report flags uncertainty in its frequency-axis interpretation, so precise recovered-tone accuracy is not claimed.</p><div class="figure-pair"><figure id="fig-7"><a href="../assets/fm-radio/pluto-time.webp" target="_blank" rel="noopener"><img src="../assets/fm-radio/pluto-time.webp" alt="Time-domain samples of the demodulated FM signal received by ADALM-PLUTO" width="560" height="420" loading="lazy"></a><figcaption><strong>Fig. 7. </strong>Demodulated SDR time-domain signal (report Fig. 11a).</figcaption></figure><figure id="fig-8"><a href="../assets/fm-radio/pluto-fft.webp" target="_blank" rel="noopener"><img src="../assets/fm-radio/pluto-fft.webp" alt="FFT of the demodulated signal with labelled fundamental and harmonic components" width="560" height="420" loading="lazy"></a><figcaption><strong>Fig. 8. </strong>FFT of the demodulated signal (report Fig. 11b).</figcaption></figure></div><p>The received RF spectrum around the carrier shows a modulation excursion reported as approximately ±10 kHz. Changing the audio volume changes the occupied spectral extent; the report proposed a voltage divider to constrain the input amplitude. The result is a reported observed spectral excursion rather than a calibrated measurement of instantaneous peak frequency deviation or regulatory compliance.</p><figure id="fig-9"><a href="../assets/fm-radio/pluto-spectrum.webp" target="_blank" rel="noopener"><img src="../assets/fm-radio/pluto-spectrum.webp" alt="ADALM-PLUTO received RF spectrum centred on the modulated carrier" width="1144" height="623" loading="lazy"></a><figcaption><strong>Fig. 9. </strong>Measured spectrum around the received FM carrier (report Fig. 12).</figcaption></figure></article><article id="section-6"><h2>06 · Engineering findings</h2><p>The project demonstrated a functional discrete FM audio link, from an LC oscillator and antenna to SDR reception. The measured carrier and voltage amplitude differed substantially from the simulation. The report identifies the uncertain inductance of the hand-wound coil, component tolerances, wiring inductance and omitted parasitics as possible explanations, but does not experimentally isolate the dominant cause.</p><p>The design illustrates why VHF circuit behaviour must be evaluated using actual component and interconnect impedances rather than ideal nominal values alone. Further measurements of the coil and tank resonance, short RF interconnects, calibrated feed measurements and tuning with the physical antenna would allow the simulation and prototype to be brought into closer agreement.</p></article><article id="section-7"><h2>07 · References</h2><ol><li id="ref-1">Motorola, <em>BF199 NPN transistor datasheet</em>.</li><li id="ref-2">Pan Jit International, <em>1N4007 rectifier datasheet</em> (reverse-capacitance characteristics cited in the report).</li><li id="ref-3">A. Annema, <em>Electronics</em>, University of Twente, 2020, ch. 10.</li><li id="ref-4">E. Baguley et al., <em>Reference Data for Radio Engineers</em>, Howard W. Sams &amp; Co., 1981.</li></ol></article></div></div></main><footer><div class="wrap">© 2026 Roman Koval · Engineering portfolio</div></footer>
+  <script>(()=>{const detail=document.querySelector('.detail'),buttons=[...document.querySelectorAll('[data-layout]')];function setLayout(mode){detail.classList.toggle('two-column',mode==='double');buttons.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.layout===mode)))}buttons.forEach(b=>b.addEventListener('click',()=>setLayout(b.dataset.layout)));setLayout('double')})();
+</script>
+</body>
+</html>
